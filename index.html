@@ -35,6 +35,11 @@
   .btn-play b{display:block;line-height:1.1}
   .btn-sec{background:#fff;color:var(--tekst);border:2px solid #eadcc8}
   .btn-sm{padding:9px 16px;font-size:14px}
+  .btn-try{background:var(--oranz);color:#fff;box-shadow:0 6px 0 var(--oranz-tume)}
+  .btn-try small{display:block;font-size:11px;font-weight:600;opacity:.9;line-height:1}
+  .btn-try b{display:block;line-height:1.1}
+  .btn-try.btn-sm{box-shadow:0 4px 0 var(--oranz-tume)}
+  .nav-btns{display:flex;gap:8px}
 
   .hero{padding:64px 0 40px}
   .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
@@ -122,7 +127,10 @@
       <li><a href="#lasteaiad">Lasteaedadele</a></li>
       <li><a href="#kkk">KKK</a></li>
     </ul>
-    <a class="btn btn-play btn-sm" href="https://play.google.com/store/apps/details?id=ee.krapsik.app">Laadi alla</a>
+    <div class="nav-btns">
+      <a class="btn btn-try btn-sm" href="proovi/">▶ Proovi</a>
+      <a class="btn btn-play btn-sm" href="https://play.google.com/store/apps/details?id=ee.krapsik.app">Laadi alla</a>
+    </div>
   </div>
 </header>
 
@@ -137,7 +145,10 @@
             <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path fill="#fff" d="M1 1.5v21c0 .6.6 1 1.1.7L20 13c.5-.3.5-1 0-1.3L2.1.8C1.6.5 1 .9 1 1.5z"/></svg>
             <span><small>Saadaval</small><b>Google Plays</b></span>
           </a>
-          <a class="btn btn-sec" href="proovi/">▶ Proovi brauseris</a>
+          <a class="btn btn-try" href="proovi/">
+            <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path fill="#fff" d="M1 1.5v21c0 .6.6 1 1.1.7L20 13c.5-.3.5-1 0-1.3L2.1.8C1.6.5 1 .9 1 1.5z"/></svg>
+            <span><small>Tasuta · kohe, ilma allalaadimiseta</small><b>Proovi brauseris</b></span>
+          </a>
           <a class="btn btn-sec" href="https://youtube.com/@krapsik_eesti">▶ Proovi tasuta YouTube'is</a>
         </div>
         <ul class="facts">
