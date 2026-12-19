@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <!-- Replaced by the value of `flutter build web --base-href`. -->
+  <base href="/proovi/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Proovi Krapsikut brauseris: eestikeelne õpirakendus eelkooliealistele lastele.">
+  <meta name="theme-color" content="#FFF9EC">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Krapsik">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Krapsik – proovi brauseris</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #FFF9EC; }
+    #loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #3B3A36; transition: opacity .4s;
+    }
+    #loading img { width: 120px; height: 120px; border-radius: 28px;
+      animation: hop 1.2s ease-in-out infinite; }
+    #loading .bar { width: 180px; height: 8px; border-radius: 4px;
+      background: #EFE6D2; overflow: hidden; }
+    #loading .bar i { display: block; height: 100%; width: 40%;
+      border-radius: 4px; background: #F28C28;
+      animation: slide 1.4s ease-in-out infinite; }
+    #loading p { margin: 0; font-size: 17px; font-weight: 600; }
+    @keyframes hop { 50% { transform: translateY(-10px); } }
+    @keyframes slide { 0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); } }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <img src="icons/Icon-192.png" alt="Krapsik">
+    <div class="bar"><i></i></div>
+    <p>Krapsik tuleb kohe…</p>
+  </div>
+  <script>
+    // The page's own loader: the loading screen goes once Flutter has drawn.
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      el.style.opacity = '0';
+      setTimeout(function () { el.remove(); }, 450);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

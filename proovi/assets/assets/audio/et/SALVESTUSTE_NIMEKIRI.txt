@@ -1,0 +1,1387 @@
+KRAPSIKU SALVESTISED: FAILINIMI JA MIDA ÖELDA
+
+Iga rida: failinimi, siis tekst. Faili lõppu lisa vorming, nt K_001.m4a
+(sobivad .m4a, .mp3, .wav, .ogg). Valmis failid pane sellesse kausta.
+_a = lause keskel (lause jätkub), _b = lause lõpus (punkt või küsimärk järel).
+Lausemallid (# rida) salvestatakse osadena: iga osa oma failina, lünka tuleb
+sõna, täht, arv või häälik nende nimekirjast.
+Täpsemad juhised: docs/Krapsik_helid_sisselugemiseks.docx
+See fail tehakse automaatselt (tool/audio_list), käsitsi ei muudeta.
+
+========================================================================
+HÄÄLIKUD (H): loe lühidalt, ilma täishäälikuta
+========================================================================
+H_001         a   (näide: auto)
+H_002         e   (näide: elevant)
+H_003         i   (näide: iglu)
+H_004         o   (näide: orav)
+H_005         u   (näide: uks)
+H_006         õ   (näide: õun)
+H_007         ä   (näide: ämblik)
+H_008         ö   (näide: öökull)
+H_009         ü   (näide: ümbrik)
+H_010         b   (näide: banaan)
+H_011         d   (näide: delfiin)
+H_012         f   (näide: flamingo)
+H_013         g   (näide: gorilla)
+H_014         h   (näide: hiir)
+H_015         j   (näide: jänes)
+H_016         k   (näide: kala)
+H_017         l   (näide: lill)
+H_018         m   (näide: maja)
+H_019         n   (näide: nool)
+H_020         p   (näide: päike)
+H_021         r   (näide: rong)
+H_022         s   (näide: sai)
+H_023         š   (näide: šokolaad)
+H_024         t   (näide: täht)
+H_025         v   (näide: vihmavari)
+H_026         z   (näide: zebra)
+H_027         ž   (näide: žürii)
+H_028         ss   (pikk häälik, näide: kass)
+H_029         kk   (pikk häälik, näide: sokk)
+H_030         ll   (pikk häälik, näide: kell, lill, pall)
+H_031         nn   (pikk häälik, näide: konn)
+H_032         ee   (pikk häälik, näide: seen)
+H_033         oo   (pikk häälik, näide: kook, nool)
+H_034         ii   (pikk häälik, näide: hiir)
+
+========================================================================
+PILDISÕNAD (S)
+========================================================================
+S_001_a       auto   (lause keskel)
+S_001_b       auto   (lause lõpus)
+S_002_a       kala   (lause keskel)
+S_002_b       kala   (lause lõpus)
+S_003_a       kass   (lause keskel)
+S_003_b       kass   (lause lõpus)
+S_004_a       kell   (lause keskel)
+S_004_b       kell   (lause lõpus)
+S_005_a       käbi   (lause keskel)
+S_005_b       käbi   (lause lõpus)
+S_006_a       leht   (lause keskel)
+S_006_b       leht   (lause lõpus)
+S_007_a       lill   (lause keskel)
+S_007_b       lill   (lause lõpus)
+S_008_a       maja   (lause keskel)
+S_008_b       maja   (lause lõpus)
+S_009_a       mustikas   (lause keskel)
+S_009_b       mustikas   (lause lõpus)
+S_010_a       päike   (lause keskel)
+S_010_b       päike   (lause lõpus)
+S_011_a       sai   (lause keskel)
+S_011_b       sai   (lause lõpus)
+S_012_a       seen   (lause keskel)
+S_012_b       seen   (lause lõpus)
+S_013_a       sokk   (lause keskel)
+S_013_b       sokk   (lause lõpus)
+S_014_a       täht   (lause keskel)
+S_014_b       täht   (lause lõpus)
+S_015_a       tõru   (lause keskel)
+S_015_b       tõru   (lause lõpus)
+S_016_a       õun   (lause keskel)
+S_016_b       õun   (lause lõpus)
+S_017_a       banaan   (lause keskel)
+S_017_b       banaan   (lause lõpus)
+S_018_a       delfiin   (lause keskel)
+S_018_b       delfiin   (lause lõpus)
+S_019_a       elevant   (lause keskel)
+S_019_b       elevant   (lause lõpus)
+S_020_a       flamingo   (lause keskel)
+S_020_b       flamingo   (lause lõpus)
+S_022_a       kaelkirjak   (lause keskel)
+S_022_b       kaelkirjak   (lause lõpus)
+S_023_a       hiir   (lause keskel)
+S_023_b       hiir   (lause lõpus)
+S_024_a       iglu   (lause keskel)
+S_024_b       iglu   (lause lõpus)
+S_025_a       jänes   (lause keskel)
+S_025_b       jänes   (lause lõpus)
+S_026_a       nool   (lause keskel)
+S_026_b       nool   (lause lõpus)
+S_027_a       orav   (lause keskel)
+S_027_b       orav   (lause lõpus)
+S_028_a       pall   (lause keskel)
+S_028_b       pall   (lause lõpus)
+S_029_a       rong   (lause keskel)
+S_029_b       rong   (lause lõpus)
+S_030_a       šokolaad   (lause keskel)
+S_030_b       šokolaad   (lause lõpus)
+S_031_a       zebra   (lause keskel)
+S_031_b       zebra   (lause lõpus)
+S_032_a       sebra   (lause keskel)
+S_032_b       sebra   (lause lõpus)
+S_033_a       uks   (lause keskel)
+S_033_b       uks   (lause lõpus)
+S_034_a       vihmavari   (lause keskel)
+S_034_b       vihmavari   (lause lõpus)
+S_035_a       ämblik   (lause keskel)
+S_035_b       ämblik   (lause lõpus)
+S_036_a       öökull   (lause keskel)
+S_036_b       öökull   (lause lõpus)
+S_037_a       ümbrik   (lause keskel)
+S_037_b       ümbrik   (lause lõpus)
+S_038_a       konn   (lause keskel)
+S_038_b       konn   (lause lõpus)
+S_039_a       part   (lause keskel)
+S_039_b       part   (lause lõpus)
+S_040_a       muna   (lause keskel)
+S_040_b       muna   (lause lõpus)
+S_041_a       kook   (lause keskel)
+S_041_b       kook   (lause lõpus)
+S_042_a       pirn   (lause keskel)
+S_042_b       pirn   (lause lõpus)
+S_043_a       lamp   (lause keskel)
+S_043_b       lamp   (lause lõpus)
+S_044_a       raamat   (lause keskel)
+S_044_b       raamat   (lause lõpus)
+S_045_a       karu   (lause keskel)
+S_045_b       karu   (lause lõpus)
+S_046_a       gorilla   (lause keskel)
+S_046_b       gorilla   (lause lõpus)
+S_047_a       kuu   (lause keskel)
+S_047_b       kuu   (lause lõpus)
+S_048_a       puu   (lause keskel)
+S_048_b       puu   (lause lõpus)
+S_049_a       koer   (lause keskel)
+S_049_b       koer   (lause lõpus)
+S_050_a       lehm   (lause keskel)
+S_050_b       lehm   (lause lõpus)
+S_051_a       kits   (lause keskel)
+S_051_b       kits   (lause lõpus)
+S_052_a       buss   (lause keskel)
+S_052_b       buss   (lause lõpus)
+S_053_a       laev   (lause keskel)
+S_053_b       laev   (lause lõpus)
+S_054_a       kurk   (lause keskel)
+S_054_b       kurk   (lause lõpus)
+S_055_a       pilv   (lause keskel)
+S_055_b       pilv   (lause lõpus)
+S_056_a       telk   (lause keskel)
+S_056_b       telk   (lause lõpus)
+S_057_a       kana   (lause keskel)
+S_057_b       kana   (lause lõpus)
+S_058_a       siga   (lause keskel)
+S_058_b       siga   (lause lõpus)
+S_059_a       tigu   (lause keskel)
+S_059_b       tigu   (lause lõpus)
+S_060_a       võti   (lause keskel)
+S_060_b       võti   (lause lõpus)
+S_061_a       jäätis   (lause keskel)
+S_061_b       jäätis   (lause lõpus)
+S_062_a       lennuk   (lause keskel)
+S_062_b       lennuk   (lause lõpus)
+S_063_a       porgand   (lause keskel)
+S_063_b       porgand   (lause lõpus)
+S_064_a       hobune   (lause keskel)
+S_064_b       hobune   (lause lõpus)
+S_065_a       liblikas   (lause keskel)
+S_065_b       liblikas   (lause lõpus)
+S_066_a       maasikas   (lause keskel)
+S_066_b       maasikas   (lause lõpus)
+S_067_a       kuusk   (lause keskel)
+S_067_b       kuusk   (lause lõpus)
+S_068_a       kingitus   (lause keskel)
+S_068_b       kingitus   (lause lõpus)
+S_069_a       piparkook   (lause keskel)
+S_069_b       piparkook   (lause lõpus)
+S_070_a       lumememm   (lause keskel)
+S_070_b       lumememm   (lause lõpus)
+S_071_a       päkapikk   (lause keskel)
+S_071_b       päkapikk   (lause lõpus)
+S_072_a       kelluke   (lause keskel)
+S_072_b       kelluke   (lause lõpus)
+S_073_a       saan   (lause keskel)
+S_073_b       saan   (lause lõpus)
+S_074_a       lumehelves   (lause keskel)
+S_074_b       lumehelves   (lause lõpus)
+S_075_a       küünal   (lause keskel)
+S_075_b       küünal   (lause lõpus)
+S_076_a       kuuseehe   (lause keskel)
+S_076_b       kuuseehe   (lause lõpus)
+S_077_a       mandariin   (lause keskel)
+S_077_b       mandariin   (lause lõpus)
+S_078_a       kinnas   (lause keskel)
+S_078_b       kinnas   (lause lõpus)
+S_079_a       põhjapõder   (lause keskel)
+S_079_b       põhjapõder   (lause lõpus)
+S_080_a       kommikepp   (lause keskel)
+S_080_b       kommikepp   (lause lõpus)
+S_081_a       vihm   (lause keskel)
+S_081_b       vihm   (lause lõpus)
+S_082_a       lumi   (lause keskel)
+S_082_b       lumi   (lause lõpus)
+S_083_a       tuul   (lause keskel)
+S_083_b       tuul   (lause lõpus)
+S_084_a       äike   (lause keskel)
+S_084_b       äike   (lause lõpus)
+S_085_a       vikerkaar   (lause keskel)
+S_085_b       vikerkaar   (lause lõpus)
+
+========================================================================
+TÄHED (T): tähe nimi
+========================================================================
+T_001_a       A – aa   (lause keskel)
+T_001_b       A – aa   (lause lõpus)
+T_002_a       B – bee   (lause keskel)
+T_002_b       B – bee   (lause lõpus)
+T_003_a       C – tsee   (lause keskel)
+T_003_b       C – tsee   (lause lõpus)
+T_004_a       D – dee   (lause keskel)
+T_004_b       D – dee   (lause lõpus)
+T_005_a       E – ee   (lause keskel)
+T_005_b       E – ee   (lause lõpus)
+T_006_a       F – eff   (lause keskel)
+T_006_b       F – eff   (lause lõpus)
+T_007_a       G – gee   (lause keskel)
+T_007_b       G – gee   (lause lõpus)
+T_008_a       H – haa   (lause keskel)
+T_008_b       H – haa   (lause lõpus)
+T_009_a       I – ii   (lause keskel)
+T_009_b       I – ii   (lause lõpus)
+T_010_a       J – jott   (lause keskel)
+T_010_b       J – jott   (lause lõpus)
+T_011_a       K – kaa   (lause keskel)
+T_011_b       K – kaa   (lause lõpus)
+T_012_a       L – ell   (lause keskel)
+T_012_b       L – ell   (lause lõpus)
+T_013_a       M – emm   (lause keskel)
+T_013_b       M – emm   (lause lõpus)
+T_014_a       N – enn   (lause keskel)
+T_014_b       N – enn   (lause lõpus)
+T_015_a       O – oo   (lause keskel)
+T_015_b       O – oo   (lause lõpus)
+T_016_a       P – pee   (lause keskel)
+T_016_b       P – pee   (lause lõpus)
+T_017_a       Q – kuu   (lause keskel)
+T_017_b       Q – kuu   (lause lõpus)
+T_018_a       R – err   (lause keskel)
+T_018_b       R – err   (lause lõpus)
+T_019_a       S – ess   (lause keskel)
+T_019_b       S – ess   (lause lõpus)
+T_020_a       Š – šaa   (lause keskel)
+T_020_b       Š – šaa   (lause lõpus)
+T_021_a       Z – zett   (lause keskel)
+T_021_b       Z – zett   (lause lõpus)
+T_022_a       Ž – žee   (lause keskel)
+T_022_b       Ž – žee   (lause lõpus)
+T_023_a       T – tee   (lause keskel)
+T_023_b       T – tee   (lause lõpus)
+T_024_a       U – uu   (lause keskel)
+T_024_b       U – uu   (lause lõpus)
+T_025_a       V – vee   (lause keskel)
+T_025_b       V – vee   (lause lõpus)
+T_026_a       W – kaksisvee   (lause keskel)
+T_026_b       W – kaksisvee   (lause lõpus)
+T_027_a       Õ – õõ   (lause keskel)
+T_027_b       Õ – õõ   (lause lõpus)
+T_028_a       Ä – ää   (lause keskel)
+T_028_b       Ä – ää   (lause lõpus)
+T_029_a       Ö – öö   (lause keskel)
+T_029_b       Ö – öö   (lause lõpus)
+T_030_a       Ü – üü   (lause keskel)
+T_030_b       Ü – üü   (lause lõpus)
+T_031_a       X – iks   (lause keskel)
+T_031_b       X – iks   (lause lõpus)
+T_032_a       Y – igrek   (lause keskel)
+T_032_b       Y – igrek   (lause lõpus)
+
+========================================================================
+ARVUD (N)
+========================================================================
+N_001_a       null   (0, lause keskel)
+N_001_b       null   (0, lause lõpus)
+N_002_a       üks   (1, lause keskel)
+N_002_b       üks   (1, lause lõpus)
+N_003_a       kaks   (2, lause keskel)
+N_003_b       kaks   (2, lause lõpus)
+N_004_a       kolm   (3, lause keskel)
+N_004_b       kolm   (3, lause lõpus)
+N_005_a       neli   (4, lause keskel)
+N_005_b       neli   (4, lause lõpus)
+N_006_a       viis   (5, lause keskel)
+N_006_b       viis   (5, lause lõpus)
+N_007_a       kuus   (6, lause keskel)
+N_007_b       kuus   (6, lause lõpus)
+N_008_a       seitse   (7, lause keskel)
+N_008_b       seitse   (7, lause lõpus)
+N_009_a       kaheksa   (8, lause keskel)
+N_009_b       kaheksa   (8, lause lõpus)
+N_010_a       üheksa   (9, lause keskel)
+N_010_b       üheksa   (9, lause lõpus)
+N_011_a       kümme   (10, lause keskel)
+N_011_b       kümme   (10, lause lõpus)
+N_012_a       üksteist   (11, lause keskel)
+N_012_b       üksteist   (11, lause lõpus)
+N_013_a       kaksteist   (12, lause keskel)
+N_013_b       kaksteist   (12, lause lõpus)
+N_014_a       kolmteist   (13, lause keskel)
+N_014_b       kolmteist   (13, lause lõpus)
+N_015_a       neliteist   (14, lause keskel)
+N_015_b       neliteist   (14, lause lõpus)
+N_016_a       viisteist   (15, lause keskel)
+N_016_b       viisteist   (15, lause lõpus)
+N_017_a       kuusteist   (16, lause keskel)
+N_017_b       kuusteist   (16, lause lõpus)
+N_018_a       seitseteist   (17, lause keskel)
+N_018_b       seitseteist   (17, lause lõpus)
+N_019_a       kaheksateist   (18, lause keskel)
+N_019_b       kaheksateist   (18, lause lõpus)
+N_020_a       üheksateist   (19, lause keskel)
+N_020_b       üheksateist   (19, lause lõpus)
+N_021_a       kakskümmend   (20, lause keskel)
+N_021_b       kakskümmend   (20, lause lõpus)
+N_022_a       kakskümmend üks   (21, lause keskel)
+N_022_b       kakskümmend üks   (21, lause lõpus)
+N_023_a       kakskümmend kaks   (22, lause keskel)
+N_023_b       kakskümmend kaks   (22, lause lõpus)
+N_024_a       kakskümmend kolm   (23, lause keskel)
+N_024_b       kakskümmend kolm   (23, lause lõpus)
+N_025_a       kakskümmend neli   (24, lause keskel)
+N_025_b       kakskümmend neli   (24, lause lõpus)
+N_026_a       kakskümmend viis   (25, lause keskel)
+N_026_b       kakskümmend viis   (25, lause lõpus)
+N_027_a       kakskümmend kuus   (26, lause keskel)
+N_027_b       kakskümmend kuus   (26, lause lõpus)
+N_028_a       kakskümmend seitse   (27, lause keskel)
+N_028_b       kakskümmend seitse   (27, lause lõpus)
+N_029_a       kakskümmend kaheksa   (28, lause keskel)
+N_029_b       kakskümmend kaheksa   (28, lause lõpus)
+N_030_a       kakskümmend üheksa   (29, lause keskel)
+N_030_b       kakskümmend üheksa   (29, lause lõpus)
+N_031_a       kolmkümmend   (30, lause keskel)
+N_031_b       kolmkümmend   (30, lause lõpus)
+N_032_a       ühega   (jagamisel, nt „6 jagatud ühega“, lause keskel)
+N_032_b       ühega   (jagamisel, nt „6 jagatud ühega“, lause lõpus)
+N_033_a       kahega   (jagamisel, nt „6 jagatud kahega“, lause keskel)
+N_033_b       kahega   (jagamisel, nt „6 jagatud kahega“, lause lõpus)
+N_034_a       kolmega   (jagamisel, nt „6 jagatud kolmega“, lause keskel)
+N_034_b       kolmega   (jagamisel, nt „6 jagatud kolmega“, lause lõpus)
+N_035_a       neljaga   (jagamisel, nt „6 jagatud neljaga“, lause keskel)
+N_035_b       neljaga   (jagamisel, nt „6 jagatud neljaga“, lause lõpus)
+N_036_a       viiega   (jagamisel, nt „6 jagatud viiega“, lause keskel)
+N_036_b       viiega   (jagamisel, nt „6 jagatud viiega“, lause lõpus)
+N_037_a       kuuega   (jagamisel, nt „6 jagatud kuuega“, lause keskel)
+N_037_b       kuuega   (jagamisel, nt „6 jagatud kuuega“, lause lõpus)
+N_038_a       seitsmega   (jagamisel, nt „6 jagatud seitsmega“, lause keskel)
+N_038_b       seitsmega   (jagamisel, nt „6 jagatud seitsmega“, lause lõpus)
+N_039_a       kaheksaga   (jagamisel, nt „6 jagatud kaheksaga“, lause keskel)
+N_039_b       kaheksaga   (jagamisel, nt „6 jagatud kaheksaga“, lause lõpus)
+N_040_a       üheksaga   (jagamisel, nt „6 jagatud üheksaga“, lause keskel)
+N_040_b       üheksaga   (jagamisel, nt „6 jagatud üheksaga“, lause lõpus)
+N_041_a       kümnega   (jagamisel, nt „6 jagatud kümnega“, lause keskel)
+N_041_b       kümnega   (jagamisel, nt „6 jagatud kümnega“, lause lõpus)
+
+========================================================================
+SILBID (Y): sõna silpide kaupa, iga silbi järel väike paus
+========================================================================
+Y_001         ma – ja   (maja)
+Y_002         au – to   (auto)
+Y_003         ka – la   (kala)
+Y_004         kä – bi   (käbi)
+Y_005         tõ – ru   (tõru)
+Y_006         mu – na   (muna)
+Y_007         ig – lu   (iglu)
+Y_008         o – rav   (orav)
+Y_009         zeb – ra   (zebra)
+Y_010         jä – nes   (jänes)
+Y_011         raa – mat   (raamat)
+Y_012         ba – naan   (banaan)
+Y_013         üm – brik   (ümbrik)
+Y_014         ämb – lik   (ämblik)
+Y_015         öö – kull   (öökull)
+Y_016         kael – kir – jak   (kaelkirjak)
+Y_017         del – fiin   (delfiin)
+Y_018         e – le – vant   (elevant)
+Y_019         fla – min – go   (flamingo)
+Y_020         šo – ko – laad   (šokolaad)
+Y_021         vih – ma – va – ri   (vihmavari)
+Y_022         ka – na   (kana)
+Y_023         si – ga   (siga)
+Y_024         ti – gu   (tigu)
+Y_025         võ – ti   (võti)
+Y_026         jää – tis   (jäätis)
+Y_027         len – nuk   (lennuk)
+Y_028         por – gand   (porgand)
+Y_029         ho – bu – ne   (hobune)
+Y_030         lib – li – kas   (liblikas)
+Y_031         maa – si – kas   (maasikas)
+
+========================================================================
+MUUD SÕNAD (M)
+========================================================================
+M_001_a       ring   (kujund, lause keskel)
+M_001_b       ring   (kujund, lause lõpus)
+M_002_a       ruut   (kujund, lause keskel)
+M_002_b       ruut   (kujund, lause lõpus)
+M_003_a       kolmnurk   (kujund, lause keskel)
+M_003_b       kolmnurk   (kujund, lause lõpus)
+M_004_a       ristkülik   (kujund, lause keskel)
+M_004_b       ristkülik   (kujund, lause lõpus)
+M_005_a       ovaal   (kujund, lause keskel)
+M_005_b       ovaal   (kujund, lause lõpus)
+M_006_a       romb   (kujund, lause keskel)
+M_006_b       romb   (kujund, lause lõpus)
+M_007_a       täht   (kujund, lause keskel)
+M_007_b       täht   (kujund, lause lõpus)
+M_008_a       süda   (kujund, lause keskel)
+M_008_b       süda   (kujund, lause lõpus)
+M_009_a       punane   (värv, lause keskel)
+M_009_b       punane   (värv, lause lõpus)
+M_010_a       sinine   (värv, lause keskel)
+M_010_b       sinine   (värv, lause lõpus)
+M_011_a       kollane   (värv, lause keskel)
+M_011_b       kollane   (värv, lause lõpus)
+M_012_a       roheline   (värv, lause keskel)
+M_012_b       roheline   (värv, lause lõpus)
+M_013_a       lilla   (värv, lause keskel)
+M_013_b       lilla   (värv, lause lõpus)
+M_014_a       oranž   (värv, lause keskel)
+M_014_b       oranž   (värv, lause lõpus)
+M_015_a       kasti peal   (asukoht, lause keskel)
+M_015_b       kasti peal   (asukoht, lause lõpus)
+M_016_a       kasti all   (asukoht, lause keskel)
+M_016_b       kasti all   (asukoht, lause lõpus)
+M_017_a       kastist vasakul   (asukoht, lause keskel)
+M_017_b       kastist vasakul   (asukoht, lause lõpus)
+M_018_a       kastist paremal   (asukoht, lause keskel)
+M_018_b       kastist paremal   (asukoht, lause lõpus)
+M_019         pluss   (tehe, alati lause keskel)
+M_020         miinus   (tehe, alati lause keskel)
+M_021         korda   (tehe, alati lause keskel)
+M_022         jagatud   (tehe, alati lause keskel)
+M_023_a       talv   (aastaaeg, lause keskel)
+M_023_b       talv   (aastaaeg, lause lõpus)
+M_024_a       kevad   (aastaaeg, lause keskel)
+M_024_b       kevad   (aastaaeg, lause lõpus)
+M_025_a       suvi   (aastaaeg, lause keskel)
+M_025_b       suvi   (aastaaeg, lause lõpus)
+M_026_a       sügis   (aastaaeg, lause keskel)
+M_026_b       sügis   (aastaaeg, lause lõpus)
+M_027_a       hommik   (päeva osa, lause keskel)
+M_027_b       hommik   (päeva osa, lause lõpus)
+M_028_a       päev   (päeva osa, lause keskel)
+M_028_b       päev   (päeva osa, lause lõpus)
+M_029_a       õhtu   (päeva osa, lause keskel)
+M_029_b       õhtu   (päeva osa, lause lõpus)
+M_030_a       öö   (päeva osa, lause keskel)
+M_030_b       öö   (päeva osa, lause lõpus)
+
+========================================================================
+KIITUS JA TAGASISIDE
+========================================================================
+K_001         Jah!
+K_002         Õige!
+K_003         Täpselt!
+K_004         Just nii!
+K_005         Väga hea!
+K_006         Tubli!
+K_007         Hästi!
+K_008         Ongi nii!
+K_009         Vahva!
+K_056         Suurepärane!
+K_057         Oi, kui tubli!
+K_058         Oskad küll!
+K_059         Nii osav!
+K_060         Vau!
+K_010         Nüüd on õige!
+K_011         Jah, nüüd sai!
+K_012         Said hakkama!
+K_013         Proovisid uuesti, ja õige!
+K_014         Proovi veel.
+K_015         Peaaegu.
+K_016         Vaatame uuesti.
+K_017         Mitte päris.
+K_018         Vaata veel kord.
+K_019         Proovi teist.
+K_020         Vaata, see siin.
+K_021         Õige on see.
+K_022         Vaata, siin see on.
+K_023         Jah, see.
+K_024         Aitäh harjutamast!
+K_025         Valmis! Võime nüüd pausi teha.
+K_026         Hästi harjutasid. Teeme pausi?
+K_027         Proovisid uuesti ja said hakkama!
+# Nüüd on [täht või number] täpne!
+  K_028_1     Nüüd on
+  K_028_2     täpne!
+# Ilus [täht või number]!
+  K_029_1     Ilus
+# [täht või number] on valmis!
+  K_030_1     on valmis!
+K_031         Täpselt joont mööda!
+K_032         Hästi joonistasid!
+# Väga ilus [täht või number]!
+  K_033_1     Väga ilus
+# Vaat see on [täht või number]!
+  K_034_1     Vaat see on
+K_035         Kena ja ühtlane!
+K_036         Nii see käibki!
+K_037         Hästi kuulasid!
+K_038         Kuulasid hoolega!
+K_039         Hea kõrv!
+K_040         Hästi loendasid!
+K_053         Loendasid hoolega!
+K_054         Täpselt loendatud!
+K_041         Sa lugesid ise!
+K_042         Ise lugesid!
+K_055         Hästi lugesid!
+K_043         Hästi vaatasid!
+K_044         Vaatasid hoolega!
+K_045         Terane silm!
+K_046         Hästi arvutasid!
+K_047         Arvutasid ise!
+K_048         Täpselt arvutatud!
+K_049         Hästi plaksutasid!
+K_050         Hästi mõtlesid!
+K_051         Täpselt vaadatud!
+K_052         Tark mõte!
+
+========================================================================
+ÕPPETEGEVUSED
+========================================================================
+
+--- Kirjuta täht ja Kirjuta number (L01) ---
+# Proovi sõrmega ekraanile täht [täht või number] kirjutada. Alusta rohelisest täpist.
+  L01_001_1   Proovi sõrmega ekraanile täht
+  L01_001_2   kirjutada. Alusta rohelisest täpist.
+# Proovi sõrmega ekraanile number [täht või number] kirjutada. Alusta rohelisest täpist.
+  L01_002_1   Proovi sõrmega ekraanile number
+  L01_002_2   kirjutada. Alusta rohelisest täpist.
+# Nüüd täht [täht või number].
+  L01_003_1   Nüüd täht
+# Järgmine täht: [täht või number].
+  L01_004_1   Järgmine täht:
+# Kirjuta [täht või number].
+  L01_005_1   Kirjuta
+# Ja nüüd [täht või number].
+  L01_006_1   Ja nüüd
+# Proovi tähte [täht või number].
+  L01_007_1   Proovi tähte
+# Nüüd tuleb [täht või number].
+  L01_008_1   Nüüd tuleb
+# Nüüd number [täht või number].
+  L01_009_1   Nüüd number
+# Järgmine number: [täht või number].
+  L01_010_1   Järgmine number:
+# Proovi numbrit [täht või number].
+  L01_011_1   Proovi numbrit
+
+--- Esimene häälik ja Viimane häälik (L02) ---
+# Vaata pilti. Mis häälikuga algab sõna [pildisõna]?
+  L02_001_1   Vaata pilti. Mis häälikuga algab sõna
+# Mis häälikuga algab [pildisõna]?
+  L02_002_1   Mis häälikuga algab
+# [pildisõna]. Mis on esimene häälik?
+  L02_003_1   Mis on esimene häälik?
+# Kuula: [pildisõna]. Millega see algab?
+  L02_004_1   Kuula:
+  L02_004_2   Millega see algab?
+# Ja nüüd [pildisõna]. Mis kõlab alguses?
+  L02_005_1   Ja nüüd
+  L02_005_2   Mis kõlab alguses?
+# Kuula sõna [pildisõna]. Mis häälik on sõna lõpus?
+  L02_006_1   Kuula sõna
+  L02_006_2   Mis häälik on sõna lõpus?
+# Mis häälik on lõpus: [pildisõna]?
+  L02_007_1   Mis häälik on lõpus:
+# [pildisõna]. Mis on viimane häälik?
+  L02_008_1   Mis on viimane häälik?
+# Kuula lõppu: [pildisõna]. Mis seal on?
+  L02_009_1   Kuula lõppu:
+  L02_009_2   Mis seal on?
+# Ja nüüd [pildisõna]. Millega see lõpeb?
+  L02_010_1   Ja nüüd
+  L02_010_2   Millega see lõpeb?
+# Kuula: [pildisõna]. Mis on kõige esimene häälik?
+  L02_011_1   Kuula:
+  L02_011_2   Mis on kõige esimene häälik?
+# Kuula: [pildisõna]. Mis on kõige viimane häälik?
+  L02_012_1   Kuula:
+  L02_012_2   Mis on kõige viimane häälik?
+# [pildisõna]. Mis on kõige esimene häälik?
+  L02_013_1   Mis on kõige esimene häälik?
+# [pildisõna]. Mis on kõige viimane häälik?
+  L02_014_1   Mis on kõige viimane häälik?
+# [täht või number], nagu [pildisõna].
+  L02_015_1   nagu
+# [häälik], nagu [pildisõna].
+  L02_016_1   nagu
+# [pildisõna] lõpus on [häälik].
+  L02_017_1   lõpus on
+# [pildisõna] algab sellega.
+  L02_018_1   algab sellega.
+# [pildisõna] lõpus on [täht või number].
+  L02_019_1   lõpus on
+# [pildisõna] lõpeb sellega.
+  L02_020_1   lõpeb sellega.
+
+--- Loenda ja arvuta, Liida ja lahuta, Korruta ja jaga (L03) ---
+# Arvuta. Kui palju on [tehe, nt „7 pluss 5“]?
+  L03_001_1   Arvuta. Kui palju on
+# Kui palju on [tehe, nt „7 pluss 5“]?
+  L03_002_1   Kui palju on
+# [tehe, nt „7 pluss 5“]. Mitu kokku?
+  L03_003_1   Mitu kokku?
+# [tehe, nt „7 pluss 5“]. Mitu see on?
+  L03_004_1   Mitu see on?
+# Ja nüüd: [tehe, nt „7 pluss 5“]?
+  L03_005_1   Ja nüüd:
+# [tehe, nt „7 pluss 5“] on [arv].
+  L03_006_1   on
+# Liida: [arv] ja [arv].
+  L03_007_1   Liida:
+  L03_007_2   ja
+L03_008       Loenda pildid. Kui palju neid on?
+L03_009       Kui palju neid on?
+L03_010       Mitu pilti näed?
+L03_011       Loenda. Mitu on?
+L03_012       Loeme kokku. Mitu?
+L03_013       Loe kõik pildid kokku, ükshaaval näpuga.
+L03_014       Puuduta näpuga iga pilti ja loe valjusti.
+L03_015       Üks.
+# Neid on [arv].
+  L03_016_1   Neid on
+L03_017       Vaata täppe. Alusta suuremast arvust ja loe edasi.
+L03_018       Vaata täppe. Loe need, mis jäävad alles.
+L03_019       Igas reas on ühepalju täppe. Loe kõik kokku.
+L03_020       Vaata rühmi. Mitu täppi on ühes rühmas?
+
+--- Leia kujund, Suur ja väike, Jätka mustrit, Kujundid (mäng) (L04) ---
+# Leia kujund: [kujund].
+  L04_001_1   Leia kujund:
+# Leia [kujund].
+  L04_002_1   Leia
+# Kus on [kujund]?
+  L04_003_1   Kus on
+# Nüüd [kujund].
+  L04_004_1   Nüüd
+# See on [kujund].
+  L04_005_1   See on
+# [kujund].
+# Leia suur [kujund].
+  L04_007_1   Leia suur
+# Kus on suur [kujund]?
+  L04_008_1   Kus on suur
+# Suur [kujund].
+  L04_009_1   Suur
+L04_010       Vaata hoolega: kumb on täpselt samasugune?
+L04_011       Suur kujund võtab rohkem ruumi.
+# Vaata mustrit: [kujundite rida]. Mis tuleb edasi?
+  L04_012_1   Vaata mustrit:
+  L04_012_2   Mis tuleb edasi?
+# [kujundite rida]. Mis edasi?
+  L04_013_1   Mis edasi?
+# [kujundite rida]. Mis tuleb järgmiseks?
+  L04_014_1   Mis tuleb järgmiseks?
+# [kujundite rida]. Ja siis?
+  L04_015_1   Ja siis?
+# Ütle muster valjusti: [kujundite rida]. Mis tuleb edasi?
+  L04_016_1   Ütle muster valjusti:
+  L04_016_2   Mis tuleb edasi?
+
+--- Leia täht ja Leia number (L05) ---
+# Leia täht [täht või number].
+  L05_001_1   Leia täht
+# Täht [täht või number].
+  L05_002_1   Täht
+# Kus on [täht või number]?
+  L05_003_1   Kus on
+# Leia [täht või number].
+  L05_004_1   Leia
+# Leia number [täht või number].
+  L05_005_1   Leia number
+# Number [täht või number].
+  L05_006_1   Number
+# Nüüd [täht või number].
+  L05_007_1   Nüüd
+# See on [täht või number].
+  L05_008_1   See on
+# Kuula: täht [täht või number].
+  L05_009_1   Kuula: täht
+# Kuula: [arv]. Sellel numbril on kaks numbrimärki.
+  L05_010_1   Kuula:
+  L05_010_2   Sellel numbril on kaks numbrimärki.
+# Kuula: number [täht või number].
+  L05_011_1   Kuula: number
+
+--- Mis kell on? (L06) ---
+L06_001       Vaata kella. Mis kell on?
+L06_002       Mis kell nüüd on?
+L06_003       Ja nüüd? Mis kell?
+L06_004       Vaata lühikest osutit. Mis kell?
+L06_005       Vaata lühikest osutit.
+L06_006       Mis kell siin on?
+L06_007       Pikk osuti on kaheteistkümne peal. Vaata, millele näitab lühike osuti.
+# Kell on [arv].
+  L06_008_1   Kell on
+
+--- Loe ja leia (L07) ---
+L07_001       Loe sõna ja leia õige pilt.
+L07_002       Loe ja leia.
+L07_003       Mis sõna see on?
+L07_004       Loe see sõna.
+L07_005       Leia sõnale pilt.
+L07_006       Vaata esimest tähte. Mis häälikuga sõna algab?
+# [pildisõna].
+
+--- Pikk või lühike? (L08) ---
+# Kuula: [pildisõna]. Kas see häälik on pikk või lühike?
+  L08_001_1   Kuula:
+  L08_001_2   Kas see häälik on pikk või lühike?
+# [pildisõna]. Kas see häälik on pikk või lühike?
+  L08_002_1   Kas see häälik on pikk või lühike?
+# Kuula: [pildisõna]. Pikk või lühike?
+  L08_003_1   Kuula:
+  L08_003_2   Pikk või lühike?
+# [pildisõna]. Kas see häälik venib?
+  L08_004_1   Kas see häälik venib?
+# Ütle sõna [pildisõna] aeglaselt. Kas see häälik venib pikaks?
+  L08_005_1   Ütle sõna
+  L08_005_2   aeglaselt. Kas see häälik venib pikaks?
+# [pildisõna]: pikk häälik, kirjutame kaks tähte.
+  L08_006_1   pikk häälik, kirjutame kaks tähte.
+# [pildisõna]: lühike häälik, kirjutame ühe tähe.
+  L08_007_1   lühike häälik, kirjutame ühe tähe.
+
+--- Kuula ja tee (asukohad) (L09) ---
+# Puuduta seda, mis on [koht].
+  L09_001_1   Puuduta seda, mis on
+# Puuduta kõigepealt seda, mis on [koht], ja siis seda, mis on [koht].
+  L09_002_1   Puuduta kõigepealt seda, mis on
+  L09_002_2   ja siis seda, mis on
+# Mis on [koht]?
+  L09_003_1   Mis on
+# Leia, mis on [koht].
+  L09_004_1   Leia, mis on
+# [pildisõna] on [koht].
+  L09_005_1   on
+L09_006       Mõlemad õiges järjekorras.
+# Jah! Nüüd seda, mis on [koht].
+  L09_007_1   Jah! Nüüd seda, mis on
+# Õige! Ja nüüd see, mis on [koht].
+  L09_008_1   Õige! Ja nüüd see, mis on
+# Hästi! Nüüd [koht].
+  L09_009_1   Hästi! Nüüd
+L09_010       Peal tähendab kasti kohal, üleval.
+L09_011       All tähendab kasti all, allpool.
+L09_012       Vasakul on see pool, kus on sinu vasak käsi.
+L09_013       Paremal on see pool, kus on sinu parem käsi.
+
+--- Mitu silpi? (L10) ---
+# Plaksuta kaasa: [pildisõna]. Mitu silpi on selles sõnas?
+  L10_001_1   Plaksuta kaasa:
+  L10_001_2   Mitu silpi on selles sõnas?
+# [pildisõna]. Mitu silpi?
+  L10_002_1   Mitu silpi?
+# Plaksuta: [pildisõna]. Mitu korda?
+  L10_003_1   Plaksuta:
+  L10_003_2   Mitu korda?
+# Mitu silpi on sõnas [pildisõna]?
+  L10_004_1   Mitu silpi on sõnas
+# [pildisõna], [arv] silpi.
+  L10_005_1   silpi.
+# [pildisõna], üks silp.
+  L10_006_1   üks silp.
+# Plaksuta iga osa juures: [täht või number].
+  L10_007_1   Plaksuta iga osa juures:
+
+--- Mis täht on puudu? (L11) ---
+# Mis täht on puudu? [pildisõna].
+  L11_001_1   Mis täht on puudu?
+# [pildisõna]. Mis täht on puudu?
+  L11_002_1   Mis täht on puudu?
+# Leia puuduv täht: [pildisõna].
+  L11_003_1   Leia puuduv täht:
+# Mis täht käib tühja kohta? [pildisõna].
+  L11_004_1   Mis täht käib tühja kohta?
+# Ütle aeglaselt: [pildisõna]. Mis kõlab alguses?
+  L11_005_1   Ütle aeglaselt:
+  L11_005_2   Mis kõlab alguses?
+# Ütle aeglaselt: [pildisõna]. Mis kõlab lõpus?
+  L11_006_1   Ütle aeglaselt:
+  L11_006_2   Mis kõlab lõpus?
+# Ütle aeglaselt: [pildisõna]. Mis kõlab keskel?
+  L11_007_1   Ütle aeglaselt:
+  L11_007_2   Mis kõlab keskel?
+
+--- Suur ja väike täht (L12) ---
+L12_001       Leia sellele suurtähele väiketäht.
+L12_002       Leia sellele väiketähele suurtäht.
+L12_003       Ja sellele?
+L12_004       Leia paariline.
+L12_005       Mis on selle paariline?
+L12_006       Sama täht, suur ja väike.
+L12_007       Vaata kuju. Mõni väiketäht on nagu suur, ainult väiksem.
+
+--- Mis number on puudu? (L13) ---
+L13_001       Mis number on puudu?
+L13_002       Ja siin?
+L13_003       Mis number käib siia?
+L13_004       Leia puuduv number.
+# [arvude rida].
+L13_006       Loe numbrid järjest. Mis jäi vahele?
+L13_007       Siin loeme tagurpidi, nagu raketi start.
+L13_008       Siin hüppame üle ühe: kaks, neli, kuus.
+L13_009       Siin loeme viie kaupa: viis, kümme, viisteist.
+
+--- Kus on rohkem? (L14) ---
+L14_001       Kus on rohkem?
+L14_002       Kus on vähem?
+L14_003       Kumb arv on suurem?
+L14_004       Kumb arv on väiksem?
+# [arv] on suurem kui [arv].
+  L14_005_1   on suurem kui
+L14_006       Vaata kõigepealt kümneid, see on esimene number.
+L14_007       Kumb hunnik on suurem?
+L14_008       Kumb hunnik on väiksem?
+# [arv] on rohkem kui [arv].
+  L14_009_1   on rohkem kui
+# [arv] on vähem kui [arv].
+  L14_010_1   on vähem kui
+L14_011       Loenda mõlemad hunnikud.
+
+--- Mitmes? (L15) ---
+L15_001       Puuduta looma, kes on rivis viimane.
+L15_002       Puuduta looma, kes on vasakult esimene.
+L15_003       Puuduta looma, kes on vasakult teine.
+L15_004       Puuduta looma, kes on vasakult kolmas.
+L15_005       Puuduta looma, kes on vasakult neljas.
+L15_006       Puuduta looma, kes on vasakult viies.
+L15_007       Puuduta looma, kes on paremalt esimene.
+L15_008       Puuduta looma, kes on paremalt teine.
+L15_009       Puuduta looma, kes on paremalt kolmas.
+L15_010       Puuduta looma, kes on paremalt neljas.
+L15_011       Puuduta looma, kes on paremalt viies.
+# Esimene on [pildisõna].
+  L15_012_1   Esimene on
+# Teine on [pildisõna].
+  L15_013_1   Teine on
+# Kolmas on [pildisõna].
+  L15_014_1   Kolmas on
+# Neljas on [pildisõna].
+  L15_015_1   Neljas on
+# Viies on [pildisõna].
+  L15_016_1   Viies on
+# Viimane on [pildisõna].
+  L15_017_1   Viimane on
+L15_018       Alusta vasakult ja loe: esimene, teine, kolmas.
+L15_019       Alusta paremalt ja loe: esimene, teine, kolmas.
+
+--- Kujundite nimed (L16) ---
+L16_001       Ringil pole nurki.
+L16_002       Ruudul on neli ühepikkust külge.
+L16_003       Kolmnurgal on kolm nurka.
+L16_004       Ristkülikul on kaks pikka ja kaks lühikest külge.
+L16_005       Ovaal on nagu muna.
+L16_006       Romb on nagu viltu ruut.
+L16_007       Tähel on teravad tipud.
+L16_008       Süda on armastuse märk.
+L16_009       Vaata nurki ja külgi.
+
+--- Pikem või lühem? (L17) ---
+L17_001       Kumb pliiats on pikem?
+L17_002       Kumb pliiats on lühem?
+L17_003       Leia pliiats, mis on kõige pikem.
+L17_004       Leia pliiats, mis on kõige lühem.
+L17_005       See pliiats on pikem.
+L17_006       See pliiats on lühem.
+L17_007       See pliiats on kõige pikem.
+L17_008       See pliiats on kõige lühem.
+L17_009       Pliiatsid algavad samast kohast. Vaata, kus need lõpevad.
+
+--- Aastaajad (L18) ---
+L18_001       Leia talv.
+L18_002       Leia kevad.
+L18_003       Leia suvi.
+L18_004       Leia sügis.
+L18_005       Millal sajab lund?
+L18_006       Millal saab kelguga sõita?
+L18_007       Millal tulevad linnud tagasi?
+L18_008       Millal õitsevad lumikellukesed?
+L18_009       Millal saab järves ujuda?
+L18_010       Millal kasvavad maasikad?
+L18_011       Millal langevad lehed?
+L18_012       Millal korjame seeni?
+L18_013       Mis aastaaeg tuleb pärast talve?
+L18_014       Mis aastaaeg tuleb pärast kevade?
+L18_015       Mis aastaaeg tuleb pärast suve?
+L18_016       Mis aastaaeg tuleb pärast sügise?
+L18_017       Pärast talve tuleb kevad.
+L18_018       Pärast kevade tuleb suvi.
+L18_019       Pärast suve tuleb sügis.
+L18_020       Pärast sügise tuleb talv.
+L18_021       Talvel sajab lund ja puud on raagus.
+L18_022       Kevadel puhkevad pungad ja õitsevad esimesed lilled.
+L18_023       Suvel on soe ja päike paistab kaua.
+L18_024       Sügisel muutuvad lehed kollaseks ja langevad maha.
+L18_025       Vaata puud: kas lehed on rohelised, kollased või puudu?
+
+--- Tunded (L19) ---
+L19_001       Leia rõõmus nägu.
+L19_002       Leia kurb nägu.
+L19_003       Leia vihane nägu.
+L19_004       Leia üllatunud nägu.
+L19_005       Leia hirmunud nägu.
+L19_006       Leia unine nägu.
+L19_007       Kus on rõõmus nägu?
+L19_008       Kus on kurb nägu?
+L19_009       Kus on vihane nägu?
+L19_010       Kus on üllatunud nägu?
+L19_011       Kus on hirmunud nägu?
+L19_012       Kus on unine nägu?
+L19_013       Rõõmus nägu naeratab.
+L19_014       Kurval on suunurgad all.
+L19_015       Vihasel on kulmud kortsus.
+L19_016       Üllatunul on silmad ja suu suured.
+L19_017       Hirmunul on kulmud üleval ja suu värisemas.
+L19_018       Unisel vajuvad silmad kinni.
+L19_019       Kuidas sa end tunned?
+L19_020       Sõber andis sulle kingituse.
+L19_021       Täna on sinu sünnipäev.
+L19_022       Jäätis kukkus maha.
+L19_023       Sõber kolis ära.
+L19_024       Keegi lõhkus sinu liivalossi.
+L19_025       Keegi võttis küsimata sinu mänguasja.
+L19_026       Ukse taga ootas vanaema, keda sa ei oodanud.
+L19_027       Pimedas toas kostab imelik hääl.
+L19_028       On hilja õhtul ja oled terve päeva mänginud.
+L19_029       Vaata suud ja kulme.
+
+--- Mis ei sobi? (L20) ---
+L20_001       Mis ei sobi?
+L20_002       Leia loom.
+L20_003       Leia midagi, mida saab süüa.
+L20_004       Leia asi.
+# [pildisõna] on loom.
+  L20_005_1   on loom.
+# [pildisõna] on toit.
+  L20_006_1   on toit.
+# [pildisõna] on asi.
+  L20_007_1   on asi.
+# [pildisõna], [pildisõna] ja [pildisõna] on loomad.
+  L20_008_1   ja
+  L20_008_2   on loomad.
+# [pildisõna], [pildisõna] ja [pildisõna] on toit.
+  L20_009_1   ja
+  L20_009_2   on toit.
+# [pildisõna], [pildisõna] ja [pildisõna] on asjad.
+  L20_010_1   ja
+  L20_010_2   on asjad.
+L20_011       Loom liigub ja hingab.
+L20_012       Toitu saab süüa.
+L20_013       Asja on inimene teinud.
+L20_014       Mis ei sobi teistega?
+L20_015       Üks on teistsugune. Milline?
+L20_016       Mõtle, mis kolmel on ühist.
+
+--- Väikestele (L27) ---
+# Kus on [pildisõna]?
+  L27_001_1   Kus on
+
+--- Parem ja vasak (L28) ---
+L28_001       Puuduta paremat kätt.
+L28_002       Puuduta vasakut kätt.
+L28_003       See on parem käsi.
+L28_004       See on vasak käsi.
+L28_005       Mis on paremas käes? Puuduta seda.
+L28_006       Mis on vasakus käes? Puuduta seda.
+# [pildisõna] on paremas käes.
+  L28_007_1   on paremas käes.
+# [pildisõna] on vasakus käes.
+  L28_008_1   on vasakus käes.
+# Kuhu poole vaatab [pildisõna]?
+  L28_009_1   Kuhu poole vaatab
+# Kuhu poole sõidab [pildisõna]?
+  L28_010_1   Kuhu poole sõidab
+L28_011       Kuhu poole näitab nool?
+# [pildisõna] vaatab paremale.
+  L28_012_1   vaatab paremale.
+# [pildisõna] vaatab vasakule.
+  L28_013_1   vaatab vasakule.
+# [pildisõna] sõidab paremale.
+  L28_014_1   sõidab paremale.
+# [pildisõna] sõidab vasakule.
+  L28_015_1   sõidab vasakule.
+L28_016       Nool näitab paremale.
+L28_017       Nool näitab vasakule.
+L28_018       Kumb vaatab paremale?
+L28_019       Kumb vaatab vasakule?
+L28_020       See vaatab paremale.
+L28_021       See vaatab vasakule.
+L28_022       Puuduta pilti, mis on vasakul.
+L28_023       Puuduta pilti, mis on paremal.
+# [pildisõna] on vasakul.
+  L28_024_1   on vasakul.
+# [pildisõna] on paremal.
+  L28_025_1   on paremal.
+# Kus on [pildisõna]? Vasakul või paremal?
+  L28_026_1   Kus on
+  L28_026_2   Vasakul või paremal?
+L28_027       Puuduta pilti, mis on kõige vasakul.
+L28_028       Puuduta pilti, mis on kõige paremal.
+# [pildisõna] on kõige vasakul.
+  L28_029_1   on kõige vasakul.
+# [pildisõna] on kõige paremal.
+  L28_030_1   on kõige paremal.
+
+--- Häälik ja pilt (L21) ---
+L21_001       Mis algab selle häälikuga?
+L21_002       Mis lõpeb selle häälikuga?
+L21_003       Leia pilt, mille nimi algab selle häälikuga.
+L21_004       Leia pilt, mille nimi lõpeb selle häälikuga.
+L21_005       Ja selle häälikuga?
+L21_006       Kuula sõna lõppu.
+L21_007       Ütle iga pildi nimi aeglaselt. Kuula esimest häälikut.
+L21_008       Ütle iga pildi nimi aeglaselt. Kuula viimast häälikut.
+
+--- Kumb on raskem? (L22) ---
+L22_001       Kumb on raskem?
+L22_002       Kumb on kergem?
+L22_003       Mis on kõige raskem?
+L22_004       Mis on kõige kergem?
+# [pildisõna] on raskem kui [pildisõna].
+  L22_005_1   on raskem kui
+# [pildisõna] on kõige raskem.
+  L22_006_1   on kõige raskem.
+# [pildisõna] on kõige kergem.
+  L22_007_1   on kõige kergem.
+L22_008       Pildid on ühesuurused. Mõtle, kumba oleks raskem tõsta.
+L22_009       Pildid on ühesuurused. Mõtle, mida oleks kõige raskem tõsta.
+
+--- Kes mida teeb? (L23) ---
+L23_001       Kes oskab lennata?
+L23_002       Kes elab vees?
+L23_003       Kes ronib puu otsa?
+L23_004       Kes koob võrku?
+L23_005       Kellel on pikk kael?
+L23_006       Kellel on lont?
+L23_007       Kellel on triibud?
+L23_008       Kes liigub hüpates?
+L23_009       Millega saab sõita?
+L23_010       Mis annab valgust?
+L23_011       Mis näitab aega?
+L23_012       Mis kaitseb vihma eest?
+L23_013       Mida saab lugeda?
+L23_014       Kuhu saab kirja panna?
+L23_015       Öökull lendab öösel.
+L23_016       Part oskab lennata ja ujuda.
+L23_017       Flamingo oskab lennata.
+L23_018       Delfiin elab meres.
+L23_019       Orav ronib osavalt puu otsa.
+L23_020       Kass oskab puu otsa ronida.
+L23_021       Ämblik koob võrku.
+L23_022       Kaelkirjakul on pikk kael.
+L23_023       Flamingol on pikk kael.
+L23_024       Elevandil on pikk lont.
+L23_025       Sebral on mustad ja valged triibud.
+L23_026       Jänes liigub hüpates.
+L23_027       Konn hüppab kaugele.
+L23_028       Autoga saab sõita.
+L23_029       Rongiga saab sõita.
+L23_030       Lamp annab valgust.
+L23_031       Päike annab valgust ja sooja.
+L23_032       Kell näitab aega.
+L23_033       Vihmavari kaitseb vihma eest.
+L23_034       Raamatut saab lugeda.
+L23_035       Kirja saab panna ümbrikusse.
+L23_036       Mõtle, milleks neid asju kasutatakse.
+L23_037       Mõtle, kuidas need loomad liiguvad ja elavad.
+
+--- Päeva osad (L24) ---
+L24_001       Kus on hommik?
+L24_002       Kus on päev?
+L24_003       Kus on õhtu?
+L24_004       Kus on öö?
+L24_005       Leia hommik.
+L24_006       Leia päev.
+L24_007       Leia õhtu.
+L24_008       Leia öö.
+L24_009       Millal me ärkame?
+L24_010       Millal päike tõuseb?
+L24_011       Millal on päike kõige kõrgemal?
+L24_012       Millal sööme lõunat?
+L24_013       Millal päike loojub?
+L24_014       Millal paneme pidžaama selga?
+L24_015       Millal me magame?
+L24_016       Millal paistavad kuu ja tähed?
+L24_017       Mis tuleb pärast hommikut?
+L24_018       Mis tuleb pärast päeva?
+L24_019       Mis tuleb pärast õhtut?
+L24_020       Mis tuleb pärast ööd?
+L24_021       Hommikul tõuseb päike ja me ärkame.
+L24_022       Päeval on päike kõrgel ja väljas on valge.
+L24_023       Õhtul päike loojub ja taevas läheb punaseks.
+L24_024       Öösel on pime ja paistavad kuu ja tähed.
+L24_025       Pärast hommikut tuleb päev.
+L24_026       Pärast päeva tuleb õhtu.
+L24_027       Pärast õhtut tuleb öö.
+L24_028       Pärast ööd tuleb hommik.
+L24_029       Vaata päikest ja taevast.
+
+--- Foor (L25) ---
+L25_001       Mis tule ajal võib üle tee minna?
+L25_002       Mis tule ajal tuleb oodata?
+L25_003       Mis tule ajal peavad autod seisma?
+L25_004       Mis tuli ütleb autodele: ole valmis?
+L25_005       Mis tule ajal võivad autod sõita?
+L25_006       Roheline mehike: võib minna. Vaata ikka enne vasakule ja paremale.
+L25_007       Punane mehike: seisa ja oota.
+L25_008       Punane tuli: autod seisavad.
+L25_009       Kollane tuli: ole valmis, tuli vahetub.
+L25_010       Roheline tuli: autod võivad sõita.
+L25_011       Mis aitab autojuhil sind pimedas näha?
+L25_012       Mis helendab pimedas, kui sellele valgust paistab?
+L25_013       Helkur helendab pimedas, kui autotuled sellele paistavad.
+L25_014       Punane tähendab: seisa. Roheline tähendab: mine.
+
+--- Ilm ja riided (L26) ---
+L26_001       Väljas sajab lund ja on külm. Mida on hea kanda?
+L26_002       Väljas sajab vihma. Mida on hea kanda?
+L26_003       Väljas on palav ja päike paistab. Mida on hea kanda?
+L26_004       Külmaga tahame jääda soojaks.
+L26_005       Vihmaga tahame jääda kuivaks.
+L26_006       Palavaga on hea kanda vähe riideid ja mütsi päikese eest.
+L26_007       Talvemüts hoiab pea soojas.
+L26_008       Labakindad hoiavad käed soojas.
+L26_009       Kummikutega jäävad jalad kuivaks.
+L26_010       Vihmajope hoiab kuivana.
+L26_011       Sandaalides on palava ilmaga jalgadel hea.
+L26_012       Päikesemüts kaitseb pead päikese eest.
+L26_013       Vaata ilma. Mis ei sobi selle ilmaga?
+L26_014       Mis ei sobi selle ilmaga?
+
+--- Uued laused: vaheldus (L29) ---
+L29_001       Kumb on suurem?
+L29_002       Kumb on väiksem?
+L29_003       Kumb on pikem?
+L29_004       Kumb on lühem?
+L29_005       Ja nüüd?
+L29_006       Ja see?
+L29_007       Ja järgmine?
+# Otsi üles [pildisõna].
+  L29_008_1   Otsi üles
+# Otsi üles [värv].
+  L29_008_1   Otsi üles
+# Otsi üles [kujund].
+  L29_008_1   Otsi üles
+# Kus peitub [pildisõna]?
+  L29_011_1   Kus peitub
+# Kus peitub [värv]?
+  L29_011_1   Kus peitub
+# Kus peitub [kujund]?
+  L29_011_1   Kus peitub
+# Kus on [t]?
+  L04_003_1   Kus on
+# Nüüd [t].
+  L04_004_1   Nüüd
+# [t].
+L29_017       Kumb neist on raskem?
+L29_018       Kumb neist on kergem?
+L29_019       Ja paremas käes?
+L29_020       Ja vasakus käes?
+L29_021       Vasakult esimene.
+L29_022       Vasakult teine.
+L29_023       Vasakult kolmas.
+L29_024       Vasakult neljas.
+L29_025       Vasakult viies.
+L29_026       Paremalt esimene.
+L29_027       Paremalt teine.
+L29_028       Paremalt kolmas.
+L29_029       Paremalt neljas.
+L29_030       Paremalt viies.
+L29_031       Rivis viimane.
+
+========================================================================
+OSAVUSMÄNGUD
+========================================================================
+
+--- Tähememoriin (G01) ---
+G01_001       Leia suur- ja väiketähe paarid.
+G01_002       Leia paarid.
+# [täht]!
+# Paar: [täht].
+  G01_005_1   Paar:
+# Jah, [täht]!
+  G01_004_1   Jah,
+
+--- Loomade kodud (G02) ---
+# Kus elab [pildisõna]?
+  G02_001_1   Kus elab
+G02_002       Orav elab puu otsas.
+G02_003       Karu magab talvel koopas.
+G02_004       Kala elab vees.
+G02_005       Orav elab metsas puu otsas.
+G02_006       Öökull elab metsas puuõõnes.
+G02_007       Jänes elab metsas ja põllul.
+G02_008       Karu elab metsas ja magab talvel koopas.
+G02_009       Hiir elab maa all urus.
+G02_010       Konn elab tiigi ääres.
+G02_011       Part ujub tiigis.
+G02_012       Elevant elab soojal savannil.
+G02_013       Kaelkirjak elab savannil.
+G02_014       Sebra elab savannil.
+G02_015       Ämblik elab oma võrgus.
+G02_016       Kes elab siin?
+G02_017       Kes siin elab?
+
+--- Pildiotsija (G03) ---
+G03_001       Leia sama pilt.
+G03_002       Kus on samasugune?
+G03_003       Otsi sama pilt.
+
+--- Mustrirada (G04) ---
+G04_001       Mis tuleb mustris edasi?
+G04_002       Mis tuleb edasi?
+G04_003       Ja mis nüüd?
+G04_004       Mis on järgmine?
+
+--- Väikesest suureni (G05) ---
+G05_001       Väike, keskmine, suur.
+G05_002       Väike, keskmine, suur, kõige suurem.
+G05_003       Puuduta kõige väiksemast kõige suuremani.
+G05_004       Väikesest suureni.
+G05_005       Jälle väikesest suureni.
+G05_006       Alusta kõige väiksemast.
+
+--- Leia erinev (G06) ---
+G06_001       Leia, milline pilt on teistest erinev.
+G06_002       Mis on erinev?
+G06_003       Kus on teistsugune?
+G06_004       Leia erinev.
+
+--- Värvid (G07) ---
+# Leia [värv] värv.
+  G07_001_1   Leia
+  G07_001_2   värv.
+# Kus on [värv]?
+  G07_002_1   Kus on
+# Nüüd [värv].
+  G07_003_1   Nüüd
+# [värv].
+
+--- Loeme koos (G08) ---
+G08_001       Seal on üks.
+G08_002       Loenda. Kui palju neid on?
+G08_003       Mitu pilti?
+G08_004       Loenda. Mitu?
+
+--- Leia paariline (G09) ---
+G09_001       Kelle vari see on?
+G09_002       Ja see vari?
+G09_003       Kes see võiks olla?
+# See on [pildisõna].
+  G09_004_1   See on
+
+--- Suur ja väike (mäng) (G10) ---
+G10_001       Vali kõige suurem.
+G10_002       Vali kõige väiksem.
+
+--- Mis kadus? (G11) ---
+G11_001       Mis kadus?
+G11_002       Mis on puudu?
+G11_003       Vaata pilte hoolega. Üks kaob kohe ära.
+G11_004       Vaata hoolega.
+# [pildisõna] kadus.
+  G11_005_1   kadus.
+
+========================================================================
+LIIKUMISMÄNGUD JA PAUS
+========================================================================
+
+--- Liikumismängud (P01) ---
+P01_001       Tõmba tõru näpuga oravale pessa. Võid ka telefoni kallutada.
+P01_002       Kalluta telefoni ja püüa korviga õunu.
+P01_003       Kalluta telefoni ja vaata, kuhu mullid lendavad. Puuduta mulli.
+P01_004       Lohista korv puu alla. Siis raputa telefoni.
+P01_005       Kõik on korvis!
+# Korvis on [arv]!
+  P01_006_1   Korvis on
+P01_007       Korv jäi tühjaks.
+P01_008       Proovime uuesti!
+P01_009       Oih, see on lind!
+P01_010       Linde me ei püüa.
+P01_011       Lind lendab edasi.
+P01_012       Püüa ainult mulle.
+P01_013       See oli lind!
+P01_014       Las ta lendab.
+P01_015       Ettevaatust, lind!
+P01_016       Linde ei püüa.
+P01_017       Pesas!
+P01_018       Tõru on pesas!
+P01_019       Orav on rõõmus!
+P01_020       Jõudsid kohale!
+P01_021       Korv on täis!
+P01_022       Täis korv!
+P01_023       Vaata, kui palju!
+P01_024       Nii palju mulle!
+P01_025       Plõks!
+
+--- Pausi pakkumine (P02) ---
+P02_001       Kas teeme pausi või mängime edasi?
+P02_002       Hästi mängisid!
+P02_003       Tõmba tõru pessa.
+P02_004       Püüa õunad korvi.
+P02_005       Korv puu alla ja raputa!
+P02_006       Lõhu mulle.
+
+--- Puhumismängud (P03) ---
+P03_001       Puhu tuulikut! Mida tugevamini puhud, seda kiiremini see keerleb.
+P03_002       Puhu tuulikut!
+P03_003       Puhu küünlad ära! Puhu tugevalt telefoni poole.
+P03_004       Puhu küünlad ära!
+P03_005       Vaata, kuidas keerleb!
+P03_006       Tubli puhuja!
+P03_007       Palju õnne!
+P03_008       Kõik küünlad on kustu!
+P03_009       Puhu purje ja sõida sadamasse! Kalluta telefoni või liiguta näppu, et kividest mööda sõita.
+P03_010       Puhu purje ja sõida sadamasse!
+P03_011       Ettevaatust!
+P03_012       Sadamas!
+# Sadamas! Tähti: [arv].
+  P03_013_1   Sadamas! Tähti:
+P03_014       Nüüd on kaks tuulikut! Puhu mõlemat.
+P03_015       Puhu võililleseemned lendu!
+P03_016       Kõik seemned lendasid!
+P03_017       Puhu mulle!
+P03_018       Kui palju mulle!
+
+--- Iga päev ja mänguaja piir (P04) ---
+P04_001       Peseme hambaid! Alustame ülemistest hammastest.
+P04_002       Ülemised hambad, parem pool.
+P04_003       Ülemised hambad, vasak pool.
+P04_004       Alumised hambad, parem pool.
+P04_005       Alumised hambad, vasak pool.
+P04_006       Hambad on puhtad! Tubli!
+P04_011       Varsti on aeg puhata.
+P04_012       Tänaseks on mänguaeg läbi. Mängime homme edasi!
+P04_013       Terve nädal on pestud! Said medali.
+P04_014       Terve nädal on pestud! Said karika!
+
+--- Naljastuudio (P06) ---
+P06_001       Hoia nuppu all ja räägi!
+P06_002       Hoia nuppu all ja tee mõni heli!
+
+--- Hääle näidis (P05) ---
+P05_001       Tere! Mina olen Krapsik.
+
+--- Poemäng (Mängime koos) (P07) ---
+P07_001       Kas sina oled müüja või ostja?
+P07_002       Pood on avatud! Ootame ostjat.
+P07_003       Sina oled müüja. Kuula, mida ostja soovib, ja anna talle see.
+P07_004       Sina oled ostja. Ütle müüjale, mida sa soovid.
+P07_005       Maksa müüjale tõrudega.
+P07_006       Ostja ei soovinud seda. Kuula uuesti!
+P07_007       Seda pole sinu nimekirjas.
+P07_008       Aitäh!
+P07_009       Kõik on ostetud! Vahetame rolle?
+P07_010       Sõber kadus ära.
+
+--- Jõulud (P08) ---
+P08_001       Ava tänane aken!
+P08_004       Häid jõule!
+P08_002       Kuusk sai uue ehte!
+P08_003       Homme saab avada järgmise akna.
+
+--- Kahe minuti duell (Mängime koos) (P09) ---
+P09_001       Mõtle sõbrale ülesanne!

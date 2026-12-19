@@ -1,0 +1,8108 @@
+{
+ "lines": {
+  "Jah!": [
+   "K_001"
+  ],
+  "Õige!": [
+   "K_002"
+  ],
+  "Täpselt!": [
+   "K_003"
+  ],
+  "Just nii!": [
+   "K_004"
+  ],
+  "Väga hea!": [
+   "K_005"
+  ],
+  "Tubli!": [
+   "K_006"
+  ],
+  "Hästi!": [
+   "K_007"
+  ],
+  "Ongi nii!": [
+   "K_008"
+  ],
+  "Vahva!": [
+   "K_009"
+  ],
+  "Suurepärane!": [
+   "K_056"
+  ],
+  "Oi, kui tubli!": [
+   "K_057"
+  ],
+  "Oskad küll!": [
+   "K_058"
+  ],
+  "Nii osav!": [
+   "K_059"
+  ],
+  "Vau!": [
+   "K_060"
+  ],
+  "Nüüd on õige!": [
+   "K_010"
+  ],
+  "Jah, nüüd sai!": [
+   "K_011"
+  ],
+  "Said hakkama!": [
+   "K_012"
+  ],
+  "Proovisid uuesti, ja õige!": [
+   "K_013"
+  ],
+  "Proovi veel.": [
+   "K_014"
+  ],
+  "Peaaegu.": [
+   "K_015"
+  ],
+  "Vaatame uuesti.": [
+   "K_016"
+  ],
+  "Mitte päris.": [
+   "K_017"
+  ],
+  "Vaata veel kord.": [
+   "K_018"
+  ],
+  "Proovi teist.": [
+   "K_019"
+  ],
+  "Vaata, see siin.": [
+   "K_020"
+  ],
+  "Õige on see.": [
+   "K_021"
+  ],
+  "Vaata, siin see on.": [
+   "K_022"
+  ],
+  "Jah, see.": [
+   "K_023"
+  ],
+  "Aitäh harjutamast!": [
+   "K_024"
+  ],
+  "Valmis! Võime nüüd pausi teha.": [
+   "K_025"
+  ],
+  "Hästi harjutasid. Teeme pausi?": [
+   "K_026"
+  ],
+  "Proovisid uuesti ja said hakkama!": [
+   "K_027"
+  ],
+  "Nüüd on {x} täpne!": [
+   "K_028_1",
+   "{x}|mid",
+   "K_028_2"
+  ],
+  "Ilus {x}!": [
+   "K_029_1",
+   "{x}|end"
+  ],
+  "{x} on valmis!": [
+   "{x}|mid",
+   "K_030_1"
+  ],
+  "Täpselt joont mööda!": [
+   "K_031"
+  ],
+  "Hästi joonistasid!": [
+   "K_032"
+  ],
+  "Väga ilus {x}!": [
+   "K_033_1",
+   "{x}|end"
+  ],
+  "Vaat see on {x}!": [
+   "K_034_1",
+   "{x}|end"
+  ],
+  "Kena ja ühtlane!": [
+   "K_035"
+  ],
+  "Nii see käibki!": [
+   "K_036"
+  ],
+  "Hästi kuulasid!": [
+   "K_037"
+  ],
+  "Kuulasid hoolega!": [
+   "K_038"
+  ],
+  "Hea kõrv!": [
+   "K_039"
+  ],
+  "Hästi loendasid!": [
+   "K_040"
+  ],
+  "Loendasid hoolega!": [
+   "K_053"
+  ],
+  "Täpselt loendatud!": [
+   "K_054"
+  ],
+  "Sa lugesid ise!": [
+   "K_041"
+  ],
+  "Ise lugesid!": [
+   "K_042"
+  ],
+  "Hästi lugesid!": [
+   "K_055"
+  ],
+  "Hästi vaatasid!": [
+   "K_043"
+  ],
+  "Vaatasid hoolega!": [
+   "K_044"
+  ],
+  "Terane silm!": [
+   "K_045"
+  ],
+  "Hästi arvutasid!": [
+   "K_046"
+  ],
+  "Arvutasid ise!": [
+   "K_047"
+  ],
+  "Täpselt arvutatud!": [
+   "K_048"
+  ],
+  "Hästi plaksutasid!": [
+   "K_049"
+  ],
+  "Hästi mõtlesid!": [
+   "K_050"
+  ],
+  "Täpselt vaadatud!": [
+   "K_051"
+  ],
+  "Tark mõte!": [
+   "K_052"
+  ],
+  "Proovi sõrmega ekraanile täht {x} kirjutada. Alusta rohelisest täpist.": [
+   "L01_001_1",
+   "{x}|mid",
+   "L01_001_2"
+  ],
+  "Proovi sõrmega ekraanile number {x} kirjutada. Alusta rohelisest täpist.": [
+   "L01_002_1",
+   "{x}|mid",
+   "L01_002_2"
+  ],
+  "Nüüd täht {x}.": [
+   "L01_003_1",
+   "{x}|end"
+  ],
+  "Järgmine täht: {x}.": [
+   "L01_004_1",
+   "{x}|end"
+  ],
+  "Kirjuta {x}.": [
+   "L01_005_1",
+   "{x}|end"
+  ],
+  "Ja nüüd {x}.": [
+   "L01_006_1",
+   "{x}|end"
+  ],
+  "Proovi tähte {x}.": [
+   "L01_007_1",
+   "{x}|end"
+  ],
+  "Nüüd tuleb {x}.": [
+   "L01_008_1",
+   "{x}|end"
+  ],
+  "Nüüd number {x}.": [
+   "L01_009_1",
+   "{x}|end"
+  ],
+  "Järgmine number: {x}.": [
+   "L01_010_1",
+   "{x}|end"
+  ],
+  "Proovi numbrit {x}.": [
+   "L01_011_1",
+   "{x}|end"
+  ],
+  "Vaata pilti. Mis häälikuga algab sõna {w}?": [
+   "L02_001_1",
+   "{w}|end"
+  ],
+  "Mis häälikuga algab {w}?": [
+   "L02_002_1",
+   "{w}|end"
+  ],
+  "{w}. Mis on esimene häälik?": [
+   "{w}|end",
+   "L02_003_1"
+  ],
+  "Kuula: {w}. Millega see algab?": [
+   "L02_004_1",
+   "{w}|end",
+   "L02_004_2"
+  ],
+  "Ja nüüd {w}. Mis kõlab alguses?": [
+   "L02_005_1",
+   "{w}|end",
+   "L02_005_2"
+  ],
+  "Kuula sõna {w}. Mis häälik on sõna lõpus?": [
+   "L02_006_1",
+   "{w}|end",
+   "L02_006_2"
+  ],
+  "Mis häälik on lõpus: {w}?": [
+   "L02_007_1",
+   "{w}|end"
+  ],
+  "{w}. Mis on viimane häälik?": [
+   "{w}|end",
+   "L02_008_1"
+  ],
+  "Kuula lõppu: {w}. Mis seal on?": [
+   "L02_009_1",
+   "{w}|end",
+   "L02_009_2"
+  ],
+  "Ja nüüd {w}. Millega see lõpeb?": [
+   "L02_010_1",
+   "{w}|end",
+   "L02_010_2"
+  ],
+  "Kuula: {w}. Mis on kõige esimene häälik?": [
+   "L02_011_1",
+   "{w}|end",
+   "L02_011_2"
+  ],
+  "Kuula: {w}. Mis on kõige viimane häälik?": [
+   "L02_012_1",
+   "{w}|end",
+   "L02_012_2"
+  ],
+  "{w}. Mis on kõige esimene häälik?": [
+   "{w}|end",
+   "L02_013_1"
+  ],
+  "{w}. Mis on kõige viimane häälik?": [
+   "{w}|end",
+   "L02_014_1"
+  ],
+  "{x}, nagu {w}.": [
+   "{x}|mid",
+   "L02_015_1",
+   "{w}|end"
+  ],
+  "{snd}, nagu {w}.": [
+   "{snd}|mid",
+   "L02_016_1",
+   "{w}|end"
+  ],
+  "{w} lõpus on {snd}.": [
+   "{w}|mid",
+   "L02_017_1",
+   "{snd}|end"
+  ],
+  "{w} algab sellega.": [
+   "{w}|mid",
+   "L02_018_1"
+  ],
+  "{w} lõpus on {x}.": [
+   "{w}|mid",
+   "L02_019_1",
+   "{x}|end"
+  ],
+  "{w} lõpeb sellega.": [
+   "{w}|mid",
+   "L02_020_1"
+  ],
+  "Arvuta. Kui palju on {sum}?": [
+   "L03_001_1",
+   "{sum}|end"
+  ],
+  "Kui palju on {sum}?": [
+   "L03_002_1",
+   "{sum}|end"
+  ],
+  "{sum}. Mitu kokku?": [
+   "{sum}|end",
+   "L03_003_1"
+  ],
+  "{sum}. Mitu see on?": [
+   "{sum}|end",
+   "L03_004_1"
+  ],
+  "Ja nüüd: {sum}?": [
+   "L03_005_1",
+   "{sum}|end"
+  ],
+  "{sum} on {n}.": [
+   "{sum}|mid",
+   "L03_006_1",
+   "{n}|end"
+  ],
+  "Liida: {n} ja {n}.": [
+   "L03_007_1",
+   "{n}|mid",
+   "L03_007_2",
+   "{n}|end"
+  ],
+  "Loenda pildid. Kui palju neid on?": [
+   "L03_008"
+  ],
+  "Kui palju neid on?": [
+   "L03_009"
+  ],
+  "Mitu pilti näed?": [
+   "L03_010"
+  ],
+  "Loenda. Mitu on?": [
+   "L03_011"
+  ],
+  "Loeme kokku. Mitu?": [
+   "L03_012"
+  ],
+  "Loe kõik pildid kokku, ükshaaval näpuga.": [
+   "L03_013"
+  ],
+  "Puuduta näpuga iga pilti ja loe valjusti.": [
+   "L03_014"
+  ],
+  "Üks.": [
+   "L03_015"
+  ],
+  "Neid on {nw}.": [
+   "L03_016_1",
+   "{nw}|end"
+  ],
+  "Vaata täppe. Alusta suuremast arvust ja loe edasi.": [
+   "L03_017"
+  ],
+  "Vaata täppe. Loe need, mis jäävad alles.": [
+   "L03_018"
+  ],
+  "Igas reas on ühepalju täppe. Loe kõik kokku.": [
+   "L03_019"
+  ],
+  "Vaata rühmi. Mitu täppi on ühes rühmas?": [
+   "L03_020"
+  ],
+  "Leia kujund: {sh}.": [
+   "L04_001_1",
+   "{sh}|end"
+  ],
+  "Leia {sh}.": [
+   "L04_002_1",
+   "{sh}|end"
+  ],
+  "Kus on {sh}?": [
+   "L04_003_1",
+   "{sh}|end"
+  ],
+  "Nüüd {sh}.": [
+   "L04_004_1",
+   "{sh}|end"
+  ],
+  "See on {sh}.": [
+   "L04_005_1",
+   "{sh}|end"
+  ],
+  "{sh}.": [
+   "{sh}|end"
+  ],
+  "Leia suur {sh}.": [
+   "L04_007_1",
+   "{sh}|end"
+  ],
+  "Kus on suur {sh}?": [
+   "L04_008_1",
+   "{sh}|end"
+  ],
+  "Suur {sh}.": [
+   "L04_009_1",
+   "{sh}|end"
+  ],
+  "Vaata hoolega: kumb on täpselt samasugune?": [
+   "L04_010"
+  ],
+  "Suur kujund võtab rohkem ruumi.": [
+   "L04_011"
+  ],
+  "Vaata mustrit: {shl}. Mis tuleb edasi?": [
+   "L04_012_1",
+   "{shl}|end",
+   "L04_012_2"
+  ],
+  "{shl}. Mis edasi?": [
+   "{shl}|end",
+   "L04_013_1"
+  ],
+  "{shl}. Mis tuleb järgmiseks?": [
+   "{shl}|end",
+   "L04_014_1"
+  ],
+  "{shl}. Ja siis?": [
+   "{shl}|end",
+   "L04_015_1"
+  ],
+  "Ütle muster valjusti: {shl}. Mis tuleb edasi?": [
+   "L04_016_1",
+   "{shl}|end",
+   "L04_016_2"
+  ],
+  "Leia täht {x}.": [
+   "L05_001_1",
+   "{x}|end"
+  ],
+  "Täht {x}.": [
+   "L05_002_1",
+   "{x}|end"
+  ],
+  "Kus on {x}?": [
+   "L05_003_1",
+   "{x}|end"
+  ],
+  "Leia {x}.": [
+   "L05_004_1",
+   "{x}|end"
+  ],
+  "Leia number {x}.": [
+   "L05_005_1",
+   "{x}|end"
+  ],
+  "Number {x}.": [
+   "L05_006_1",
+   "{x}|end"
+  ],
+  "Nüüd {x}.": [
+   "L05_007_1",
+   "{x}|end"
+  ],
+  "See on {x}.": [
+   "L05_008_1",
+   "{x}|end"
+  ],
+  "Kuula: täht {x}.": [
+   "L05_009_1",
+   "{x}|end"
+  ],
+  "Kuula: {n}. Sellel numbril on kaks numbrimärki.": [
+   "L05_010_1",
+   "{n}|end",
+   "L05_010_2"
+  ],
+  "Kuula: number {x}.": [
+   "L05_011_1",
+   "{x}|end"
+  ],
+  "Vaata kella. Mis kell on?": [
+   "L06_001"
+  ],
+  "Mis kell nüüd on?": [
+   "L06_002"
+  ],
+  "Ja nüüd? Mis kell?": [
+   "L06_003"
+  ],
+  "Vaata lühikest osutit. Mis kell?": [
+   "L06_004"
+  ],
+  "Vaata lühikest osutit.": [
+   "L06_005"
+  ],
+  "Mis kell siin on?": [
+   "L06_006"
+  ],
+  "Pikk osuti on kaheteistkümne peal. Vaata, millele näitab lühike osuti.": [
+   "L06_007"
+  ],
+  "Kell on {nw}.": [
+   "L06_008_1",
+   "{nw}|end"
+  ],
+  "Loe sõna ja leia õige pilt.": [
+   "L07_001"
+  ],
+  "Loe ja leia.": [
+   "L07_002"
+  ],
+  "Mis sõna see on?": [
+   "L07_003"
+  ],
+  "Loe see sõna.": [
+   "L07_004"
+  ],
+  "Leia sõnale pilt.": [
+   "L07_005"
+  ],
+  "Vaata esimest tähte. Mis häälikuga sõna algab?": [
+   "L07_006"
+  ],
+  "{w}.": [
+   "{w}|end"
+  ],
+  "Kuula: {w}. Kas see häälik on pikk või lühike?": [
+   "L08_001_1",
+   "{w}|end",
+   "L08_001_2"
+  ],
+  "{w}. Kas see häälik on pikk või lühike?": [
+   "{w}|end",
+   "L08_002_1"
+  ],
+  "Kuula: {w}. Pikk või lühike?": [
+   "L08_003_1",
+   "{w}|end",
+   "L08_003_2"
+  ],
+  "{w}. Kas see häälik venib?": [
+   "{w}|end",
+   "L08_004_1"
+  ],
+  "Ütle sõna {w} aeglaselt. Kas see häälik venib pikaks?": [
+   "L08_005_1",
+   "{w}|mid",
+   "L08_005_2"
+  ],
+  "{w}: pikk häälik, kirjutame kaks tähte.": [
+   "{w}|mid",
+   "L08_006_1"
+  ],
+  "{w}: lühike häälik, kirjutame ühe tähe.": [
+   "{w}|mid",
+   "L08_007_1"
+  ],
+  "Puuduta seda, mis on {p}.": [
+   "L09_001_1",
+   "{p}|end"
+  ],
+  "Puuduta kõigepealt seda, mis on {p}, ja siis seda, mis on {p}.": [
+   "L09_002_1",
+   "{p}|mid",
+   "L09_002_2",
+   "{p}|end"
+  ],
+  "Mis on {p}?": [
+   "L09_003_1",
+   "{p}|end"
+  ],
+  "Leia, mis on {p}.": [
+   "L09_004_1",
+   "{p}|end"
+  ],
+  "{w} on {p}.": [
+   "{w}|mid",
+   "L09_005_1",
+   "{p}|end"
+  ],
+  "Mõlemad õiges järjekorras.": [
+   "L09_006"
+  ],
+  "Jah! Nüüd seda, mis on {p}.": [
+   "L09_007_1",
+   "{p}|end"
+  ],
+  "Õige! Ja nüüd see, mis on {p}.": [
+   "L09_008_1",
+   "{p}|end"
+  ],
+  "Hästi! Nüüd {p}.": [
+   "L09_009_1",
+   "{p}|end"
+  ],
+  "Peal tähendab kasti kohal, üleval.": [
+   "L09_010"
+  ],
+  "All tähendab kasti all, allpool.": [
+   "L09_011"
+  ],
+  "Vasakul on see pool, kus on sinu vasak käsi.": [
+   "L09_012"
+  ],
+  "Paremal on see pool, kus on sinu parem käsi.": [
+   "L09_013"
+  ],
+  "Plaksuta kaasa: {w}. Mitu silpi on selles sõnas?": [
+   "L10_001_1",
+   "{w}|end",
+   "L10_001_2"
+  ],
+  "{w}. Mitu silpi?": [
+   "{w}|end",
+   "L10_002_1"
+  ],
+  "Plaksuta: {w}. Mitu korda?": [
+   "L10_003_1",
+   "{w}|end",
+   "L10_003_2"
+  ],
+  "Mitu silpi on sõnas {w}?": [
+   "L10_004_1",
+   "{w}|end"
+  ],
+  "{w}, {nw} silpi.": [
+   "{w}|mid",
+   "{nw}|mid",
+   "L10_005_1"
+  ],
+  "{w}, üks silp.": [
+   "{w}|mid",
+   "L10_006_1"
+  ],
+  "Plaksuta iga osa juures: {x}.": [
+   "L10_007_1",
+   "{x}|end"
+  ],
+  "Mis täht on puudu? {w}.": [
+   "L11_001_1",
+   "{w}|end"
+  ],
+  "{w}. Mis täht on puudu?": [
+   "{w}|end",
+   "L11_002_1"
+  ],
+  "Leia puuduv täht: {w}.": [
+   "L11_003_1",
+   "{w}|end"
+  ],
+  "Mis täht käib tühja kohta? {w}.": [
+   "L11_004_1",
+   "{w}|end"
+  ],
+  "Ütle aeglaselt: {w}. Mis kõlab alguses?": [
+   "L11_005_1",
+   "{w}|end",
+   "L11_005_2"
+  ],
+  "Ütle aeglaselt: {w}. Mis kõlab lõpus?": [
+   "L11_006_1",
+   "{w}|end",
+   "L11_006_2"
+  ],
+  "Ütle aeglaselt: {w}. Mis kõlab keskel?": [
+   "L11_007_1",
+   "{w}|end",
+   "L11_007_2"
+  ],
+  "Leia sellele suurtähele väiketäht.": [
+   "L12_001"
+  ],
+  "Leia sellele väiketähele suurtäht.": [
+   "L12_002"
+  ],
+  "Ja sellele?": [
+   "L12_003"
+  ],
+  "Leia paariline.": [
+   "L12_004"
+  ],
+  "Mis on selle paariline?": [
+   "L12_005"
+  ],
+  "Sama täht, suur ja väike.": [
+   "L12_006"
+  ],
+  "Vaata kuju. Mõni väiketäht on nagu suur, ainult väiksem.": [
+   "L12_007"
+  ],
+  "Mis number on puudu?": [
+   "L13_001"
+  ],
+  "Ja siin?": [
+   "L13_002"
+  ],
+  "Mis number käib siia?": [
+   "L13_003"
+  ],
+  "Leia puuduv number.": [
+   "L13_004"
+  ],
+  "{nums}.": [
+   "{nums}|end"
+  ],
+  "Loe numbrid järjest. Mis jäi vahele?": [
+   "L13_006"
+  ],
+  "Siin loeme tagurpidi, nagu raketi start.": [
+   "L13_007"
+  ],
+  "Siin hüppame üle ühe: kaks, neli, kuus.": [
+   "L13_008"
+  ],
+  "Siin loeme viie kaupa: viis, kümme, viisteist.": [
+   "L13_009"
+  ],
+  "Kus on rohkem?": [
+   "L14_001"
+  ],
+  "Kus on vähem?": [
+   "L14_002"
+  ],
+  "Kumb arv on suurem?": [
+   "L14_003"
+  ],
+  "Kumb arv on väiksem?": [
+   "L14_004"
+  ],
+  "{n} on suurem kui {n}.": [
+   "{n}|mid",
+   "L14_005_1",
+   "{n}|end"
+  ],
+  "Vaata kõigepealt kümneid, see on esimene number.": [
+   "L14_006"
+  ],
+  "Kumb hunnik on suurem?": [
+   "L14_007"
+  ],
+  "Kumb hunnik on väiksem?": [
+   "L14_008"
+  ],
+  "{n} on rohkem kui {n}.": [
+   "{n}|mid",
+   "L14_009_1",
+   "{n}|end"
+  ],
+  "{n} on vähem kui {n}.": [
+   "{n}|mid",
+   "L14_010_1",
+   "{n}|end"
+  ],
+  "Loenda mõlemad hunnikud.": [
+   "L14_011"
+  ],
+  "Puuduta looma, kes on rivis viimane.": [
+   "L15_001"
+  ],
+  "Puuduta looma, kes on vasakult esimene.": [
+   "L15_002"
+  ],
+  "Puuduta looma, kes on vasakult teine.": [
+   "L15_003"
+  ],
+  "Puuduta looma, kes on vasakult kolmas.": [
+   "L15_004"
+  ],
+  "Puuduta looma, kes on vasakult neljas.": [
+   "L15_005"
+  ],
+  "Puuduta looma, kes on vasakult viies.": [
+   "L15_006"
+  ],
+  "Puuduta looma, kes on paremalt esimene.": [
+   "L15_007"
+  ],
+  "Puuduta looma, kes on paremalt teine.": [
+   "L15_008"
+  ],
+  "Puuduta looma, kes on paremalt kolmas.": [
+   "L15_009"
+  ],
+  "Puuduta looma, kes on paremalt neljas.": [
+   "L15_010"
+  ],
+  "Puuduta looma, kes on paremalt viies.": [
+   "L15_011"
+  ],
+  "Esimene on {w}.": [
+   "L15_012_1",
+   "{w}|end"
+  ],
+  "Teine on {w}.": [
+   "L15_013_1",
+   "{w}|end"
+  ],
+  "Kolmas on {w}.": [
+   "L15_014_1",
+   "{w}|end"
+  ],
+  "Neljas on {w}.": [
+   "L15_015_1",
+   "{w}|end"
+  ],
+  "Viies on {w}.": [
+   "L15_016_1",
+   "{w}|end"
+  ],
+  "Viimane on {w}.": [
+   "L15_017_1",
+   "{w}|end"
+  ],
+  "Alusta vasakult ja loe: esimene, teine, kolmas.": [
+   "L15_018"
+  ],
+  "Alusta paremalt ja loe: esimene, teine, kolmas.": [
+   "L15_019"
+  ],
+  "Ringil pole nurki.": [
+   "L16_001"
+  ],
+  "Ruudul on neli ühepikkust külge.": [
+   "L16_002"
+  ],
+  "Kolmnurgal on kolm nurka.": [
+   "L16_003"
+  ],
+  "Ristkülikul on kaks pikka ja kaks lühikest külge.": [
+   "L16_004"
+  ],
+  "Ovaal on nagu muna.": [
+   "L16_005"
+  ],
+  "Romb on nagu viltu ruut.": [
+   "L16_006"
+  ],
+  "Tähel on teravad tipud.": [
+   "L16_007"
+  ],
+  "Süda on armastuse märk.": [
+   "L16_008"
+  ],
+  "Vaata nurki ja külgi.": [
+   "L16_009"
+  ],
+  "Kumb pliiats on pikem?": [
+   "L17_001"
+  ],
+  "Kumb pliiats on lühem?": [
+   "L17_002"
+  ],
+  "Leia pliiats, mis on kõige pikem.": [
+   "L17_003"
+  ],
+  "Leia pliiats, mis on kõige lühem.": [
+   "L17_004"
+  ],
+  "See pliiats on pikem.": [
+   "L17_005"
+  ],
+  "See pliiats on lühem.": [
+   "L17_006"
+  ],
+  "See pliiats on kõige pikem.": [
+   "L17_007"
+  ],
+  "See pliiats on kõige lühem.": [
+   "L17_008"
+  ],
+  "Pliiatsid algavad samast kohast. Vaata, kus need lõpevad.": [
+   "L17_009"
+  ],
+  "Leia talv.": [
+   "L18_001"
+  ],
+  "Leia kevad.": [
+   "L18_002"
+  ],
+  "Leia suvi.": [
+   "L18_003"
+  ],
+  "Leia sügis.": [
+   "L18_004"
+  ],
+  "Millal sajab lund?": [
+   "L18_005"
+  ],
+  "Millal saab kelguga sõita?": [
+   "L18_006"
+  ],
+  "Millal tulevad linnud tagasi?": [
+   "L18_007"
+  ],
+  "Millal õitsevad lumikellukesed?": [
+   "L18_008"
+  ],
+  "Millal saab järves ujuda?": [
+   "L18_009"
+  ],
+  "Millal kasvavad maasikad?": [
+   "L18_010"
+  ],
+  "Millal langevad lehed?": [
+   "L18_011"
+  ],
+  "Millal korjame seeni?": [
+   "L18_012"
+  ],
+  "Mis aastaaeg tuleb pärast talve?": [
+   "L18_013"
+  ],
+  "Mis aastaaeg tuleb pärast kevade?": [
+   "L18_014"
+  ],
+  "Mis aastaaeg tuleb pärast suve?": [
+   "L18_015"
+  ],
+  "Mis aastaaeg tuleb pärast sügise?": [
+   "L18_016"
+  ],
+  "Pärast talve tuleb kevad.": [
+   "L18_017"
+  ],
+  "Pärast kevade tuleb suvi.": [
+   "L18_018"
+  ],
+  "Pärast suve tuleb sügis.": [
+   "L18_019"
+  ],
+  "Pärast sügise tuleb talv.": [
+   "L18_020"
+  ],
+  "Talvel sajab lund ja puud on raagus.": [
+   "L18_021"
+  ],
+  "Kevadel puhkevad pungad ja õitsevad esimesed lilled.": [
+   "L18_022"
+  ],
+  "Suvel on soe ja päike paistab kaua.": [
+   "L18_023"
+  ],
+  "Sügisel muutuvad lehed kollaseks ja langevad maha.": [
+   "L18_024"
+  ],
+  "Vaata puud: kas lehed on rohelised, kollased või puudu?": [
+   "L18_025"
+  ],
+  "Leia rõõmus nägu.": [
+   "L19_001"
+  ],
+  "Leia kurb nägu.": [
+   "L19_002"
+  ],
+  "Leia vihane nägu.": [
+   "L19_003"
+  ],
+  "Leia üllatunud nägu.": [
+   "L19_004"
+  ],
+  "Leia hirmunud nägu.": [
+   "L19_005"
+  ],
+  "Leia unine nägu.": [
+   "L19_006"
+  ],
+  "Kus on rõõmus nägu?": [
+   "L19_007"
+  ],
+  "Kus on kurb nägu?": [
+   "L19_008"
+  ],
+  "Kus on vihane nägu?": [
+   "L19_009"
+  ],
+  "Kus on üllatunud nägu?": [
+   "L19_010"
+  ],
+  "Kus on hirmunud nägu?": [
+   "L19_011"
+  ],
+  "Kus on unine nägu?": [
+   "L19_012"
+  ],
+  "Rõõmus nägu naeratab.": [
+   "L19_013"
+  ],
+  "Kurval on suunurgad all.": [
+   "L19_014"
+  ],
+  "Vihasel on kulmud kortsus.": [
+   "L19_015"
+  ],
+  "Üllatunul on silmad ja suu suured.": [
+   "L19_016"
+  ],
+  "Hirmunul on kulmud üleval ja suu värisemas.": [
+   "L19_017"
+  ],
+  "Unisel vajuvad silmad kinni.": [
+   "L19_018"
+  ],
+  "Kuidas sa end tunned?": [
+   "L19_019"
+  ],
+  "Sõber andis sulle kingituse.": [
+   "L19_020"
+  ],
+  "Täna on sinu sünnipäev.": [
+   "L19_021"
+  ],
+  "Jäätis kukkus maha.": [
+   "L19_022"
+  ],
+  "Sõber kolis ära.": [
+   "L19_023"
+  ],
+  "Keegi lõhkus sinu liivalossi.": [
+   "L19_024"
+  ],
+  "Keegi võttis küsimata sinu mänguasja.": [
+   "L19_025"
+  ],
+  "Ukse taga ootas vanaema, keda sa ei oodanud.": [
+   "L19_026"
+  ],
+  "Pimedas toas kostab imelik hääl.": [
+   "L19_027"
+  ],
+  "On hilja õhtul ja oled terve päeva mänginud.": [
+   "L19_028"
+  ],
+  "Vaata suud ja kulme.": [
+   "L19_029"
+  ],
+  "Mis ei sobi?": [
+   "L20_001"
+  ],
+  "Leia loom.": [
+   "L20_002"
+  ],
+  "Leia midagi, mida saab süüa.": [
+   "L20_003"
+  ],
+  "Leia asi.": [
+   "L20_004"
+  ],
+  "{w} on loom.": [
+   "{w}|mid",
+   "L20_005_1"
+  ],
+  "{w} on toit.": [
+   "{w}|mid",
+   "L20_006_1"
+  ],
+  "{w} on asi.": [
+   "{w}|mid",
+   "L20_007_1"
+  ],
+  "{w}, {w} ja {w} on loomad.": [
+   "{w}|mid",
+   "{w}|mid",
+   "L20_008_1",
+   "{w}|mid",
+   "L20_008_2"
+  ],
+  "{w}, {w} ja {w} on toit.": [
+   "{w}|mid",
+   "{w}|mid",
+   "L20_009_1",
+   "{w}|mid",
+   "L20_009_2"
+  ],
+  "{w}, {w} ja {w} on asjad.": [
+   "{w}|mid",
+   "{w}|mid",
+   "L20_010_1",
+   "{w}|mid",
+   "L20_010_2"
+  ],
+  "Loom liigub ja hingab.": [
+   "L20_011"
+  ],
+  "Toitu saab süüa.": [
+   "L20_012"
+  ],
+  "Asja on inimene teinud.": [
+   "L20_013"
+  ],
+  "Mis ei sobi teistega?": [
+   "L20_014"
+  ],
+  "Üks on teistsugune. Milline?": [
+   "L20_015"
+  ],
+  "Mõtle, mis kolmel on ühist.": [
+   "L20_016"
+  ],
+  "Kus on {w}?": [
+   "L27_001_1",
+   "{w}|end"
+  ],
+  "Puuduta paremat kätt.": [
+   "L28_001"
+  ],
+  "Puuduta vasakut kätt.": [
+   "L28_002"
+  ],
+  "See on parem käsi.": [
+   "L28_003"
+  ],
+  "See on vasak käsi.": [
+   "L28_004"
+  ],
+  "Mis on paremas käes? Puuduta seda.": [
+   "L28_005"
+  ],
+  "Mis on vasakus käes? Puuduta seda.": [
+   "L28_006"
+  ],
+  "{w} on paremas käes.": [
+   "{w}|mid",
+   "L28_007_1"
+  ],
+  "{w} on vasakus käes.": [
+   "{w}|mid",
+   "L28_008_1"
+  ],
+  "Kuhu poole vaatab {w}?": [
+   "L28_009_1",
+   "{w}|end"
+  ],
+  "Kuhu poole sõidab {w}?": [
+   "L28_010_1",
+   "{w}|end"
+  ],
+  "Kuhu poole näitab nool?": [
+   "L28_011"
+  ],
+  "{w} vaatab paremale.": [
+   "{w}|mid",
+   "L28_012_1"
+  ],
+  "{w} vaatab vasakule.": [
+   "{w}|mid",
+   "L28_013_1"
+  ],
+  "{w} sõidab paremale.": [
+   "{w}|mid",
+   "L28_014_1"
+  ],
+  "{w} sõidab vasakule.": [
+   "{w}|mid",
+   "L28_015_1"
+  ],
+  "Nool näitab paremale.": [
+   "L28_016"
+  ],
+  "Nool näitab vasakule.": [
+   "L28_017"
+  ],
+  "Kumb vaatab paremale?": [
+   "L28_018"
+  ],
+  "Kumb vaatab vasakule?": [
+   "L28_019"
+  ],
+  "See vaatab paremale.": [
+   "L28_020"
+  ],
+  "See vaatab vasakule.": [
+   "L28_021"
+  ],
+  "Puuduta pilti, mis on vasakul.": [
+   "L28_022"
+  ],
+  "Puuduta pilti, mis on paremal.": [
+   "L28_023"
+  ],
+  "{w} on vasakul.": [
+   "{w}|mid",
+   "L28_024_1"
+  ],
+  "{w} on paremal.": [
+   "{w}|mid",
+   "L28_025_1"
+  ],
+  "Kus on {w}? Vasakul või paremal?": [
+   "L28_026_1",
+   "{w}|end",
+   "L28_026_2"
+  ],
+  "Puuduta pilti, mis on kõige vasakul.": [
+   "L28_027"
+  ],
+  "Puuduta pilti, mis on kõige paremal.": [
+   "L28_028"
+  ],
+  "{w} on kõige vasakul.": [
+   "{w}|mid",
+   "L28_029_1"
+  ],
+  "{w} on kõige paremal.": [
+   "{w}|mid",
+   "L28_030_1"
+  ],
+  "Mis algab selle häälikuga?": [
+   "L21_001"
+  ],
+  "Mis lõpeb selle häälikuga?": [
+   "L21_002"
+  ],
+  "Leia pilt, mille nimi algab selle häälikuga.": [
+   "L21_003"
+  ],
+  "Leia pilt, mille nimi lõpeb selle häälikuga.": [
+   "L21_004"
+  ],
+  "Ja selle häälikuga?": [
+   "L21_005"
+  ],
+  "Kuula sõna lõppu.": [
+   "L21_006"
+  ],
+  "Ütle iga pildi nimi aeglaselt. Kuula esimest häälikut.": [
+   "L21_007"
+  ],
+  "Ütle iga pildi nimi aeglaselt. Kuula viimast häälikut.": [
+   "L21_008"
+  ],
+  "Kumb on raskem?": [
+   "L22_001"
+  ],
+  "Kumb on kergem?": [
+   "L22_002"
+  ],
+  "Mis on kõige raskem?": [
+   "L22_003"
+  ],
+  "Mis on kõige kergem?": [
+   "L22_004"
+  ],
+  "{w} on raskem kui {w}.": [
+   "{w}|mid",
+   "L22_005_1",
+   "{w}|end"
+  ],
+  "{w} on kõige raskem.": [
+   "{w}|mid",
+   "L22_006_1"
+  ],
+  "{w} on kõige kergem.": [
+   "{w}|mid",
+   "L22_007_1"
+  ],
+  "Pildid on ühesuurused. Mõtle, kumba oleks raskem tõsta.": [
+   "L22_008"
+  ],
+  "Pildid on ühesuurused. Mõtle, mida oleks kõige raskem tõsta.": [
+   "L22_009"
+  ],
+  "Kes oskab lennata?": [
+   "L23_001"
+  ],
+  "Kes elab vees?": [
+   "L23_002"
+  ],
+  "Kes ronib puu otsa?": [
+   "L23_003"
+  ],
+  "Kes koob võrku?": [
+   "L23_004"
+  ],
+  "Kellel on pikk kael?": [
+   "L23_005"
+  ],
+  "Kellel on lont?": [
+   "L23_006"
+  ],
+  "Kellel on triibud?": [
+   "L23_007"
+  ],
+  "Kes liigub hüpates?": [
+   "L23_008"
+  ],
+  "Millega saab sõita?": [
+   "L23_009"
+  ],
+  "Mis annab valgust?": [
+   "L23_010"
+  ],
+  "Mis näitab aega?": [
+   "L23_011"
+  ],
+  "Mis kaitseb vihma eest?": [
+   "L23_012"
+  ],
+  "Mida saab lugeda?": [
+   "L23_013"
+  ],
+  "Kuhu saab kirja panna?": [
+   "L23_014"
+  ],
+  "Öökull lendab öösel.": [
+   "L23_015"
+  ],
+  "Part oskab lennata ja ujuda.": [
+   "L23_016"
+  ],
+  "Flamingo oskab lennata.": [
+   "L23_017"
+  ],
+  "Delfiin elab meres.": [
+   "L23_018"
+  ],
+  "Orav ronib osavalt puu otsa.": [
+   "L23_019"
+  ],
+  "Kass oskab puu otsa ronida.": [
+   "L23_020"
+  ],
+  "Ämblik koob võrku.": [
+   "L23_021"
+  ],
+  "Kaelkirjakul on pikk kael.": [
+   "L23_022"
+  ],
+  "Flamingol on pikk kael.": [
+   "L23_023"
+  ],
+  "Elevandil on pikk lont.": [
+   "L23_024"
+  ],
+  "Sebral on mustad ja valged triibud.": [
+   "L23_025"
+  ],
+  "Jänes liigub hüpates.": [
+   "L23_026"
+  ],
+  "Konn hüppab kaugele.": [
+   "L23_027"
+  ],
+  "Autoga saab sõita.": [
+   "L23_028"
+  ],
+  "Rongiga saab sõita.": [
+   "L23_029"
+  ],
+  "Lamp annab valgust.": [
+   "L23_030"
+  ],
+  "Päike annab valgust ja sooja.": [
+   "L23_031"
+  ],
+  "Kell näitab aega.": [
+   "L23_032"
+  ],
+  "Vihmavari kaitseb vihma eest.": [
+   "L23_033"
+  ],
+  "Raamatut saab lugeda.": [
+   "L23_034"
+  ],
+  "Kirja saab panna ümbrikusse.": [
+   "L23_035"
+  ],
+  "Mõtle, milleks neid asju kasutatakse.": [
+   "L23_036"
+  ],
+  "Mõtle, kuidas need loomad liiguvad ja elavad.": [
+   "L23_037"
+  ],
+  "Kus on hommik?": [
+   "L24_001"
+  ],
+  "Kus on päev?": [
+   "L24_002"
+  ],
+  "Kus on õhtu?": [
+   "L24_003"
+  ],
+  "Kus on öö?": [
+   "L24_004"
+  ],
+  "Leia hommik.": [
+   "L24_005"
+  ],
+  "Leia päev.": [
+   "L24_006"
+  ],
+  "Leia õhtu.": [
+   "L24_007"
+  ],
+  "Leia öö.": [
+   "L24_008"
+  ],
+  "Millal me ärkame?": [
+   "L24_009"
+  ],
+  "Millal päike tõuseb?": [
+   "L24_010"
+  ],
+  "Millal on päike kõige kõrgemal?": [
+   "L24_011"
+  ],
+  "Millal sööme lõunat?": [
+   "L24_012"
+  ],
+  "Millal päike loojub?": [
+   "L24_013"
+  ],
+  "Millal paneme pidžaama selga?": [
+   "L24_014"
+  ],
+  "Millal me magame?": [
+   "L24_015"
+  ],
+  "Millal paistavad kuu ja tähed?": [
+   "L24_016"
+  ],
+  "Mis tuleb pärast hommikut?": [
+   "L24_017"
+  ],
+  "Mis tuleb pärast päeva?": [
+   "L24_018"
+  ],
+  "Mis tuleb pärast õhtut?": [
+   "L24_019"
+  ],
+  "Mis tuleb pärast ööd?": [
+   "L24_020"
+  ],
+  "Hommikul tõuseb päike ja me ärkame.": [
+   "L24_021"
+  ],
+  "Päeval on päike kõrgel ja väljas on valge.": [
+   "L24_022"
+  ],
+  "Õhtul päike loojub ja taevas läheb punaseks.": [
+   "L24_023"
+  ],
+  "Öösel on pime ja paistavad kuu ja tähed.": [
+   "L24_024"
+  ],
+  "Pärast hommikut tuleb päev.": [
+   "L24_025"
+  ],
+  "Pärast päeva tuleb õhtu.": [
+   "L24_026"
+  ],
+  "Pärast õhtut tuleb öö.": [
+   "L24_027"
+  ],
+  "Pärast ööd tuleb hommik.": [
+   "L24_028"
+  ],
+  "Vaata päikest ja taevast.": [
+   "L24_029"
+  ],
+  "Mis tule ajal võib üle tee minna?": [
+   "L25_001"
+  ],
+  "Mis tule ajal tuleb oodata?": [
+   "L25_002"
+  ],
+  "Mis tule ajal peavad autod seisma?": [
+   "L25_003"
+  ],
+  "Mis tuli ütleb autodele: ole valmis?": [
+   "L25_004"
+  ],
+  "Mis tule ajal võivad autod sõita?": [
+   "L25_005"
+  ],
+  "Roheline mehike: võib minna. Vaata ikka enne vasakule ja paremale.": [
+   "L25_006"
+  ],
+  "Punane mehike: seisa ja oota.": [
+   "L25_007"
+  ],
+  "Punane tuli: autod seisavad.": [
+   "L25_008"
+  ],
+  "Kollane tuli: ole valmis, tuli vahetub.": [
+   "L25_009"
+  ],
+  "Roheline tuli: autod võivad sõita.": [
+   "L25_010"
+  ],
+  "Mis aitab autojuhil sind pimedas näha?": [
+   "L25_011"
+  ],
+  "Mis helendab pimedas, kui sellele valgust paistab?": [
+   "L25_012"
+  ],
+  "Helkur helendab pimedas, kui autotuled sellele paistavad.": [
+   "L25_013"
+  ],
+  "Punane tähendab: seisa. Roheline tähendab: mine.": [
+   "L25_014"
+  ],
+  "Väljas sajab lund ja on külm. Mida on hea kanda?": [
+   "L26_001"
+  ],
+  "Väljas sajab vihma. Mida on hea kanda?": [
+   "L26_002"
+  ],
+  "Väljas on palav ja päike paistab. Mida on hea kanda?": [
+   "L26_003"
+  ],
+  "Külmaga tahame jääda soojaks.": [
+   "L26_004"
+  ],
+  "Vihmaga tahame jääda kuivaks.": [
+   "L26_005"
+  ],
+  "Palavaga on hea kanda vähe riideid ja mütsi päikese eest.": [
+   "L26_006"
+  ],
+  "Talvemüts hoiab pea soojas.": [
+   "L26_007"
+  ],
+  "Labakindad hoiavad käed soojas.": [
+   "L26_008"
+  ],
+  "Kummikutega jäävad jalad kuivaks.": [
+   "L26_009"
+  ],
+  "Vihmajope hoiab kuivana.": [
+   "L26_010"
+  ],
+  "Sandaalides on palava ilmaga jalgadel hea.": [
+   "L26_011"
+  ],
+  "Päikesemüts kaitseb pead päikese eest.": [
+   "L26_012"
+  ],
+  "Vaata ilma. Mis ei sobi selle ilmaga?": [
+   "L26_013"
+  ],
+  "Mis ei sobi selle ilmaga?": [
+   "L26_014"
+  ],
+  "Kumb on suurem?": [
+   "L29_001"
+  ],
+  "Kumb on väiksem?": [
+   "L29_002"
+  ],
+  "Kumb on pikem?": [
+   "L29_003"
+  ],
+  "Kumb on lühem?": [
+   "L29_004"
+  ],
+  "Ja nüüd?": [
+   "L29_005"
+  ],
+  "Ja see?": [
+   "L29_006"
+  ],
+  "Ja järgmine?": [
+   "L29_007"
+  ],
+  "Otsi üles {w}.": [
+   "L29_008_1",
+   "{w}|end"
+  ],
+  "Otsi üles {c}.": [
+   "L29_008_1",
+   "{c}|end"
+  ],
+  "Otsi üles {sh}.": [
+   "L29_008_1",
+   "{sh}|end"
+  ],
+  "Kus peitub {w}?": [
+   "L29_011_1",
+   "{w}|end"
+  ],
+  "Kus peitub {c}?": [
+   "L29_011_1",
+   "{c}|end"
+  ],
+  "Kus peitub {sh}?": [
+   "L29_011_1",
+   "{sh}|end"
+  ],
+  "Kus on {t}?": [
+   "L04_003_1",
+   "{t}|end"
+  ],
+  "Nüüd {t}.": [
+   "L04_004_1",
+   "{t}|end"
+  ],
+  "{t}.": [
+   "{t}|end"
+  ],
+  "Kumb neist on raskem?": [
+   "L29_017"
+  ],
+  "Kumb neist on kergem?": [
+   "L29_018"
+  ],
+  "Ja paremas käes?": [
+   "L29_019"
+  ],
+  "Ja vasakus käes?": [
+   "L29_020"
+  ],
+  "Vasakult esimene.": [
+   "L29_021"
+  ],
+  "Vasakult teine.": [
+   "L29_022"
+  ],
+  "Vasakult kolmas.": [
+   "L29_023"
+  ],
+  "Vasakult neljas.": [
+   "L29_024"
+  ],
+  "Vasakult viies.": [
+   "L29_025"
+  ],
+  "Paremalt esimene.": [
+   "L29_026"
+  ],
+  "Paremalt teine.": [
+   "L29_027"
+  ],
+  "Paremalt kolmas.": [
+   "L29_028"
+  ],
+  "Paremalt neljas.": [
+   "L29_029"
+  ],
+  "Paremalt viies.": [
+   "L29_030"
+  ],
+  "Rivis viimane.": [
+   "L29_031"
+  ],
+  "Leia suur- ja väiketähe paarid.": [
+   "G01_001"
+  ],
+  "Leia paarid.": [
+   "G01_002"
+  ],
+  "{L}!": [
+   "{L}|end"
+  ],
+  "Paar: {L}.": [
+   "G01_005_1",
+   "{L}|end"
+  ],
+  "Jah, {L}!": [
+   "G01_004_1",
+   "{L}|end"
+  ],
+  "Kus elab {w}?": [
+   "G02_001_1",
+   "{w}|end"
+  ],
+  "Orav elab puu otsas.": [
+   "G02_002"
+  ],
+  "Karu magab talvel koopas.": [
+   "G02_003"
+  ],
+  "Kala elab vees.": [
+   "G02_004"
+  ],
+  "Orav elab metsas puu otsas.": [
+   "G02_005"
+  ],
+  "Öökull elab metsas puuõõnes.": [
+   "G02_006"
+  ],
+  "Jänes elab metsas ja põllul.": [
+   "G02_007"
+  ],
+  "Karu elab metsas ja magab talvel koopas.": [
+   "G02_008"
+  ],
+  "Hiir elab maa all urus.": [
+   "G02_009"
+  ],
+  "Konn elab tiigi ääres.": [
+   "G02_010"
+  ],
+  "Part ujub tiigis.": [
+   "G02_011"
+  ],
+  "Elevant elab soojal savannil.": [
+   "G02_012"
+  ],
+  "Kaelkirjak elab savannil.": [
+   "G02_013"
+  ],
+  "Sebra elab savannil.": [
+   "G02_014"
+  ],
+  "Ämblik elab oma võrgus.": [
+   "G02_015"
+  ],
+  "Kes elab siin?": [
+   "G02_016"
+  ],
+  "Kes siin elab?": [
+   "G02_017"
+  ],
+  "Leia sama pilt.": [
+   "G03_001"
+  ],
+  "Kus on samasugune?": [
+   "G03_002"
+  ],
+  "Otsi sama pilt.": [
+   "G03_003"
+  ],
+  "Mis tuleb mustris edasi?": [
+   "G04_001"
+  ],
+  "Mis tuleb edasi?": [
+   "G04_002"
+  ],
+  "Ja mis nüüd?": [
+   "G04_003"
+  ],
+  "Mis on järgmine?": [
+   "G04_004"
+  ],
+  "Väike, keskmine, suur.": [
+   "G05_001"
+  ],
+  "Väike, keskmine, suur, kõige suurem.": [
+   "G05_002"
+  ],
+  "Puuduta kõige väiksemast kõige suuremani.": [
+   "G05_003"
+  ],
+  "Väikesest suureni.": [
+   "G05_004"
+  ],
+  "Jälle väikesest suureni.": [
+   "G05_005"
+  ],
+  "Alusta kõige väiksemast.": [
+   "G05_006"
+  ],
+  "Leia, milline pilt on teistest erinev.": [
+   "G06_001"
+  ],
+  "Mis on erinev?": [
+   "G06_002"
+  ],
+  "Kus on teistsugune?": [
+   "G06_003"
+  ],
+  "Leia erinev.": [
+   "G06_004"
+  ],
+  "Leia {c} värv.": [
+   "G07_001_1",
+   "{c}|mid",
+   "G07_001_2"
+  ],
+  "Kus on {c}?": [
+   "G07_002_1",
+   "{c}|end"
+  ],
+  "Nüüd {c}.": [
+   "G07_003_1",
+   "{c}|end"
+  ],
+  "{c}.": [
+   "{c}|end"
+  ],
+  "Seal on üks.": [
+   "G08_001"
+  ],
+  "Loenda. Kui palju neid on?": [
+   "G08_002"
+  ],
+  "Mitu pilti?": [
+   "G08_003"
+  ],
+  "Loenda. Mitu?": [
+   "G08_004"
+  ],
+  "Kelle vari see on?": [
+   "G09_001"
+  ],
+  "Ja see vari?": [
+   "G09_002"
+  ],
+  "Kes see võiks olla?": [
+   "G09_003"
+  ],
+  "See on {w}.": [
+   "G09_004_1",
+   "{w}|end"
+  ],
+  "Vali kõige suurem.": [
+   "G10_001"
+  ],
+  "Vali kõige väiksem.": [
+   "G10_002"
+  ],
+  "Mis kadus?": [
+   "G11_001"
+  ],
+  "Mis on puudu?": [
+   "G11_002"
+  ],
+  "Vaata pilte hoolega. Üks kaob kohe ära.": [
+   "G11_003"
+  ],
+  "Vaata hoolega.": [
+   "G11_004"
+  ],
+  "{w} kadus.": [
+   "{w}|mid",
+   "G11_005_1"
+  ],
+  "Tõmba tõru näpuga oravale pessa. Võid ka telefoni kallutada.": [
+   "P01_001"
+  ],
+  "Kalluta telefoni ja püüa korviga õunu.": [
+   "P01_002"
+  ],
+  "Kalluta telefoni ja vaata, kuhu mullid lendavad. Puuduta mulli.": [
+   "P01_003"
+  ],
+  "Lohista korv puu alla. Siis raputa telefoni.": [
+   "P01_004"
+  ],
+  "Kõik on korvis!": [
+   "P01_005"
+  ],
+  "Korvis on {n}!": [
+   "P01_006_1",
+   "{n}|end"
+  ],
+  "Korv jäi tühjaks.": [
+   "P01_007"
+  ],
+  "Proovime uuesti!": [
+   "P01_008"
+  ],
+  "Oih, see on lind!": [
+   "P01_009"
+  ],
+  "Linde me ei püüa.": [
+   "P01_010"
+  ],
+  "Lind lendab edasi.": [
+   "P01_011"
+  ],
+  "Püüa ainult mulle.": [
+   "P01_012"
+  ],
+  "See oli lind!": [
+   "P01_013"
+  ],
+  "Las ta lendab.": [
+   "P01_014"
+  ],
+  "Ettevaatust, lind!": [
+   "P01_015"
+  ],
+  "Linde ei püüa.": [
+   "P01_016"
+  ],
+  "Pesas!": [
+   "P01_017"
+  ],
+  "Tõru on pesas!": [
+   "P01_018"
+  ],
+  "Orav on rõõmus!": [
+   "P01_019"
+  ],
+  "Jõudsid kohale!": [
+   "P01_020"
+  ],
+  "Korv on täis!": [
+   "P01_021"
+  ],
+  "Täis korv!": [
+   "P01_022"
+  ],
+  "Vaata, kui palju!": [
+   "P01_023"
+  ],
+  "Nii palju mulle!": [
+   "P01_024"
+  ],
+  "Plõks!": [
+   "P01_025"
+  ],
+  "Kas teeme pausi või mängime edasi?": [
+   "P02_001"
+  ],
+  "Hästi mängisid!": [
+   "P02_002"
+  ],
+  "Tõmba tõru pessa.": [
+   "P02_003"
+  ],
+  "Püüa õunad korvi.": [
+   "P02_004"
+  ],
+  "Korv puu alla ja raputa!": [
+   "P02_005"
+  ],
+  "Lõhu mulle.": [
+   "P02_006"
+  ],
+  "Puhu tuulikut! Mida tugevamini puhud, seda kiiremini see keerleb.": [
+   "P03_001"
+  ],
+  "Puhu tuulikut!": [
+   "P03_002"
+  ],
+  "Puhu küünlad ära! Puhu tugevalt telefoni poole.": [
+   "P03_003"
+  ],
+  "Puhu küünlad ära!": [
+   "P03_004"
+  ],
+  "Vaata, kuidas keerleb!": [
+   "P03_005"
+  ],
+  "Tubli puhuja!": [
+   "P03_006"
+  ],
+  "Palju õnne!": [
+   "P03_007"
+  ],
+  "Kõik küünlad on kustu!": [
+   "P03_008"
+  ],
+  "Puhu purje ja sõida sadamasse! Kalluta telefoni või liiguta näppu, et kividest mööda sõita.": [
+   "P03_009"
+  ],
+  "Puhu purje ja sõida sadamasse!": [
+   "P03_010"
+  ],
+  "Ettevaatust!": [
+   "P03_011"
+  ],
+  "Sadamas!": [
+   "P03_012"
+  ],
+  "Sadamas! Tähti: {n}.": [
+   "P03_013_1",
+   "{n}|end"
+  ],
+  "Nüüd on kaks tuulikut! Puhu mõlemat.": [
+   "P03_014"
+  ],
+  "Puhu võililleseemned lendu!": [
+   "P03_015"
+  ],
+  "Kõik seemned lendasid!": [
+   "P03_016"
+  ],
+  "Puhu mulle!": [
+   "P03_017"
+  ],
+  "Kui palju mulle!": [
+   "P03_018"
+  ],
+  "Peseme hambaid! Alustame ülemistest hammastest.": [
+   "P04_001"
+  ],
+  "Ülemised hambad, parem pool.": [
+   "P04_002"
+  ],
+  "Ülemised hambad, vasak pool.": [
+   "P04_003"
+  ],
+  "Alumised hambad, parem pool.": [
+   "P04_004"
+  ],
+  "Alumised hambad, vasak pool.": [
+   "P04_005"
+  ],
+  "Hambad on puhtad! Tubli!": [
+   "P04_006"
+  ],
+  "Varsti on aeg puhata.": [
+   "P04_011"
+  ],
+  "Tänaseks on mänguaeg läbi. Mängime homme edasi!": [
+   "P04_012"
+  ],
+  "Terve nädal on pestud! Said medali.": [
+   "P04_013"
+  ],
+  "Terve nädal on pestud! Said karika!": [
+   "P04_014"
+  ],
+  "Hoia nuppu all ja räägi!": [
+   "P06_001"
+  ],
+  "Hoia nuppu all ja tee mõni heli!": [
+   "P06_002"
+  ],
+  "Tere! Mina olen Krapsik.": [
+   "P05_001"
+  ],
+  "Kas sina oled müüja või ostja?": [
+   "P07_001"
+  ],
+  "Pood on avatud! Ootame ostjat.": [
+   "P07_002"
+  ],
+  "Sina oled müüja. Kuula, mida ostja soovib, ja anna talle see.": [
+   "P07_003"
+  ],
+  "Sina oled ostja. Ütle müüjale, mida sa soovid.": [
+   "P07_004"
+  ],
+  "Maksa müüjale tõrudega.": [
+   "P07_005"
+  ],
+  "Ostja ei soovinud seda. Kuula uuesti!": [
+   "P07_006"
+  ],
+  "Seda pole sinu nimekirjas.": [
+   "P07_007"
+  ],
+  "Aitäh!": [
+   "P07_008"
+  ],
+  "Kõik on ostetud! Vahetame rolle?": [
+   "P07_009"
+  ],
+  "Sõber kadus ära.": [
+   "P07_010"
+  ],
+  "Ava tänane aken!": [
+   "P08_001"
+  ],
+  "Häid jõule!": [
+   "P08_004"
+  ],
+  "Kuusk sai uue ehte!": [
+   "P08_002"
+  ],
+  "Homme saab avada järgmise akna.": [
+   "P08_003"
+  ],
+  "Mõtle sõbrale ülesanne!": [
+   "P09_001"
+  ]
+ },
+ "words": {
+  "auto": "S_001",
+  "kala": "S_002",
+  "kass": "S_003",
+  "kell": "S_004",
+  "käbi": "S_005",
+  "leht": "S_006",
+  "lill": "S_007",
+  "maja": "S_008",
+  "mustikas": "S_009",
+  "päike": "S_010",
+  "sai": "S_011",
+  "seen": "S_012",
+  "sokk": "S_013",
+  "täht": "S_014",
+  "tõru": "S_015",
+  "õun": "S_016",
+  "banaan": "S_017",
+  "delfiin": "S_018",
+  "elevant": "S_019",
+  "flamingo": "S_020",
+  "kaelkirjak": "S_022",
+  "hiir": "S_023",
+  "iglu": "S_024",
+  "jänes": "S_025",
+  "nool": "S_026",
+  "orav": "S_027",
+  "pall": "S_028",
+  "rong": "S_029",
+  "šokolaad": "S_030",
+  "zebra": "S_031",
+  "sebra": "S_032",
+  "uks": "S_033",
+  "vihmavari": "S_034",
+  "ämblik": "S_035",
+  "öökull": "S_036",
+  "ümbrik": "S_037",
+  "konn": "S_038",
+  "part": "S_039",
+  "muna": "S_040",
+  "kook": "S_041",
+  "pirn": "S_042",
+  "lamp": "S_043",
+  "raamat": "S_044",
+  "karu": "S_045",
+  "gorilla": "S_046",
+  "kuu": "S_047",
+  "puu": "S_048",
+  "koer": "S_049",
+  "lehm": "S_050",
+  "kits": "S_051",
+  "buss": "S_052",
+  "laev": "S_053",
+  "kurk": "S_054",
+  "pilv": "S_055",
+  "telk": "S_056",
+  "kana": "S_057",
+  "siga": "S_058",
+  "tigu": "S_059",
+  "võti": "S_060",
+  "jäätis": "S_061",
+  "lennuk": "S_062",
+  "porgand": "S_063",
+  "hobune": "S_064",
+  "liblikas": "S_065",
+  "maasikas": "S_066",
+  "kuusk": "S_067",
+  "kingitus": "S_068",
+  "piparkook": "S_069",
+  "lumememm": "S_070",
+  "päkapikk": "S_071",
+  "kelluke": "S_072",
+  "saan": "S_073",
+  "lumehelves": "S_074",
+  "küünal": "S_075",
+  "kuuseehe": "S_076",
+  "mandariin": "S_077",
+  "kinnas": "S_078",
+  "põhjapõder": "S_079",
+  "kommikepp": "S_080",
+  "vihm": "S_081",
+  "lumi": "S_082",
+  "tuul": "S_083",
+  "äike": "S_084",
+  "vikerkaar": "S_085"
+ },
+ "letters": {
+  "A": "T_001",
+  "B": "T_002",
+  "C": "T_003",
+  "D": "T_004",
+  "E": "T_005",
+  "F": "T_006",
+  "G": "T_007",
+  "H": "T_008",
+  "I": "T_009",
+  "J": "T_010",
+  "K": "T_011",
+  "L": "T_012",
+  "M": "T_013",
+  "N": "T_014",
+  "O": "T_015",
+  "P": "T_016",
+  "Q": "T_017",
+  "R": "T_018",
+  "S": "T_019",
+  "Š": "T_020",
+  "Z": "T_021",
+  "Ž": "T_022",
+  "T": "T_023",
+  "U": "T_024",
+  "V": "T_025",
+  "W": "T_026",
+  "Õ": "T_027",
+  "Ä": "T_028",
+  "Ö": "T_029",
+  "Ü": "T_030",
+  "X": "T_031",
+  "Y": "T_032"
+ },
+ "numbers": {
+  "0": "N_001",
+  "1": "N_002",
+  "2": "N_003",
+  "3": "N_004",
+  "4": "N_005",
+  "5": "N_006",
+  "6": "N_007",
+  "7": "N_008",
+  "8": "N_009",
+  "9": "N_010",
+  "10": "N_011",
+  "11": "N_012",
+  "12": "N_013",
+  "13": "N_014",
+  "14": "N_015",
+  "15": "N_016",
+  "16": "N_017",
+  "17": "N_018",
+  "18": "N_019",
+  "19": "N_020",
+  "20": "N_021",
+  "21": "N_022",
+  "22": "N_023",
+  "23": "N_024",
+  "24": "N_025",
+  "25": "N_026",
+  "26": "N_027",
+  "27": "N_028",
+  "28": "N_029",
+  "29": "N_030",
+  "30": "N_031"
+ },
+ "with": {
+  "1": "N_032",
+  "2": "N_033",
+  "3": "N_034",
+  "4": "N_035",
+  "5": "N_036",
+  "6": "N_037",
+  "7": "N_038",
+  "8": "N_039",
+  "9": "N_040",
+  "10": "N_041"
+ },
+ "other": {
+  "ring": "M_001",
+  "ruut": "M_002",
+  "kolmnurk": "M_003",
+  "ristkülik": "M_004",
+  "ovaal": "M_005",
+  "romb": "M_006",
+  "täht": "M_007",
+  "süda": "M_008",
+  "punane": "M_009",
+  "sinine": "M_010",
+  "kollane": "M_011",
+  "roheline": "M_012",
+  "lilla": "M_013",
+  "oranž": "M_014",
+  "kasti peal": "M_015",
+  "kasti all": "M_016",
+  "kastist vasakul": "M_017",
+  "kastist paremal": "M_018",
+  "pluss": "M_019",
+  "miinus": "M_020",
+  "korda": "M_021",
+  "jagatud": "M_022",
+  "talv": "M_023",
+  "kevad": "M_024",
+  "suvi": "M_025",
+  "sügis": "M_026",
+  "hommik": "M_027",
+  "päev": "M_028",
+  "õhtu": "M_029",
+  "öö": "M_030"
+ },
+ "sounds": {
+  "a": "H_001",
+  "e": "H_002",
+  "i": "H_003",
+  "o": "H_004",
+  "u": "H_005",
+  "õ": "H_006",
+  "ä": "H_007",
+  "ö": "H_008",
+  "ü": "H_009",
+  "b": "H_010",
+  "d": "H_011",
+  "f": "H_012",
+  "g": "H_013",
+  "h": "H_014",
+  "j": "H_015",
+  "k": "H_016",
+  "l": "H_017",
+  "m": "H_018",
+  "n": "H_019",
+  "p": "H_020",
+  "r": "H_021",
+  "s": "H_022",
+  "š": "H_023",
+  "t": "H_024",
+  "v": "H_025",
+  "z": "H_026",
+  "ž": "H_027",
+  "ss": "H_028",
+  "kk": "H_029",
+  "ll": "H_030",
+  "nn": "H_031",
+  "ee": "H_032",
+  "oo": "H_033",
+  "ii": "H_034"
+ },
+ "syllables": {
+  "ma, ja": "Y_001",
+  "au, to": "Y_002",
+  "ka, la": "Y_003",
+  "kä, bi": "Y_004",
+  "tõ, ru": "Y_005",
+  "mu, na": "Y_006",
+  "ig, lu": "Y_007",
+  "o, rav": "Y_008",
+  "zeb, ra": "Y_009",
+  "jä, nes": "Y_010",
+  "raa, mat": "Y_011",
+  "ba, naan": "Y_012",
+  "üm, brik": "Y_013",
+  "ämb, lik": "Y_014",
+  "öö, kull": "Y_015",
+  "kael, kir, jak": "Y_016",
+  "del, fiin": "Y_017",
+  "e, le, vant": "Y_018",
+  "fla, min, go": "Y_019",
+  "šo, ko, laad": "Y_020",
+  "vih, ma, va, ri": "Y_021",
+  "ka, na": "Y_022",
+  "si, ga": "Y_023",
+  "ti, gu": "Y_024",
+  "võ, ti": "Y_025",
+  "jää, tis": "Y_026",
+  "len, nuk": "Y_027",
+  "por, gand": "Y_028",
+  "ho, bu, ne": "Y_029",
+  "lib, li, kas": "Y_030",
+  "maa, si, kas": "Y_031"
+ },
+ "studio": [
+  {
+   "title": "Loe uuesti: mehe hääl",
+   "note": "Neis on lõpus klõps või lisaheli. Kuula enne (▶) ja loe uuesti, kui kuuled seda.",
+   "redo": "mees",
+   "items": [
+    {
+     "f": "P08_002",
+     "t": "Kuusk sai uue ehte!",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Uued laused: vaheldus",
+   "note": "Teised viisid küsida, et Krapsik ei ütleks iga kord ühtemoodi. Krapsik hakkab neid kasutama kohe, kui need on salvestatud.",
+   "items": [
+    {
+     "f": "L29_001",
+     "t": "Kumb on suurem?",
+     "n": ""
+    },
+    {
+     "f": "L29_002",
+     "t": "Kumb on väiksem?",
+     "n": ""
+    },
+    {
+     "f": "L29_003",
+     "t": "Kumb on pikem?",
+     "n": ""
+    },
+    {
+     "f": "L29_004",
+     "t": "Kumb on lühem?",
+     "n": ""
+    },
+    {
+     "f": "L29_005",
+     "t": "Ja nüüd?",
+     "n": ""
+    },
+    {
+     "f": "L29_006",
+     "t": "Ja see?",
+     "n": ""
+    },
+    {
+     "f": "L29_007",
+     "t": "Ja järgmine?",
+     "n": ""
+    },
+    {
+     "f": "L29_008_1",
+     "t": "Otsi üles",
+     "n": "Osa lausest: „Otsi üles [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L29_011_1",
+     "t": "Kus peitub",
+     "n": "Osa lausest: „Kus peitub [pildisõna]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L29_017",
+     "t": "Kumb neist on raskem?",
+     "n": ""
+    },
+    {
+     "f": "L29_018",
+     "t": "Kumb neist on kergem?",
+     "n": ""
+    },
+    {
+     "f": "L29_019",
+     "t": "Ja paremas käes?",
+     "n": ""
+    },
+    {
+     "f": "L29_020",
+     "t": "Ja vasakus käes?",
+     "n": ""
+    },
+    {
+     "f": "L29_021",
+     "t": "Vasakult esimene.",
+     "n": ""
+    },
+    {
+     "f": "L29_022",
+     "t": "Vasakult teine.",
+     "n": ""
+    },
+    {
+     "f": "L29_023",
+     "t": "Vasakult kolmas.",
+     "n": ""
+    },
+    {
+     "f": "L29_024",
+     "t": "Vasakult neljas.",
+     "n": ""
+    },
+    {
+     "f": "L29_025",
+     "t": "Vasakult viies.",
+     "n": ""
+    },
+    {
+     "f": "L29_026",
+     "t": "Paremalt esimene.",
+     "n": ""
+    },
+    {
+     "f": "L29_027",
+     "t": "Paremalt teine.",
+     "n": ""
+    },
+    {
+     "f": "L29_028",
+     "t": "Paremalt kolmas.",
+     "n": ""
+    },
+    {
+     "f": "L29_029",
+     "t": "Paremalt neljas.",
+     "n": ""
+    },
+    {
+     "f": "L29_030",
+     "t": "Paremalt viies.",
+     "n": ""
+    },
+    {
+     "f": "L29_031",
+     "t": "Rivis viimane.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Uued sõnad: aastaajad ja päeva osad",
+   "note": "Iga sõna kaks korda: lause keskel ja lause lõpus. Siis saab Krapsik küsida ka „Kus on talv?“ ja „Nüüd õhtu.“",
+   "items": [
+    {
+     "f": "M_023_a",
+     "t": "talv",
+     "n": "Aastaaeg. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_023_b",
+     "t": "talv",
+     "n": "Aastaaeg. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_024_a",
+     "t": "kevad",
+     "n": "Aastaaeg. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_024_b",
+     "t": "kevad",
+     "n": "Aastaaeg. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_025_a",
+     "t": "suvi",
+     "n": "Aastaaeg. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_025_b",
+     "t": "suvi",
+     "n": "Aastaaeg. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_026_a",
+     "t": "sügis",
+     "n": "Aastaaeg. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_026_b",
+     "t": "sügis",
+     "n": "Aastaaeg. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_027_a",
+     "t": "hommik",
+     "n": "Päeva osa. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_027_b",
+     "t": "hommik",
+     "n": "Päeva osa. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_028_a",
+     "t": "päev",
+     "n": "Päeva osa. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_028_b",
+     "t": "päev",
+     "n": "Päeva osa. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_029_a",
+     "t": "õhtu",
+     "n": "Päeva osa. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_029_b",
+     "t": "õhtu",
+     "n": "Päeva osa. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_030_a",
+     "t": "öö",
+     "n": "Päeva osa. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_030_b",
+     "t": "öö",
+     "n": "Päeva osa. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    }
+   ]
+  },
+  {
+   "title": "Häälikud",
+   "note": "Loe lühidalt, ilma täishäälikuta: t, mitte „tee“ ega „tõ“. Pikk häälik veidi pikemalt.",
+   "items": [
+    {
+     "f": "H_001",
+     "t": "a",
+     "n": "näide: auto"
+    },
+    {
+     "f": "H_002",
+     "t": "e",
+     "n": "näide: elevant"
+    },
+    {
+     "f": "H_003",
+     "t": "i",
+     "n": "näide: iglu"
+    },
+    {
+     "f": "H_004",
+     "t": "o",
+     "n": "näide: orav"
+    },
+    {
+     "f": "H_005",
+     "t": "u",
+     "n": "näide: uks"
+    },
+    {
+     "f": "H_006",
+     "t": "õ",
+     "n": "näide: õun"
+    },
+    {
+     "f": "H_007",
+     "t": "ä",
+     "n": "näide: ämblik"
+    },
+    {
+     "f": "H_008",
+     "t": "ö",
+     "n": "näide: öökull"
+    },
+    {
+     "f": "H_009",
+     "t": "ü",
+     "n": "näide: ümbrik"
+    },
+    {
+     "f": "H_010",
+     "t": "b",
+     "n": "näide: banaan"
+    },
+    {
+     "f": "H_011",
+     "t": "d",
+     "n": "näide: delfiin"
+    },
+    {
+     "f": "H_012",
+     "t": "f",
+     "n": "näide: flamingo"
+    },
+    {
+     "f": "H_013",
+     "t": "g",
+     "n": "näide: gorilla"
+    },
+    {
+     "f": "H_014",
+     "t": "h",
+     "n": "näide: hiir"
+    },
+    {
+     "f": "H_015",
+     "t": "j",
+     "n": "näide: jänes"
+    },
+    {
+     "f": "H_016",
+     "t": "k",
+     "n": "näide: kala"
+    },
+    {
+     "f": "H_017",
+     "t": "l",
+     "n": "näide: lill"
+    },
+    {
+     "f": "H_018",
+     "t": "m",
+     "n": "näide: maja"
+    },
+    {
+     "f": "H_019",
+     "t": "n",
+     "n": "näide: nool"
+    },
+    {
+     "f": "H_020",
+     "t": "p",
+     "n": "näide: päike"
+    },
+    {
+     "f": "H_021",
+     "t": "r",
+     "n": "näide: rong"
+    },
+    {
+     "f": "H_022",
+     "t": "s",
+     "n": "näide: sai"
+    },
+    {
+     "f": "H_023",
+     "t": "š",
+     "n": "näide: šokolaad"
+    },
+    {
+     "f": "H_024",
+     "t": "t",
+     "n": "näide: täht"
+    },
+    {
+     "f": "H_025",
+     "t": "v",
+     "n": "näide: vihmavari"
+    },
+    {
+     "f": "H_026",
+     "t": "z",
+     "n": "näide: zebra"
+    },
+    {
+     "f": "H_027",
+     "t": "ž",
+     "n": "näide: žürii"
+    },
+    {
+     "f": "H_028",
+     "t": "ss",
+     "n": "pikk häälik, näide: kass"
+    },
+    {
+     "f": "H_029",
+     "t": "kk",
+     "n": "pikk häälik, näide: sokk"
+    },
+    {
+     "f": "H_030",
+     "t": "ll",
+     "n": "pikk häälik, näide: kell, lill, pall"
+    },
+    {
+     "f": "H_031",
+     "t": "nn",
+     "n": "pikk häälik, näide: konn"
+    },
+    {
+     "f": "H_032",
+     "t": "ee",
+     "n": "pikk häälik, näide: seen"
+    },
+    {
+     "f": "H_033",
+     "t": "oo",
+     "n": "pikk häälik, näide: kook, nool"
+    },
+    {
+     "f": "H_034",
+     "t": "ii",
+     "n": "pikk häälik, näide: hiir"
+    }
+   ]
+  },
+  {
+   "title": "Kiitus ja tagasiside",
+   "note": "Kõlab kõige sagedamini. Kiitused rõõmsalt ja elavalt, vihjed rahulikult.",
+   "items": [
+    {
+     "f": "K_001",
+     "t": "Jah!",
+     "n": ""
+    },
+    {
+     "f": "K_002",
+     "t": "Õige!",
+     "n": ""
+    },
+    {
+     "f": "K_003",
+     "t": "Täpselt!",
+     "n": ""
+    },
+    {
+     "f": "K_004",
+     "t": "Just nii!",
+     "n": ""
+    },
+    {
+     "f": "K_005",
+     "t": "Väga hea!",
+     "n": ""
+    },
+    {
+     "f": "K_006",
+     "t": "Tubli!",
+     "n": ""
+    },
+    {
+     "f": "K_007",
+     "t": "Hästi!",
+     "n": ""
+    },
+    {
+     "f": "K_008",
+     "t": "Ongi nii!",
+     "n": ""
+    },
+    {
+     "f": "K_009",
+     "t": "Vahva!",
+     "n": ""
+    },
+    {
+     "f": "K_056",
+     "t": "Suurepärane!",
+     "n": ""
+    },
+    {
+     "f": "K_057",
+     "t": "Oi, kui tubli!",
+     "n": ""
+    },
+    {
+     "f": "K_058",
+     "t": "Oskad küll!",
+     "n": ""
+    },
+    {
+     "f": "K_059",
+     "t": "Nii osav!",
+     "n": ""
+    },
+    {
+     "f": "K_060",
+     "t": "Vau!",
+     "n": ""
+    },
+    {
+     "f": "K_010",
+     "t": "Nüüd on õige!",
+     "n": ""
+    },
+    {
+     "f": "K_011",
+     "t": "Jah, nüüd sai!",
+     "n": ""
+    },
+    {
+     "f": "K_012",
+     "t": "Said hakkama!",
+     "n": ""
+    },
+    {
+     "f": "K_013",
+     "t": "Proovisid uuesti, ja õige!",
+     "n": ""
+    },
+    {
+     "f": "K_014",
+     "t": "Proovi veel.",
+     "n": ""
+    },
+    {
+     "f": "K_015",
+     "t": "Peaaegu.",
+     "n": ""
+    },
+    {
+     "f": "K_016",
+     "t": "Vaatame uuesti.",
+     "n": ""
+    },
+    {
+     "f": "K_017",
+     "t": "Mitte päris.",
+     "n": ""
+    },
+    {
+     "f": "K_018",
+     "t": "Vaata veel kord.",
+     "n": ""
+    },
+    {
+     "f": "K_019",
+     "t": "Proovi teist.",
+     "n": ""
+    },
+    {
+     "f": "K_020",
+     "t": "Vaata, see siin.",
+     "n": ""
+    },
+    {
+     "f": "K_021",
+     "t": "Õige on see.",
+     "n": ""
+    },
+    {
+     "f": "K_022",
+     "t": "Vaata, siin see on.",
+     "n": ""
+    },
+    {
+     "f": "K_023",
+     "t": "Jah, see.",
+     "n": ""
+    },
+    {
+     "f": "K_024",
+     "t": "Aitäh harjutamast!",
+     "n": ""
+    },
+    {
+     "f": "K_025",
+     "t": "Valmis! Võime nüüd pausi teha.",
+     "n": ""
+    },
+    {
+     "f": "K_026",
+     "t": "Hästi harjutasid. Teeme pausi?",
+     "n": ""
+    },
+    {
+     "f": "K_027",
+     "t": "Proovisid uuesti ja said hakkama!",
+     "n": ""
+    },
+    {
+     "f": "K_028_1",
+     "t": "Nüüd on",
+     "n": "Osa lausest: „Nüüd on [täht või number] täpne!“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "K_028_2",
+     "t": "täpne!",
+     "n": "Osa lausest: „Nüüd on [täht või number] täpne!“"
+    },
+    {
+     "f": "K_029_1",
+     "t": "Ilus",
+     "n": "Osa lausest: „Ilus [täht või number]!“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "K_030_1",
+     "t": "on valmis!",
+     "n": "Osa lausest: „[täht või number] on valmis!“"
+    },
+    {
+     "f": "K_031",
+     "t": "Täpselt joont mööda!",
+     "n": ""
+    },
+    {
+     "f": "K_032",
+     "t": "Hästi joonistasid!",
+     "n": ""
+    },
+    {
+     "f": "K_033_1",
+     "t": "Väga ilus",
+     "n": "Osa lausest: „Väga ilus [täht või number]!“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "K_034_1",
+     "t": "Vaat see on",
+     "n": "Osa lausest: „Vaat see on [täht või number]!“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "K_035",
+     "t": "Kena ja ühtlane!",
+     "n": ""
+    },
+    {
+     "f": "K_036",
+     "t": "Nii see käibki!",
+     "n": ""
+    },
+    {
+     "f": "K_037",
+     "t": "Hästi kuulasid!",
+     "n": ""
+    },
+    {
+     "f": "K_038",
+     "t": "Kuulasid hoolega!",
+     "n": ""
+    },
+    {
+     "f": "K_039",
+     "t": "Hea kõrv!",
+     "n": ""
+    },
+    {
+     "f": "K_040",
+     "t": "Hästi loendasid!",
+     "n": ""
+    },
+    {
+     "f": "K_053",
+     "t": "Loendasid hoolega!",
+     "n": ""
+    },
+    {
+     "f": "K_054",
+     "t": "Täpselt loendatud!",
+     "n": ""
+    },
+    {
+     "f": "K_041",
+     "t": "Sa lugesid ise!",
+     "n": ""
+    },
+    {
+     "f": "K_042",
+     "t": "Ise lugesid!",
+     "n": ""
+    },
+    {
+     "f": "K_055",
+     "t": "Hästi lugesid!",
+     "n": ""
+    },
+    {
+     "f": "K_043",
+     "t": "Hästi vaatasid!",
+     "n": ""
+    },
+    {
+     "f": "K_044",
+     "t": "Vaatasid hoolega!",
+     "n": ""
+    },
+    {
+     "f": "K_045",
+     "t": "Terane silm!",
+     "n": ""
+    },
+    {
+     "f": "K_046",
+     "t": "Hästi arvutasid!",
+     "n": ""
+    },
+    {
+     "f": "K_047",
+     "t": "Arvutasid ise!",
+     "n": ""
+    },
+    {
+     "f": "K_048",
+     "t": "Täpselt arvutatud!",
+     "n": ""
+    },
+    {
+     "f": "K_049",
+     "t": "Hästi plaksutasid!",
+     "n": ""
+    },
+    {
+     "f": "K_050",
+     "t": "Hästi mõtlesid!",
+     "n": ""
+    },
+    {
+     "f": "K_051",
+     "t": "Täpselt vaadatud!",
+     "n": ""
+    },
+    {
+     "f": "K_052",
+     "t": "Tark mõte!",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Pildisõnad",
+   "note": "Iga sõna kaks korda: lause keskel ja lause lõpus.",
+   "items": [
+    {
+     "f": "S_001_a",
+     "t": "auto",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_001_b",
+     "t": "auto",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_002_a",
+     "t": "kala",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_002_b",
+     "t": "kala",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_003_a",
+     "t": "kass",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_003_b",
+     "t": "kass",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_004_a",
+     "t": "kell",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_004_b",
+     "t": "kell",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_005_a",
+     "t": "käbi",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_005_b",
+     "t": "käbi",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_006_a",
+     "t": "leht",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_006_b",
+     "t": "leht",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_007_a",
+     "t": "lill",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_007_b",
+     "t": "lill",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_008_a",
+     "t": "maja",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_008_b",
+     "t": "maja",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_009_a",
+     "t": "mustikas",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_009_b",
+     "t": "mustikas",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_010_a",
+     "t": "päike",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_010_b",
+     "t": "päike",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_011_a",
+     "t": "sai",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_011_b",
+     "t": "sai",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_012_a",
+     "t": "seen",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_012_b",
+     "t": "seen",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_013_a",
+     "t": "sokk",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_013_b",
+     "t": "sokk",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_014_a",
+     "t": "täht",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_014_b",
+     "t": "täht",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_015_a",
+     "t": "tõru",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_015_b",
+     "t": "tõru",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_016_a",
+     "t": "õun",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_016_b",
+     "t": "õun",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_017_a",
+     "t": "banaan",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_017_b",
+     "t": "banaan",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_018_a",
+     "t": "delfiin",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_018_b",
+     "t": "delfiin",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_019_a",
+     "t": "elevant",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_019_b",
+     "t": "elevant",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_020_a",
+     "t": "flamingo",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_020_b",
+     "t": "flamingo",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_022_a",
+     "t": "kaelkirjak",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_022_b",
+     "t": "kaelkirjak",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_023_a",
+     "t": "hiir",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_023_b",
+     "t": "hiir",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_024_a",
+     "t": "iglu",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_024_b",
+     "t": "iglu",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_025_a",
+     "t": "jänes",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_025_b",
+     "t": "jänes",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_026_a",
+     "t": "nool",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_026_b",
+     "t": "nool",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_027_a",
+     "t": "orav",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_027_b",
+     "t": "orav",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_028_a",
+     "t": "pall",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_028_b",
+     "t": "pall",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_029_a",
+     "t": "rong",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_029_b",
+     "t": "rong",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_030_a",
+     "t": "šokolaad",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_030_b",
+     "t": "šokolaad",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_031_a",
+     "t": "zebra",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_031_b",
+     "t": "zebra",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_032_a",
+     "t": "sebra",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_032_b",
+     "t": "sebra",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_033_a",
+     "t": "uks",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_033_b",
+     "t": "uks",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_034_a",
+     "t": "vihmavari",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_034_b",
+     "t": "vihmavari",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_035_a",
+     "t": "ämblik",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_035_b",
+     "t": "ämblik",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_036_a",
+     "t": "öökull",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_036_b",
+     "t": "öökull",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_037_a",
+     "t": "ümbrik",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_037_b",
+     "t": "ümbrik",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_038_a",
+     "t": "konn",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_038_b",
+     "t": "konn",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_039_a",
+     "t": "part",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_039_b",
+     "t": "part",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_040_a",
+     "t": "muna",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_040_b",
+     "t": "muna",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_041_a",
+     "t": "kook",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_041_b",
+     "t": "kook",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_042_a",
+     "t": "pirn",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_042_b",
+     "t": "pirn",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_043_a",
+     "t": "lamp",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_043_b",
+     "t": "lamp",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_044_a",
+     "t": "raamat",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_044_b",
+     "t": "raamat",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_045_a",
+     "t": "karu",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_045_b",
+     "t": "karu",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_046_a",
+     "t": "gorilla",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_046_b",
+     "t": "gorilla",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_047_a",
+     "t": "kuu",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_047_b",
+     "t": "kuu",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_048_a",
+     "t": "puu",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_048_b",
+     "t": "puu",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_049_a",
+     "t": "koer",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_049_b",
+     "t": "koer",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_050_a",
+     "t": "lehm",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_050_b",
+     "t": "lehm",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_051_a",
+     "t": "kits",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_051_b",
+     "t": "kits",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_052_a",
+     "t": "buss",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_052_b",
+     "t": "buss",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_053_a",
+     "t": "laev",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_053_b",
+     "t": "laev",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_054_a",
+     "t": "kurk",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_054_b",
+     "t": "kurk",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_055_a",
+     "t": "pilv",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_055_b",
+     "t": "pilv",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_056_a",
+     "t": "telk",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_056_b",
+     "t": "telk",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_057_a",
+     "t": "kana",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_057_b",
+     "t": "kana",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_058_a",
+     "t": "siga",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_058_b",
+     "t": "siga",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_059_a",
+     "t": "tigu",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_059_b",
+     "t": "tigu",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_060_a",
+     "t": "võti",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_060_b",
+     "t": "võti",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_061_a",
+     "t": "jäätis",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_061_b",
+     "t": "jäätis",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_062_a",
+     "t": "lennuk",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_062_b",
+     "t": "lennuk",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_063_a",
+     "t": "porgand",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_063_b",
+     "t": "porgand",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_064_a",
+     "t": "hobune",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_064_b",
+     "t": "hobune",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_065_a",
+     "t": "liblikas",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_065_b",
+     "t": "liblikas",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_066_a",
+     "t": "maasikas",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_066_b",
+     "t": "maasikas",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_067_a",
+     "t": "kuusk",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_067_b",
+     "t": "kuusk",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_068_a",
+     "t": "kingitus",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_068_b",
+     "t": "kingitus",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_069_a",
+     "t": "piparkook",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_069_b",
+     "t": "piparkook",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_070_a",
+     "t": "lumememm",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_070_b",
+     "t": "lumememm",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_071_a",
+     "t": "päkapikk",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_071_b",
+     "t": "päkapikk",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_072_a",
+     "t": "kelluke",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_072_b",
+     "t": "kelluke",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_073_a",
+     "t": "saan",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_073_b",
+     "t": "saan",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_074_a",
+     "t": "lumehelves",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_074_b",
+     "t": "lumehelves",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_075_a",
+     "t": "küünal",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_075_b",
+     "t": "küünal",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_076_a",
+     "t": "kuuseehe",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_076_b",
+     "t": "kuuseehe",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_077_a",
+     "t": "mandariin",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_077_b",
+     "t": "mandariin",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_078_a",
+     "t": "kinnas",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_078_b",
+     "t": "kinnas",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_079_a",
+     "t": "põhjapõder",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_079_b",
+     "t": "põhjapõder",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_080_a",
+     "t": "kommikepp",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_080_b",
+     "t": "kommikepp",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_081_a",
+     "t": "vihm",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_081_b",
+     "t": "vihm",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_082_a",
+     "t": "lumi",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_082_b",
+     "t": "lumi",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_083_a",
+     "t": "tuul",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_083_b",
+     "t": "tuul",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_084_a",
+     "t": "äike",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_084_b",
+     "t": "äike",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "S_085_a",
+     "t": "vikerkaar",
+     "n": "Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "S_085_b",
+     "t": "vikerkaar",
+     "n": "Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    }
+   ]
+  },
+  {
+   "title": "Arvud",
+   "note": "Iga arv kaks korda: lause keskel ja lause lõpus.",
+   "items": [
+    {
+     "f": "N_001_a",
+     "t": "null",
+     "n": "Arv 0. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_001_b",
+     "t": "null",
+     "n": "Arv 0. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_002_a",
+     "t": "üks",
+     "n": "Arv 1. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_002_b",
+     "t": "üks",
+     "n": "Arv 1. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_003_a",
+     "t": "kaks",
+     "n": "Arv 2. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_003_b",
+     "t": "kaks",
+     "n": "Arv 2. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_004_a",
+     "t": "kolm",
+     "n": "Arv 3. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_004_b",
+     "t": "kolm",
+     "n": "Arv 3. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_005_a",
+     "t": "neli",
+     "n": "Arv 4. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_005_b",
+     "t": "neli",
+     "n": "Arv 4. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_006_a",
+     "t": "viis",
+     "n": "Arv 5. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_006_b",
+     "t": "viis",
+     "n": "Arv 5. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_007_a",
+     "t": "kuus",
+     "n": "Arv 6. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_007_b",
+     "t": "kuus",
+     "n": "Arv 6. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_008_a",
+     "t": "seitse",
+     "n": "Arv 7. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_008_b",
+     "t": "seitse",
+     "n": "Arv 7. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_009_a",
+     "t": "kaheksa",
+     "n": "Arv 8. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_009_b",
+     "t": "kaheksa",
+     "n": "Arv 8. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_010_a",
+     "t": "üheksa",
+     "n": "Arv 9. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_010_b",
+     "t": "üheksa",
+     "n": "Arv 9. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_011_a",
+     "t": "kümme",
+     "n": "Arv 10. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_011_b",
+     "t": "kümme",
+     "n": "Arv 10. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_012_a",
+     "t": "üksteist",
+     "n": "Arv 11. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_012_b",
+     "t": "üksteist",
+     "n": "Arv 11. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_013_a",
+     "t": "kaksteist",
+     "n": "Arv 12. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_013_b",
+     "t": "kaksteist",
+     "n": "Arv 12. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_014_a",
+     "t": "kolmteist",
+     "n": "Arv 13. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_014_b",
+     "t": "kolmteist",
+     "n": "Arv 13. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_015_a",
+     "t": "neliteist",
+     "n": "Arv 14. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_015_b",
+     "t": "neliteist",
+     "n": "Arv 14. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_016_a",
+     "t": "viisteist",
+     "n": "Arv 15. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_016_b",
+     "t": "viisteist",
+     "n": "Arv 15. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_017_a",
+     "t": "kuusteist",
+     "n": "Arv 16. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_017_b",
+     "t": "kuusteist",
+     "n": "Arv 16. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_018_a",
+     "t": "seitseteist",
+     "n": "Arv 17. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_018_b",
+     "t": "seitseteist",
+     "n": "Arv 17. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_019_a",
+     "t": "kaheksateist",
+     "n": "Arv 18. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_019_b",
+     "t": "kaheksateist",
+     "n": "Arv 18. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_020_a",
+     "t": "üheksateist",
+     "n": "Arv 19. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_020_b",
+     "t": "üheksateist",
+     "n": "Arv 19. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_021_a",
+     "t": "kakskümmend",
+     "n": "Arv 20. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_021_b",
+     "t": "kakskümmend",
+     "n": "Arv 20. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_022_a",
+     "t": "kakskümmend üks",
+     "n": "Arv 21. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_022_b",
+     "t": "kakskümmend üks",
+     "n": "Arv 21. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_023_a",
+     "t": "kakskümmend kaks",
+     "n": "Arv 22. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_023_b",
+     "t": "kakskümmend kaks",
+     "n": "Arv 22. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_024_a",
+     "t": "kakskümmend kolm",
+     "n": "Arv 23. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_024_b",
+     "t": "kakskümmend kolm",
+     "n": "Arv 23. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_025_a",
+     "t": "kakskümmend neli",
+     "n": "Arv 24. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_025_b",
+     "t": "kakskümmend neli",
+     "n": "Arv 24. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_026_a",
+     "t": "kakskümmend viis",
+     "n": "Arv 25. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_026_b",
+     "t": "kakskümmend viis",
+     "n": "Arv 25. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_027_a",
+     "t": "kakskümmend kuus",
+     "n": "Arv 26. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_027_b",
+     "t": "kakskümmend kuus",
+     "n": "Arv 26. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_028_a",
+     "t": "kakskümmend seitse",
+     "n": "Arv 27. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_028_b",
+     "t": "kakskümmend seitse",
+     "n": "Arv 27. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_029_a",
+     "t": "kakskümmend kaheksa",
+     "n": "Arv 28. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_029_b",
+     "t": "kakskümmend kaheksa",
+     "n": "Arv 28. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_030_a",
+     "t": "kakskümmend üheksa",
+     "n": "Arv 29. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_030_b",
+     "t": "kakskümmend üheksa",
+     "n": "Arv 29. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_031_a",
+     "t": "kolmkümmend",
+     "n": "Arv 30. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_031_b",
+     "t": "kolmkümmend",
+     "n": "Arv 30. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_032_a",
+     "t": "ühega",
+     "n": "Jagamisel, nagu „6 jagatud ühega“. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_032_b",
+     "t": "ühega",
+     "n": "Jagamisel, nagu „6 jagatud ühega“. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_033_a",
+     "t": "kahega",
+     "n": "Jagamisel, nagu „6 jagatud kahega“. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_033_b",
+     "t": "kahega",
+     "n": "Jagamisel, nagu „6 jagatud kahega“. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_034_a",
+     "t": "kolmega",
+     "n": "Jagamisel, nagu „6 jagatud kolmega“. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_034_b",
+     "t": "kolmega",
+     "n": "Jagamisel, nagu „6 jagatud kolmega“. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_035_a",
+     "t": "neljaga",
+     "n": "Jagamisel, nagu „6 jagatud neljaga“. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_035_b",
+     "t": "neljaga",
+     "n": "Jagamisel, nagu „6 jagatud neljaga“. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_036_a",
+     "t": "viiega",
+     "n": "Jagamisel, nagu „6 jagatud viiega“. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_036_b",
+     "t": "viiega",
+     "n": "Jagamisel, nagu „6 jagatud viiega“. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_037_a",
+     "t": "kuuega",
+     "n": "Jagamisel, nagu „6 jagatud kuuega“. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_037_b",
+     "t": "kuuega",
+     "n": "Jagamisel, nagu „6 jagatud kuuega“. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_038_a",
+     "t": "seitsmega",
+     "n": "Jagamisel, nagu „6 jagatud seitsmega“. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_038_b",
+     "t": "seitsmega",
+     "n": "Jagamisel, nagu „6 jagatud seitsmega“. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_039_a",
+     "t": "kaheksaga",
+     "n": "Jagamisel, nagu „6 jagatud kaheksaga“. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_039_b",
+     "t": "kaheksaga",
+     "n": "Jagamisel, nagu „6 jagatud kaheksaga“. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_040_a",
+     "t": "üheksaga",
+     "n": "Jagamisel, nagu „6 jagatud üheksaga“. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_040_b",
+     "t": "üheksaga",
+     "n": "Jagamisel, nagu „6 jagatud üheksaga“. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "N_041_a",
+     "t": "kümnega",
+     "n": "Jagamisel, nagu „6 jagatud kümnega“. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "N_041_b",
+     "t": "kümnega",
+     "n": "Jagamisel, nagu „6 jagatud kümnega“. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    }
+   ]
+  },
+  {
+   "title": "Tähed",
+   "note": "Tähtede nimed, nagu tähestikus.",
+   "items": [
+    {
+     "f": "T_001_a",
+     "t": "aa",
+     "n": "Täht A. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_001_b",
+     "t": "aa",
+     "n": "Täht A. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_002_a",
+     "t": "bee",
+     "n": "Täht B. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_002_b",
+     "t": "bee",
+     "n": "Täht B. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_003_a",
+     "t": "tsee",
+     "n": "Täht C. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_003_b",
+     "t": "tsee",
+     "n": "Täht C. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_004_a",
+     "t": "dee",
+     "n": "Täht D. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_004_b",
+     "t": "dee",
+     "n": "Täht D. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_005_a",
+     "t": "ee",
+     "n": "Täht E. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_005_b",
+     "t": "ee",
+     "n": "Täht E. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_006_a",
+     "t": "eff",
+     "n": "Täht F. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_006_b",
+     "t": "eff",
+     "n": "Täht F. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_007_a",
+     "t": "gee",
+     "n": "Täht G. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_007_b",
+     "t": "gee",
+     "n": "Täht G. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_008_a",
+     "t": "haa",
+     "n": "Täht H. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_008_b",
+     "t": "haa",
+     "n": "Täht H. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_009_a",
+     "t": "ii",
+     "n": "Täht I. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_009_b",
+     "t": "ii",
+     "n": "Täht I. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_010_a",
+     "t": "jott",
+     "n": "Täht J. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_010_b",
+     "t": "jott",
+     "n": "Täht J. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_011_a",
+     "t": "kaa",
+     "n": "Täht K. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_011_b",
+     "t": "kaa",
+     "n": "Täht K. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_012_a",
+     "t": "ell",
+     "n": "Täht L. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_012_b",
+     "t": "ell",
+     "n": "Täht L. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_013_a",
+     "t": "emm",
+     "n": "Täht M. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_013_b",
+     "t": "emm",
+     "n": "Täht M. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_014_a",
+     "t": "enn",
+     "n": "Täht N. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_014_b",
+     "t": "enn",
+     "n": "Täht N. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_015_a",
+     "t": "oo",
+     "n": "Täht O. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_015_b",
+     "t": "oo",
+     "n": "Täht O. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_016_a",
+     "t": "pee",
+     "n": "Täht P. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_016_b",
+     "t": "pee",
+     "n": "Täht P. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_017_a",
+     "t": "kuu",
+     "n": "Täht Q. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_017_b",
+     "t": "kuu",
+     "n": "Täht Q. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_018_a",
+     "t": "err",
+     "n": "Täht R. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_018_b",
+     "t": "err",
+     "n": "Täht R. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_019_a",
+     "t": "ess",
+     "n": "Täht S. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_019_b",
+     "t": "ess",
+     "n": "Täht S. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_020_a",
+     "t": "šaa",
+     "n": "Täht Š. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_020_b",
+     "t": "šaa",
+     "n": "Täht Š. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_021_a",
+     "t": "zett",
+     "n": "Täht Z. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_021_b",
+     "t": "zett",
+     "n": "Täht Z. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_022_a",
+     "t": "žee",
+     "n": "Täht Ž. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_022_b",
+     "t": "žee",
+     "n": "Täht Ž. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_023_a",
+     "t": "tee",
+     "n": "Täht T. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_023_b",
+     "t": "tee",
+     "n": "Täht T. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_024_a",
+     "t": "uu",
+     "n": "Täht U. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_024_b",
+     "t": "uu",
+     "n": "Täht U. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_025_a",
+     "t": "vee",
+     "n": "Täht V. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_025_b",
+     "t": "vee",
+     "n": "Täht V. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_026_a",
+     "t": "kaksisvee",
+     "n": "Täht W. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_026_b",
+     "t": "kaksisvee",
+     "n": "Täht W. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_027_a",
+     "t": "õõ",
+     "n": "Täht Õ. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_027_b",
+     "t": "õõ",
+     "n": "Täht Õ. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_028_a",
+     "t": "ää",
+     "n": "Täht Ä. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_028_b",
+     "t": "ää",
+     "n": "Täht Ä. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_029_a",
+     "t": "öö",
+     "n": "Täht Ö. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_029_b",
+     "t": "öö",
+     "n": "Täht Ö. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_030_a",
+     "t": "üü",
+     "n": "Täht Ü. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_030_b",
+     "t": "üü",
+     "n": "Täht Ü. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_031_a",
+     "t": "iks",
+     "n": "Täht X. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_031_b",
+     "t": "iks",
+     "n": "Täht X. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "T_032_a",
+     "t": "igrek",
+     "n": "Täht Y. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "T_032_b",
+     "t": "igrek",
+     "n": "Täht Y. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    }
+   ]
+  },
+  {
+   "title": "Silbid",
+   "note": "Sõna silpide kaupa: iga silbi järel väike paus, nagu plaksutades.",
+   "items": [
+    {
+     "f": "Y_001",
+     "t": "ma – ja",
+     "n": "Sõna maja"
+    },
+    {
+     "f": "Y_002",
+     "t": "au – to",
+     "n": "Sõna auto"
+    },
+    {
+     "f": "Y_003",
+     "t": "ka – la",
+     "n": "Sõna kala"
+    },
+    {
+     "f": "Y_004",
+     "t": "kä – bi",
+     "n": "Sõna käbi"
+    },
+    {
+     "f": "Y_005",
+     "t": "tõ – ru",
+     "n": "Sõna tõru"
+    },
+    {
+     "f": "Y_006",
+     "t": "mu – na",
+     "n": "Sõna muna"
+    },
+    {
+     "f": "Y_007",
+     "t": "ig – lu",
+     "n": "Sõna iglu"
+    },
+    {
+     "f": "Y_008",
+     "t": "o – rav",
+     "n": "Sõna orav"
+    },
+    {
+     "f": "Y_009",
+     "t": "zeb – ra",
+     "n": "Sõna zebra"
+    },
+    {
+     "f": "Y_010",
+     "t": "jä – nes",
+     "n": "Sõna jänes"
+    },
+    {
+     "f": "Y_011",
+     "t": "raa – mat",
+     "n": "Sõna raamat"
+    },
+    {
+     "f": "Y_012",
+     "t": "ba – naan",
+     "n": "Sõna banaan"
+    },
+    {
+     "f": "Y_013",
+     "t": "üm – brik",
+     "n": "Sõna ümbrik"
+    },
+    {
+     "f": "Y_014",
+     "t": "ämb – lik",
+     "n": "Sõna ämblik"
+    },
+    {
+     "f": "Y_015",
+     "t": "öö – kull",
+     "n": "Sõna öökull"
+    },
+    {
+     "f": "Y_016",
+     "t": "kael – kir – jak",
+     "n": "Sõna kaelkirjak"
+    },
+    {
+     "f": "Y_017",
+     "t": "del – fiin",
+     "n": "Sõna delfiin"
+    },
+    {
+     "f": "Y_018",
+     "t": "e – le – vant",
+     "n": "Sõna elevant"
+    },
+    {
+     "f": "Y_019",
+     "t": "fla – min – go",
+     "n": "Sõna flamingo"
+    },
+    {
+     "f": "Y_020",
+     "t": "šo – ko – laad",
+     "n": "Sõna šokolaad"
+    },
+    {
+     "f": "Y_021",
+     "t": "vih – ma – va – ri",
+     "n": "Sõna vihmavari"
+    },
+    {
+     "f": "Y_022",
+     "t": "ka – na",
+     "n": "Sõna kana"
+    },
+    {
+     "f": "Y_023",
+     "t": "si – ga",
+     "n": "Sõna siga"
+    },
+    {
+     "f": "Y_024",
+     "t": "ti – gu",
+     "n": "Sõna tigu"
+    },
+    {
+     "f": "Y_025",
+     "t": "võ – ti",
+     "n": "Sõna võti"
+    },
+    {
+     "f": "Y_026",
+     "t": "jää – tis",
+     "n": "Sõna jäätis"
+    },
+    {
+     "f": "Y_027",
+     "t": "len – nuk",
+     "n": "Sõna lennuk"
+    },
+    {
+     "f": "Y_028",
+     "t": "por – gand",
+     "n": "Sõna porgand"
+    },
+    {
+     "f": "Y_029",
+     "t": "ho – bu – ne",
+     "n": "Sõna hobune"
+    },
+    {
+     "f": "Y_030",
+     "t": "lib – li – kas",
+     "n": "Sõna liblikas"
+    },
+    {
+     "f": "Y_031",
+     "t": "maa – si – kas",
+     "n": "Sõna maasikas"
+    }
+   ]
+  },
+  {
+   "title": "Kujundid, värvid ja tehted",
+   "note": "",
+   "items": [
+    {
+     "f": "M_001_a",
+     "t": "ring",
+     "n": "Kujund. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_001_b",
+     "t": "ring",
+     "n": "Kujund. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_002_a",
+     "t": "ruut",
+     "n": "Kujund. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_002_b",
+     "t": "ruut",
+     "n": "Kujund. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_003_a",
+     "t": "kolmnurk",
+     "n": "Kujund. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_003_b",
+     "t": "kolmnurk",
+     "n": "Kujund. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_004_a",
+     "t": "ristkülik",
+     "n": "Kujund. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_004_b",
+     "t": "ristkülik",
+     "n": "Kujund. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_005_a",
+     "t": "ovaal",
+     "n": "Kujund. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_005_b",
+     "t": "ovaal",
+     "n": "Kujund. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_006_a",
+     "t": "romb",
+     "n": "Kujund. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_006_b",
+     "t": "romb",
+     "n": "Kujund. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_007_a",
+     "t": "täht",
+     "n": "Kujund. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_007_b",
+     "t": "täht",
+     "n": "Kujund. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_008_a",
+     "t": "süda",
+     "n": "Kujund. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_008_b",
+     "t": "süda",
+     "n": "Kujund. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_009_a",
+     "t": "punane",
+     "n": "Värv. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_009_b",
+     "t": "punane",
+     "n": "Värv. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_010_a",
+     "t": "sinine",
+     "n": "Värv. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_010_b",
+     "t": "sinine",
+     "n": "Värv. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_011_a",
+     "t": "kollane",
+     "n": "Värv. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_011_b",
+     "t": "kollane",
+     "n": "Värv. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_012_a",
+     "t": "roheline",
+     "n": "Värv. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_012_b",
+     "t": "roheline",
+     "n": "Värv. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_013_a",
+     "t": "lilla",
+     "n": "Värv. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_013_b",
+     "t": "lilla",
+     "n": "Värv. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_014_a",
+     "t": "oranž",
+     "n": "Värv. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_014_b",
+     "t": "oranž",
+     "n": "Värv. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_015_a",
+     "t": "kasti peal",
+     "n": "Asukoht. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_015_b",
+     "t": "kasti peal",
+     "n": "Asukoht. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_016_a",
+     "t": "kasti all",
+     "n": "Asukoht. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_016_b",
+     "t": "kasti all",
+     "n": "Asukoht. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_017_a",
+     "t": "kastist vasakul",
+     "n": "Asukoht. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_017_b",
+     "t": "kastist vasakul",
+     "n": "Asukoht. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_018_a",
+     "t": "kastist paremal",
+     "n": "Asukoht. Lause keskel: hääl jääb üles, lause jätkub."
+    },
+    {
+     "f": "M_018_b",
+     "t": "kastist paremal",
+     "n": "Asukoht. Lause lõpus: hääl langeb, nagu oleks punkt järel."
+    },
+    {
+     "f": "M_019",
+     "t": "pluss",
+     "n": "Tehe, alati lause keskel."
+    },
+    {
+     "f": "M_020",
+     "t": "miinus",
+     "n": "Tehe, alati lause keskel."
+    },
+    {
+     "f": "M_021",
+     "t": "korda",
+     "n": "Tehe, alati lause keskel."
+    },
+    {
+     "f": "M_022",
+     "t": "jagatud",
+     "n": "Tehe, alati lause keskel."
+    }
+   ]
+  },
+  {
+   "title": "Kirjuta täht ja Kirjuta number",
+   "note": "",
+   "items": [
+    {
+     "f": "L01_001_1",
+     "t": "Proovi sõrmega ekraanile täht",
+     "n": "Osa lausest: „Proovi sõrmega ekraanile täht [täht või number] kirjutada. Alusta rohelisest täpist.“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L01_001_2",
+     "t": "kirjutada. Alusta rohelisest täpist.",
+     "n": "Osa lausest: „Proovi sõrmega ekraanile täht [täht või number] kirjutada. Alusta rohelisest täpist.“"
+    },
+    {
+     "f": "L01_002_1",
+     "t": "Proovi sõrmega ekraanile number",
+     "n": "Osa lausest: „Proovi sõrmega ekraanile number [täht või number] kirjutada. Alusta rohelisest täpist.“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L01_002_2",
+     "t": "kirjutada. Alusta rohelisest täpist.",
+     "n": "Osa lausest: „Proovi sõrmega ekraanile number [täht või number] kirjutada. Alusta rohelisest täpist.“"
+    },
+    {
+     "f": "L01_003_1",
+     "t": "Nüüd täht",
+     "n": "Osa lausest: „Nüüd täht [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L01_004_1",
+     "t": "Järgmine täht:",
+     "n": "Osa lausest: „Järgmine täht: [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L01_005_1",
+     "t": "Kirjuta",
+     "n": "Osa lausest: „Kirjuta [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L01_006_1",
+     "t": "Ja nüüd",
+     "n": "Osa lausest: „Ja nüüd [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L01_007_1",
+     "t": "Proovi tähte",
+     "n": "Osa lausest: „Proovi tähte [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L01_008_1",
+     "t": "Nüüd tuleb",
+     "n": "Osa lausest: „Nüüd tuleb [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L01_009_1",
+     "t": "Nüüd number",
+     "n": "Osa lausest: „Nüüd number [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L01_010_1",
+     "t": "Järgmine number:",
+     "n": "Osa lausest: „Järgmine number: [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L01_011_1",
+     "t": "Proovi numbrit",
+     "n": "Osa lausest: „Proovi numbrit [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    }
+   ]
+  },
+  {
+   "title": "Esimene häälik ja Viimane häälik",
+   "note": "",
+   "items": [
+    {
+     "f": "L02_001_1",
+     "t": "Vaata pilti. Mis häälikuga algab sõna",
+     "n": "Osa lausest: „Vaata pilti. Mis häälikuga algab sõna [pildisõna]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_002_1",
+     "t": "Mis häälikuga algab",
+     "n": "Osa lausest: „Mis häälikuga algab [pildisõna]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_003_1",
+     "t": "Mis on esimene häälik?",
+     "n": "Osa lausest: „[pildisõna]. Mis on esimene häälik?“"
+    },
+    {
+     "f": "L02_004_1",
+     "t": "Kuula:",
+     "n": "Osa lausest: „Kuula: [pildisõna]. Millega see algab?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_004_2",
+     "t": "Millega see algab?",
+     "n": "Osa lausest: „Kuula: [pildisõna]. Millega see algab?“"
+    },
+    {
+     "f": "L02_005_1",
+     "t": "Ja nüüd",
+     "n": "Osa lausest: „Ja nüüd [pildisõna]. Mis kõlab alguses?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_005_2",
+     "t": "Mis kõlab alguses?",
+     "n": "Osa lausest: „Ja nüüd [pildisõna]. Mis kõlab alguses?“"
+    },
+    {
+     "f": "L02_006_1",
+     "t": "Kuula sõna",
+     "n": "Osa lausest: „Kuula sõna [pildisõna]. Mis häälik on sõna lõpus?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_006_2",
+     "t": "Mis häälik on sõna lõpus?",
+     "n": "Osa lausest: „Kuula sõna [pildisõna]. Mis häälik on sõna lõpus?“"
+    },
+    {
+     "f": "L02_007_1",
+     "t": "Mis häälik on lõpus:",
+     "n": "Osa lausest: „Mis häälik on lõpus: [pildisõna]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_008_1",
+     "t": "Mis on viimane häälik?",
+     "n": "Osa lausest: „[pildisõna]. Mis on viimane häälik?“"
+    },
+    {
+     "f": "L02_009_1",
+     "t": "Kuula lõppu:",
+     "n": "Osa lausest: „Kuula lõppu: [pildisõna]. Mis seal on?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_009_2",
+     "t": "Mis seal on?",
+     "n": "Osa lausest: „Kuula lõppu: [pildisõna]. Mis seal on?“"
+    },
+    {
+     "f": "L02_010_1",
+     "t": "Ja nüüd",
+     "n": "Osa lausest: „Ja nüüd [pildisõna]. Millega see lõpeb?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_010_2",
+     "t": "Millega see lõpeb?",
+     "n": "Osa lausest: „Ja nüüd [pildisõna]. Millega see lõpeb?“"
+    },
+    {
+     "f": "L02_011_1",
+     "t": "Kuula:",
+     "n": "Osa lausest: „Kuula: [pildisõna]. Mis on kõige esimene häälik?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_011_2",
+     "t": "Mis on kõige esimene häälik?",
+     "n": "Osa lausest: „Kuula: [pildisõna]. Mis on kõige esimene häälik?“"
+    },
+    {
+     "f": "L02_012_1",
+     "t": "Kuula:",
+     "n": "Osa lausest: „Kuula: [pildisõna]. Mis on kõige viimane häälik?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_012_2",
+     "t": "Mis on kõige viimane häälik?",
+     "n": "Osa lausest: „Kuula: [pildisõna]. Mis on kõige viimane häälik?“"
+    },
+    {
+     "f": "L02_013_1",
+     "t": "Mis on kõige esimene häälik?",
+     "n": "Osa lausest: „[pildisõna]. Mis on kõige esimene häälik?“"
+    },
+    {
+     "f": "L02_014_1",
+     "t": "Mis on kõige viimane häälik?",
+     "n": "Osa lausest: „[pildisõna]. Mis on kõige viimane häälik?“"
+    },
+    {
+     "f": "L02_015_1",
+     "t": "nagu",
+     "n": "Osa lausest: „[täht või number], nagu [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_016_1",
+     "t": "nagu",
+     "n": "Osa lausest: „[häälik], nagu [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_017_1",
+     "t": "lõpus on",
+     "n": "Osa lausest: „[pildisõna] lõpus on [häälik].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_018_1",
+     "t": "algab sellega.",
+     "n": "Osa lausest: „[pildisõna] algab sellega.“"
+    },
+    {
+     "f": "L02_019_1",
+     "t": "lõpus on",
+     "n": "Osa lausest: „[pildisõna] lõpus on [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L02_020_1",
+     "t": "lõpeb sellega.",
+     "n": "Osa lausest: „[pildisõna] lõpeb sellega.“"
+    }
+   ]
+  },
+  {
+   "title": "Loenda ja arvuta, Liida ja lahuta, Korruta ja jaga",
+   "note": "",
+   "items": [
+    {
+     "f": "L03_001_1",
+     "t": "Arvuta. Kui palju on",
+     "n": "Osa lausest: „Arvuta. Kui palju on [tehe, nt „7 pluss 5“]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L03_002_1",
+     "t": "Kui palju on",
+     "n": "Osa lausest: „Kui palju on [tehe, nt „7 pluss 5“]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L03_003_1",
+     "t": "Mitu kokku?",
+     "n": "Osa lausest: „[tehe, nt „7 pluss 5“]. Mitu kokku?“"
+    },
+    {
+     "f": "L03_004_1",
+     "t": "Mitu see on?",
+     "n": "Osa lausest: „[tehe, nt „7 pluss 5“]. Mitu see on?“"
+    },
+    {
+     "f": "L03_005_1",
+     "t": "Ja nüüd:",
+     "n": "Osa lausest: „Ja nüüd: [tehe, nt „7 pluss 5“]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L03_006_1",
+     "t": "on",
+     "n": "Osa lausest: „[tehe, nt „7 pluss 5“] on [arv].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L03_007_1",
+     "t": "Liida:",
+     "n": "Osa lausest: „Liida: [arv] ja [arv].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L03_007_2",
+     "t": "ja",
+     "n": "Osa lausest: „Liida: [arv] ja [arv].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L03_008",
+     "t": "Loenda pildid. Kui palju neid on?",
+     "n": ""
+    },
+    {
+     "f": "L03_009",
+     "t": "Kui palju neid on?",
+     "n": ""
+    },
+    {
+     "f": "L03_010",
+     "t": "Mitu pilti näed?",
+     "n": ""
+    },
+    {
+     "f": "L03_011",
+     "t": "Loenda. Mitu on?",
+     "n": ""
+    },
+    {
+     "f": "L03_012",
+     "t": "Loeme kokku. Mitu?",
+     "n": ""
+    },
+    {
+     "f": "L03_013",
+     "t": "Loe kõik pildid kokku, ükshaaval näpuga.",
+     "n": ""
+    },
+    {
+     "f": "L03_014",
+     "t": "Puuduta näpuga iga pilti ja loe valjusti.",
+     "n": ""
+    },
+    {
+     "f": "L03_015",
+     "t": "Üks.",
+     "n": ""
+    },
+    {
+     "f": "L03_016_1",
+     "t": "Neid on",
+     "n": "Osa lausest: „Neid on [arv].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L03_017",
+     "t": "Vaata täppe. Alusta suuremast arvust ja loe edasi.",
+     "n": ""
+    },
+    {
+     "f": "L03_018",
+     "t": "Vaata täppe. Loe need, mis jäävad alles.",
+     "n": ""
+    },
+    {
+     "f": "L03_019",
+     "t": "Igas reas on ühepalju täppe. Loe kõik kokku.",
+     "n": ""
+    },
+    {
+     "f": "L03_020",
+     "t": "Vaata rühmi. Mitu täppi on ühes rühmas?",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Leia kujund, Suur ja väike, Jätka mustrit, Kujundid (mäng)",
+   "note": "",
+   "items": [
+    {
+     "f": "L04_001_1",
+     "t": "Leia kujund:",
+     "n": "Osa lausest: „Leia kujund: [kujund].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L04_002_1",
+     "t": "Leia",
+     "n": "Osa lausest: „Leia [kujund].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L04_003_1",
+     "t": "Kus on",
+     "n": "Osa lausest: „Kus on [kujund]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L04_004_1",
+     "t": "Nüüd",
+     "n": "Osa lausest: „Nüüd [kujund].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L04_005_1",
+     "t": "See on",
+     "n": "Osa lausest: „See on [kujund].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L04_007_1",
+     "t": "Leia suur",
+     "n": "Osa lausest: „Leia suur [kujund].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L04_008_1",
+     "t": "Kus on suur",
+     "n": "Osa lausest: „Kus on suur [kujund]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L04_009_1",
+     "t": "Suur",
+     "n": "Osa lausest: „Suur [kujund].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L04_010",
+     "t": "Vaata hoolega: kumb on täpselt samasugune?",
+     "n": ""
+    },
+    {
+     "f": "L04_011",
+     "t": "Suur kujund võtab rohkem ruumi.",
+     "n": ""
+    },
+    {
+     "f": "L04_012_1",
+     "t": "Vaata mustrit:",
+     "n": "Osa lausest: „Vaata mustrit: [kujundite rida]. Mis tuleb edasi?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L04_012_2",
+     "t": "Mis tuleb edasi?",
+     "n": "Osa lausest: „Vaata mustrit: [kujundite rida]. Mis tuleb edasi?“"
+    },
+    {
+     "f": "L04_013_1",
+     "t": "Mis edasi?",
+     "n": "Osa lausest: „[kujundite rida]. Mis edasi?“"
+    },
+    {
+     "f": "L04_014_1",
+     "t": "Mis tuleb järgmiseks?",
+     "n": "Osa lausest: „[kujundite rida]. Mis tuleb järgmiseks?“"
+    },
+    {
+     "f": "L04_015_1",
+     "t": "Ja siis?",
+     "n": "Osa lausest: „[kujundite rida]. Ja siis?“"
+    },
+    {
+     "f": "L04_016_1",
+     "t": "Ütle muster valjusti:",
+     "n": "Osa lausest: „Ütle muster valjusti: [kujundite rida]. Mis tuleb edasi?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L04_016_2",
+     "t": "Mis tuleb edasi?",
+     "n": "Osa lausest: „Ütle muster valjusti: [kujundite rida]. Mis tuleb edasi?“"
+    }
+   ]
+  },
+  {
+   "title": "Leia täht ja Leia number",
+   "note": "",
+   "items": [
+    {
+     "f": "L05_001_1",
+     "t": "Leia täht",
+     "n": "Osa lausest: „Leia täht [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L05_002_1",
+     "t": "Täht",
+     "n": "Osa lausest: „Täht [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L05_003_1",
+     "t": "Kus on",
+     "n": "Osa lausest: „Kus on [täht või number]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L05_004_1",
+     "t": "Leia",
+     "n": "Osa lausest: „Leia [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L05_005_1",
+     "t": "Leia number",
+     "n": "Osa lausest: „Leia number [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L05_006_1",
+     "t": "Number",
+     "n": "Osa lausest: „Number [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L05_007_1",
+     "t": "Nüüd",
+     "n": "Osa lausest: „Nüüd [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L05_008_1",
+     "t": "See on",
+     "n": "Osa lausest: „See on [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L05_009_1",
+     "t": "Kuula: täht",
+     "n": "Osa lausest: „Kuula: täht [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L05_010_1",
+     "t": "Kuula:",
+     "n": "Osa lausest: „Kuula: [arv]. Sellel numbril on kaks numbrimärki.“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L05_010_2",
+     "t": "Sellel numbril on kaks numbrimärki.",
+     "n": "Osa lausest: „Kuula: [arv]. Sellel numbril on kaks numbrimärki.“"
+    },
+    {
+     "f": "L05_011_1",
+     "t": "Kuula: number",
+     "n": "Osa lausest: „Kuula: number [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    }
+   ]
+  },
+  {
+   "title": "Mis kell on?",
+   "note": "",
+   "items": [
+    {
+     "f": "L06_001",
+     "t": "Vaata kella. Mis kell on?",
+     "n": ""
+    },
+    {
+     "f": "L06_002",
+     "t": "Mis kell nüüd on?",
+     "n": ""
+    },
+    {
+     "f": "L06_003",
+     "t": "Ja nüüd? Mis kell?",
+     "n": ""
+    },
+    {
+     "f": "L06_004",
+     "t": "Vaata lühikest osutit. Mis kell?",
+     "n": ""
+    },
+    {
+     "f": "L06_005",
+     "t": "Vaata lühikest osutit.",
+     "n": ""
+    },
+    {
+     "f": "L06_006",
+     "t": "Mis kell siin on?",
+     "n": ""
+    },
+    {
+     "f": "L06_007",
+     "t": "Pikk osuti on kaheteistkümne peal. Vaata, millele näitab lühike osuti.",
+     "n": ""
+    },
+    {
+     "f": "L06_008_1",
+     "t": "Kell on",
+     "n": "Osa lausest: „Kell on [arv].“ Loe nii, nagu sõna tuleks kohe järele."
+    }
+   ]
+  },
+  {
+   "title": "Loe ja leia",
+   "note": "",
+   "items": [
+    {
+     "f": "L07_001",
+     "t": "Loe sõna ja leia õige pilt.",
+     "n": ""
+    },
+    {
+     "f": "L07_002",
+     "t": "Loe ja leia.",
+     "n": ""
+    },
+    {
+     "f": "L07_003",
+     "t": "Mis sõna see on?",
+     "n": ""
+    },
+    {
+     "f": "L07_004",
+     "t": "Loe see sõna.",
+     "n": ""
+    },
+    {
+     "f": "L07_005",
+     "t": "Leia sõnale pilt.",
+     "n": ""
+    },
+    {
+     "f": "L07_006",
+     "t": "Vaata esimest tähte. Mis häälikuga sõna algab?",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Pikk või lühike?",
+   "note": "",
+   "items": [
+    {
+     "f": "L08_001_1",
+     "t": "Kuula:",
+     "n": "Osa lausest: „Kuula: [pildisõna]. Kas see häälik on pikk või lühike?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L08_001_2",
+     "t": "Kas see häälik on pikk või lühike?",
+     "n": "Osa lausest: „Kuula: [pildisõna]. Kas see häälik on pikk või lühike?“"
+    },
+    {
+     "f": "L08_002_1",
+     "t": "Kas see häälik on pikk või lühike?",
+     "n": "Osa lausest: „[pildisõna]. Kas see häälik on pikk või lühike?“"
+    },
+    {
+     "f": "L08_003_1",
+     "t": "Kuula:",
+     "n": "Osa lausest: „Kuula: [pildisõna]. Pikk või lühike?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L08_003_2",
+     "t": "Pikk või lühike?",
+     "n": "Osa lausest: „Kuula: [pildisõna]. Pikk või lühike?“"
+    },
+    {
+     "f": "L08_004_1",
+     "t": "Kas see häälik venib?",
+     "n": "Osa lausest: „[pildisõna]. Kas see häälik venib?“"
+    },
+    {
+     "f": "L08_005_1",
+     "t": "Ütle sõna",
+     "n": "Osa lausest: „Ütle sõna [pildisõna] aeglaselt. Kas see häälik venib pikaks?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L08_005_2",
+     "t": "aeglaselt. Kas see häälik venib pikaks?",
+     "n": "Osa lausest: „Ütle sõna [pildisõna] aeglaselt. Kas see häälik venib pikaks?“"
+    },
+    {
+     "f": "L08_006_1",
+     "t": "pikk häälik, kirjutame kaks tähte.",
+     "n": "Osa lausest: „[pildisõna]: pikk häälik, kirjutame kaks tähte.“"
+    },
+    {
+     "f": "L08_007_1",
+     "t": "lühike häälik, kirjutame ühe tähe.",
+     "n": "Osa lausest: „[pildisõna]: lühike häälik, kirjutame ühe tähe.“"
+    }
+   ]
+  },
+  {
+   "title": "Kuula ja tee (asukohad)",
+   "note": "",
+   "items": [
+    {
+     "f": "L09_001_1",
+     "t": "Puuduta seda, mis on",
+     "n": "Osa lausest: „Puuduta seda, mis on [koht].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L09_002_1",
+     "t": "Puuduta kõigepealt seda, mis on",
+     "n": "Osa lausest: „Puuduta kõigepealt seda, mis on [koht], ja siis seda, mis on [koht].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L09_002_2",
+     "t": "ja siis seda, mis on",
+     "n": "Osa lausest: „Puuduta kõigepealt seda, mis on [koht], ja siis seda, mis on [koht].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L09_003_1",
+     "t": "Mis on",
+     "n": "Osa lausest: „Mis on [koht]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L09_004_1",
+     "t": "Leia, mis on",
+     "n": "Osa lausest: „Leia, mis on [koht].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L09_005_1",
+     "t": "on",
+     "n": "Osa lausest: „[pildisõna] on [koht].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L09_006",
+     "t": "Mõlemad õiges järjekorras.",
+     "n": ""
+    },
+    {
+     "f": "L09_007_1",
+     "t": "Jah! Nüüd seda, mis on",
+     "n": "Osa lausest: „Jah! Nüüd seda, mis on [koht].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L09_008_1",
+     "t": "Õige! Ja nüüd see, mis on",
+     "n": "Osa lausest: „Õige! Ja nüüd see, mis on [koht].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L09_009_1",
+     "t": "Hästi! Nüüd",
+     "n": "Osa lausest: „Hästi! Nüüd [koht].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L09_010",
+     "t": "Peal tähendab kasti kohal, üleval.",
+     "n": ""
+    },
+    {
+     "f": "L09_011",
+     "t": "All tähendab kasti all, allpool.",
+     "n": ""
+    },
+    {
+     "f": "L09_012",
+     "t": "Vasakul on see pool, kus on sinu vasak käsi.",
+     "n": ""
+    },
+    {
+     "f": "L09_013",
+     "t": "Paremal on see pool, kus on sinu parem käsi.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Mitu silpi?",
+   "note": "",
+   "items": [
+    {
+     "f": "L10_001_1",
+     "t": "Plaksuta kaasa:",
+     "n": "Osa lausest: „Plaksuta kaasa: [pildisõna]. Mitu silpi on selles sõnas?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L10_001_2",
+     "t": "Mitu silpi on selles sõnas?",
+     "n": "Osa lausest: „Plaksuta kaasa: [pildisõna]. Mitu silpi on selles sõnas?“"
+    },
+    {
+     "f": "L10_002_1",
+     "t": "Mitu silpi?",
+     "n": "Osa lausest: „[pildisõna]. Mitu silpi?“"
+    },
+    {
+     "f": "L10_003_1",
+     "t": "Plaksuta:",
+     "n": "Osa lausest: „Plaksuta: [pildisõna]. Mitu korda?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L10_003_2",
+     "t": "Mitu korda?",
+     "n": "Osa lausest: „Plaksuta: [pildisõna]. Mitu korda?“"
+    },
+    {
+     "f": "L10_004_1",
+     "t": "Mitu silpi on sõnas",
+     "n": "Osa lausest: „Mitu silpi on sõnas [pildisõna]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L10_005_1",
+     "t": "silpi.",
+     "n": "Osa lausest: „[pildisõna], [arv] silpi.“"
+    },
+    {
+     "f": "L10_006_1",
+     "t": "üks silp.",
+     "n": "Osa lausest: „[pildisõna], üks silp.“"
+    },
+    {
+     "f": "L10_007_1",
+     "t": "Plaksuta iga osa juures:",
+     "n": "Osa lausest: „Plaksuta iga osa juures: [täht või number].“ Loe nii, nagu sõna tuleks kohe järele."
+    }
+   ]
+  },
+  {
+   "title": "Mis täht on puudu?",
+   "note": "",
+   "items": [
+    {
+     "f": "L11_001_1",
+     "t": "Mis täht on puudu?",
+     "n": "Osa lausest: „Mis täht on puudu? [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L11_002_1",
+     "t": "Mis täht on puudu?",
+     "n": "Osa lausest: „[pildisõna]. Mis täht on puudu?“"
+    },
+    {
+     "f": "L11_003_1",
+     "t": "Leia puuduv täht:",
+     "n": "Osa lausest: „Leia puuduv täht: [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L11_004_1",
+     "t": "Mis täht käib tühja kohta?",
+     "n": "Osa lausest: „Mis täht käib tühja kohta? [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L11_005_1",
+     "t": "Ütle aeglaselt:",
+     "n": "Osa lausest: „Ütle aeglaselt: [pildisõna]. Mis kõlab alguses?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L11_005_2",
+     "t": "Mis kõlab alguses?",
+     "n": "Osa lausest: „Ütle aeglaselt: [pildisõna]. Mis kõlab alguses?“"
+    },
+    {
+     "f": "L11_006_1",
+     "t": "Ütle aeglaselt:",
+     "n": "Osa lausest: „Ütle aeglaselt: [pildisõna]. Mis kõlab lõpus?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L11_006_2",
+     "t": "Mis kõlab lõpus?",
+     "n": "Osa lausest: „Ütle aeglaselt: [pildisõna]. Mis kõlab lõpus?“"
+    },
+    {
+     "f": "L11_007_1",
+     "t": "Ütle aeglaselt:",
+     "n": "Osa lausest: „Ütle aeglaselt: [pildisõna]. Mis kõlab keskel?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L11_007_2",
+     "t": "Mis kõlab keskel?",
+     "n": "Osa lausest: „Ütle aeglaselt: [pildisõna]. Mis kõlab keskel?“"
+    }
+   ]
+  },
+  {
+   "title": "Suur ja väike täht",
+   "note": "",
+   "items": [
+    {
+     "f": "L12_001",
+     "t": "Leia sellele suurtähele väiketäht.",
+     "n": ""
+    },
+    {
+     "f": "L12_002",
+     "t": "Leia sellele väiketähele suurtäht.",
+     "n": ""
+    },
+    {
+     "f": "L12_003",
+     "t": "Ja sellele?",
+     "n": ""
+    },
+    {
+     "f": "L12_004",
+     "t": "Leia paariline.",
+     "n": ""
+    },
+    {
+     "f": "L12_005",
+     "t": "Mis on selle paariline?",
+     "n": ""
+    },
+    {
+     "f": "L12_006",
+     "t": "Sama täht, suur ja väike.",
+     "n": ""
+    },
+    {
+     "f": "L12_007",
+     "t": "Vaata kuju. Mõni väiketäht on nagu suur, ainult väiksem.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Mis number on puudu?",
+   "note": "",
+   "items": [
+    {
+     "f": "L13_001",
+     "t": "Mis number on puudu?",
+     "n": ""
+    },
+    {
+     "f": "L13_002",
+     "t": "Ja siin?",
+     "n": ""
+    },
+    {
+     "f": "L13_003",
+     "t": "Mis number käib siia?",
+     "n": ""
+    },
+    {
+     "f": "L13_004",
+     "t": "Leia puuduv number.",
+     "n": ""
+    },
+    {
+     "f": "L13_006",
+     "t": "Loe numbrid järjest. Mis jäi vahele?",
+     "n": ""
+    },
+    {
+     "f": "L13_007",
+     "t": "Siin loeme tagurpidi, nagu raketi start.",
+     "n": ""
+    },
+    {
+     "f": "L13_008",
+     "t": "Siin hüppame üle ühe: kaks, neli, kuus.",
+     "n": ""
+    },
+    {
+     "f": "L13_009",
+     "t": "Siin loeme viie kaupa: viis, kümme, viisteist.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Kus on rohkem?",
+   "note": "",
+   "items": [
+    {
+     "f": "L14_001",
+     "t": "Kus on rohkem?",
+     "n": ""
+    },
+    {
+     "f": "L14_002",
+     "t": "Kus on vähem?",
+     "n": ""
+    },
+    {
+     "f": "L14_003",
+     "t": "Kumb arv on suurem?",
+     "n": ""
+    },
+    {
+     "f": "L14_004",
+     "t": "Kumb arv on väiksem?",
+     "n": ""
+    },
+    {
+     "f": "L14_005_1",
+     "t": "on suurem kui",
+     "n": "Osa lausest: „[arv] on suurem kui [arv].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L14_006",
+     "t": "Vaata kõigepealt kümneid, see on esimene number.",
+     "n": ""
+    },
+    {
+     "f": "L14_007",
+     "t": "Kumb hunnik on suurem?",
+     "n": ""
+    },
+    {
+     "f": "L14_008",
+     "t": "Kumb hunnik on väiksem?",
+     "n": ""
+    },
+    {
+     "f": "L14_009_1",
+     "t": "on rohkem kui",
+     "n": "Osa lausest: „[arv] on rohkem kui [arv].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L14_010_1",
+     "t": "on vähem kui",
+     "n": "Osa lausest: „[arv] on vähem kui [arv].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L14_011",
+     "t": "Loenda mõlemad hunnikud.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Mitmes?",
+   "note": "",
+   "items": [
+    {
+     "f": "L15_001",
+     "t": "Puuduta looma, kes on rivis viimane.",
+     "n": ""
+    },
+    {
+     "f": "L15_002",
+     "t": "Puuduta looma, kes on vasakult esimene.",
+     "n": ""
+    },
+    {
+     "f": "L15_003",
+     "t": "Puuduta looma, kes on vasakult teine.",
+     "n": ""
+    },
+    {
+     "f": "L15_004",
+     "t": "Puuduta looma, kes on vasakult kolmas.",
+     "n": ""
+    },
+    {
+     "f": "L15_005",
+     "t": "Puuduta looma, kes on vasakult neljas.",
+     "n": ""
+    },
+    {
+     "f": "L15_006",
+     "t": "Puuduta looma, kes on vasakult viies.",
+     "n": ""
+    },
+    {
+     "f": "L15_007",
+     "t": "Puuduta looma, kes on paremalt esimene.",
+     "n": ""
+    },
+    {
+     "f": "L15_008",
+     "t": "Puuduta looma, kes on paremalt teine.",
+     "n": ""
+    },
+    {
+     "f": "L15_009",
+     "t": "Puuduta looma, kes on paremalt kolmas.",
+     "n": ""
+    },
+    {
+     "f": "L15_010",
+     "t": "Puuduta looma, kes on paremalt neljas.",
+     "n": ""
+    },
+    {
+     "f": "L15_011",
+     "t": "Puuduta looma, kes on paremalt viies.",
+     "n": ""
+    },
+    {
+     "f": "L15_012_1",
+     "t": "Esimene on",
+     "n": "Osa lausest: „Esimene on [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L15_013_1",
+     "t": "Teine on",
+     "n": "Osa lausest: „Teine on [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L15_014_1",
+     "t": "Kolmas on",
+     "n": "Osa lausest: „Kolmas on [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L15_015_1",
+     "t": "Neljas on",
+     "n": "Osa lausest: „Neljas on [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L15_016_1",
+     "t": "Viies on",
+     "n": "Osa lausest: „Viies on [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L15_017_1",
+     "t": "Viimane on",
+     "n": "Osa lausest: „Viimane on [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L15_018",
+     "t": "Alusta vasakult ja loe: esimene, teine, kolmas.",
+     "n": ""
+    },
+    {
+     "f": "L15_019",
+     "t": "Alusta paremalt ja loe: esimene, teine, kolmas.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Kujundite nimed",
+   "note": "",
+   "items": [
+    {
+     "f": "L16_001",
+     "t": "Ringil pole nurki.",
+     "n": ""
+    },
+    {
+     "f": "L16_002",
+     "t": "Ruudul on neli ühepikkust külge.",
+     "n": ""
+    },
+    {
+     "f": "L16_003",
+     "t": "Kolmnurgal on kolm nurka.",
+     "n": ""
+    },
+    {
+     "f": "L16_004",
+     "t": "Ristkülikul on kaks pikka ja kaks lühikest külge.",
+     "n": ""
+    },
+    {
+     "f": "L16_005",
+     "t": "Ovaal on nagu muna.",
+     "n": ""
+    },
+    {
+     "f": "L16_006",
+     "t": "Romb on nagu viltu ruut.",
+     "n": ""
+    },
+    {
+     "f": "L16_007",
+     "t": "Tähel on teravad tipud.",
+     "n": ""
+    },
+    {
+     "f": "L16_008",
+     "t": "Süda on armastuse märk.",
+     "n": ""
+    },
+    {
+     "f": "L16_009",
+     "t": "Vaata nurki ja külgi.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Pikem või lühem?",
+   "note": "",
+   "items": [
+    {
+     "f": "L17_001",
+     "t": "Kumb pliiats on pikem?",
+     "n": ""
+    },
+    {
+     "f": "L17_002",
+     "t": "Kumb pliiats on lühem?",
+     "n": ""
+    },
+    {
+     "f": "L17_003",
+     "t": "Leia pliiats, mis on kõige pikem.",
+     "n": ""
+    },
+    {
+     "f": "L17_004",
+     "t": "Leia pliiats, mis on kõige lühem.",
+     "n": ""
+    },
+    {
+     "f": "L17_005",
+     "t": "See pliiats on pikem.",
+     "n": ""
+    },
+    {
+     "f": "L17_006",
+     "t": "See pliiats on lühem.",
+     "n": ""
+    },
+    {
+     "f": "L17_007",
+     "t": "See pliiats on kõige pikem.",
+     "n": ""
+    },
+    {
+     "f": "L17_008",
+     "t": "See pliiats on kõige lühem.",
+     "n": ""
+    },
+    {
+     "f": "L17_009",
+     "t": "Pliiatsid algavad samast kohast. Vaata, kus need lõpevad.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Aastaajad",
+   "note": "",
+   "items": [
+    {
+     "f": "L18_001",
+     "t": "Leia talv.",
+     "n": ""
+    },
+    {
+     "f": "L18_002",
+     "t": "Leia kevad.",
+     "n": ""
+    },
+    {
+     "f": "L18_003",
+     "t": "Leia suvi.",
+     "n": ""
+    },
+    {
+     "f": "L18_004",
+     "t": "Leia sügis.",
+     "n": ""
+    },
+    {
+     "f": "L18_005",
+     "t": "Millal sajab lund?",
+     "n": ""
+    },
+    {
+     "f": "L18_006",
+     "t": "Millal saab kelguga sõita?",
+     "n": ""
+    },
+    {
+     "f": "L18_007",
+     "t": "Millal tulevad linnud tagasi?",
+     "n": ""
+    },
+    {
+     "f": "L18_008",
+     "t": "Millal õitsevad lumikellukesed?",
+     "n": ""
+    },
+    {
+     "f": "L18_009",
+     "t": "Millal saab järves ujuda?",
+     "n": ""
+    },
+    {
+     "f": "L18_010",
+     "t": "Millal kasvavad maasikad?",
+     "n": ""
+    },
+    {
+     "f": "L18_011",
+     "t": "Millal langevad lehed?",
+     "n": ""
+    },
+    {
+     "f": "L18_012",
+     "t": "Millal korjame seeni?",
+     "n": ""
+    },
+    {
+     "f": "L18_013",
+     "t": "Mis aastaaeg tuleb pärast talve?",
+     "n": ""
+    },
+    {
+     "f": "L18_014",
+     "t": "Mis aastaaeg tuleb pärast kevade?",
+     "n": ""
+    },
+    {
+     "f": "L18_015",
+     "t": "Mis aastaaeg tuleb pärast suve?",
+     "n": ""
+    },
+    {
+     "f": "L18_016",
+     "t": "Mis aastaaeg tuleb pärast sügise?",
+     "n": ""
+    },
+    {
+     "f": "L18_017",
+     "t": "Pärast talve tuleb kevad.",
+     "n": ""
+    },
+    {
+     "f": "L18_018",
+     "t": "Pärast kevade tuleb suvi.",
+     "n": ""
+    },
+    {
+     "f": "L18_019",
+     "t": "Pärast suve tuleb sügis.",
+     "n": ""
+    },
+    {
+     "f": "L18_020",
+     "t": "Pärast sügise tuleb talv.",
+     "n": ""
+    },
+    {
+     "f": "L18_021",
+     "t": "Talvel sajab lund ja puud on raagus.",
+     "n": ""
+    },
+    {
+     "f": "L18_022",
+     "t": "Kevadel puhkevad pungad ja õitsevad esimesed lilled.",
+     "n": ""
+    },
+    {
+     "f": "L18_023",
+     "t": "Suvel on soe ja päike paistab kaua.",
+     "n": ""
+    },
+    {
+     "f": "L18_024",
+     "t": "Sügisel muutuvad lehed kollaseks ja langevad maha.",
+     "n": ""
+    },
+    {
+     "f": "L18_025",
+     "t": "Vaata puud: kas lehed on rohelised, kollased või puudu?",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Tunded",
+   "note": "",
+   "items": [
+    {
+     "f": "L19_001",
+     "t": "Leia rõõmus nägu.",
+     "n": ""
+    },
+    {
+     "f": "L19_002",
+     "t": "Leia kurb nägu.",
+     "n": ""
+    },
+    {
+     "f": "L19_003",
+     "t": "Leia vihane nägu.",
+     "n": ""
+    },
+    {
+     "f": "L19_004",
+     "t": "Leia üllatunud nägu.",
+     "n": ""
+    },
+    {
+     "f": "L19_005",
+     "t": "Leia hirmunud nägu.",
+     "n": ""
+    },
+    {
+     "f": "L19_006",
+     "t": "Leia unine nägu.",
+     "n": ""
+    },
+    {
+     "f": "L19_007",
+     "t": "Kus on rõõmus nägu?",
+     "n": ""
+    },
+    {
+     "f": "L19_008",
+     "t": "Kus on kurb nägu?",
+     "n": ""
+    },
+    {
+     "f": "L19_009",
+     "t": "Kus on vihane nägu?",
+     "n": ""
+    },
+    {
+     "f": "L19_010",
+     "t": "Kus on üllatunud nägu?",
+     "n": ""
+    },
+    {
+     "f": "L19_011",
+     "t": "Kus on hirmunud nägu?",
+     "n": ""
+    },
+    {
+     "f": "L19_012",
+     "t": "Kus on unine nägu?",
+     "n": ""
+    },
+    {
+     "f": "L19_013",
+     "t": "Rõõmus nägu naeratab.",
+     "n": ""
+    },
+    {
+     "f": "L19_014",
+     "t": "Kurval on suunurgad all.",
+     "n": ""
+    },
+    {
+     "f": "L19_015",
+     "t": "Vihasel on kulmud kortsus.",
+     "n": ""
+    },
+    {
+     "f": "L19_016",
+     "t": "Üllatunul on silmad ja suu suured.",
+     "n": ""
+    },
+    {
+     "f": "L19_017",
+     "t": "Hirmunul on kulmud üleval ja suu värisemas.",
+     "n": ""
+    },
+    {
+     "f": "L19_018",
+     "t": "Unisel vajuvad silmad kinni.",
+     "n": ""
+    },
+    {
+     "f": "L19_019",
+     "t": "Kuidas sa end tunned?",
+     "n": ""
+    },
+    {
+     "f": "L19_020",
+     "t": "Sõber andis sulle kingituse.",
+     "n": ""
+    },
+    {
+     "f": "L19_021",
+     "t": "Täna on sinu sünnipäev.",
+     "n": ""
+    },
+    {
+     "f": "L19_022",
+     "t": "Jäätis kukkus maha.",
+     "n": ""
+    },
+    {
+     "f": "L19_023",
+     "t": "Sõber kolis ära.",
+     "n": ""
+    },
+    {
+     "f": "L19_024",
+     "t": "Keegi lõhkus sinu liivalossi.",
+     "n": ""
+    },
+    {
+     "f": "L19_025",
+     "t": "Keegi võttis küsimata sinu mänguasja.",
+     "n": ""
+    },
+    {
+     "f": "L19_026",
+     "t": "Ukse taga ootas vanaema, keda sa ei oodanud.",
+     "n": ""
+    },
+    {
+     "f": "L19_027",
+     "t": "Pimedas toas kostab imelik hääl.",
+     "n": ""
+    },
+    {
+     "f": "L19_028",
+     "t": "On hilja õhtul ja oled terve päeva mänginud.",
+     "n": ""
+    },
+    {
+     "f": "L19_029",
+     "t": "Vaata suud ja kulme.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Mis ei sobi?",
+   "note": "",
+   "items": [
+    {
+     "f": "L20_001",
+     "t": "Mis ei sobi?",
+     "n": ""
+    },
+    {
+     "f": "L20_002",
+     "t": "Leia loom.",
+     "n": ""
+    },
+    {
+     "f": "L20_003",
+     "t": "Leia midagi, mida saab süüa.",
+     "n": ""
+    },
+    {
+     "f": "L20_004",
+     "t": "Leia asi.",
+     "n": ""
+    },
+    {
+     "f": "L20_005_1",
+     "t": "on loom.",
+     "n": "Osa lausest: „[pildisõna] on loom.“"
+    },
+    {
+     "f": "L20_006_1",
+     "t": "on toit.",
+     "n": "Osa lausest: „[pildisõna] on toit.“"
+    },
+    {
+     "f": "L20_007_1",
+     "t": "on asi.",
+     "n": "Osa lausest: „[pildisõna] on asi.“"
+    },
+    {
+     "f": "L20_008_1",
+     "t": "ja",
+     "n": "Osa lausest: „[pildisõna], [pildisõna] ja [pildisõna] on loomad.“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L20_008_2",
+     "t": "on loomad.",
+     "n": "Osa lausest: „[pildisõna], [pildisõna] ja [pildisõna] on loomad.“"
+    },
+    {
+     "f": "L20_009_1",
+     "t": "ja",
+     "n": "Osa lausest: „[pildisõna], [pildisõna] ja [pildisõna] on toit.“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L20_009_2",
+     "t": "on toit.",
+     "n": "Osa lausest: „[pildisõna], [pildisõna] ja [pildisõna] on toit.“"
+    },
+    {
+     "f": "L20_010_1",
+     "t": "ja",
+     "n": "Osa lausest: „[pildisõna], [pildisõna] ja [pildisõna] on asjad.“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L20_010_2",
+     "t": "on asjad.",
+     "n": "Osa lausest: „[pildisõna], [pildisõna] ja [pildisõna] on asjad.“"
+    },
+    {
+     "f": "L20_011",
+     "t": "Loom liigub ja hingab.",
+     "n": ""
+    },
+    {
+     "f": "L20_012",
+     "t": "Toitu saab süüa.",
+     "n": ""
+    },
+    {
+     "f": "L20_013",
+     "t": "Asja on inimene teinud.",
+     "n": ""
+    },
+    {
+     "f": "L20_014",
+     "t": "Mis ei sobi teistega?",
+     "n": ""
+    },
+    {
+     "f": "L20_015",
+     "t": "Üks on teistsugune. Milline?",
+     "n": ""
+    },
+    {
+     "f": "L20_016",
+     "t": "Mõtle, mis kolmel on ühist.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Väikestele",
+   "note": "Kus on loom, värv või kujund: kahe pildi vahel valimine.",
+   "items": [
+    {
+     "f": "L27_001_1",
+     "t": "Kus on",
+     "n": "Osa lausest: „Kus on [pildisõna]?“ Loe nii, nagu sõna tuleks kohe järele."
+    }
+   ]
+  },
+  {
+   "title": "Parem ja vasak",
+   "note": "Käed, suunad ja pildid vasakul või paremal.",
+   "items": [
+    {
+     "f": "L28_001",
+     "t": "Puuduta paremat kätt.",
+     "n": ""
+    },
+    {
+     "f": "L28_002",
+     "t": "Puuduta vasakut kätt.",
+     "n": ""
+    },
+    {
+     "f": "L28_003",
+     "t": "See on parem käsi.",
+     "n": ""
+    },
+    {
+     "f": "L28_004",
+     "t": "See on vasak käsi.",
+     "n": ""
+    },
+    {
+     "f": "L28_005",
+     "t": "Mis on paremas käes? Puuduta seda.",
+     "n": ""
+    },
+    {
+     "f": "L28_006",
+     "t": "Mis on vasakus käes? Puuduta seda.",
+     "n": ""
+    },
+    {
+     "f": "L28_007_1",
+     "t": "on paremas käes.",
+     "n": "Osa lausest: „[pildisõna] on paremas käes.“"
+    },
+    {
+     "f": "L28_008_1",
+     "t": "on vasakus käes.",
+     "n": "Osa lausest: „[pildisõna] on vasakus käes.“"
+    },
+    {
+     "f": "L28_009_1",
+     "t": "Kuhu poole vaatab",
+     "n": "Osa lausest: „Kuhu poole vaatab [pildisõna]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L28_010_1",
+     "t": "Kuhu poole sõidab",
+     "n": "Osa lausest: „Kuhu poole sõidab [pildisõna]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L28_011",
+     "t": "Kuhu poole näitab nool?",
+     "n": ""
+    },
+    {
+     "f": "L28_012_1",
+     "t": "vaatab paremale.",
+     "n": "Osa lausest: „[pildisõna] vaatab paremale.“"
+    },
+    {
+     "f": "L28_013_1",
+     "t": "vaatab vasakule.",
+     "n": "Osa lausest: „[pildisõna] vaatab vasakule.“"
+    },
+    {
+     "f": "L28_014_1",
+     "t": "sõidab paremale.",
+     "n": "Osa lausest: „[pildisõna] sõidab paremale.“"
+    },
+    {
+     "f": "L28_015_1",
+     "t": "sõidab vasakule.",
+     "n": "Osa lausest: „[pildisõna] sõidab vasakule.“"
+    },
+    {
+     "f": "L28_016",
+     "t": "Nool näitab paremale.",
+     "n": ""
+    },
+    {
+     "f": "L28_017",
+     "t": "Nool näitab vasakule.",
+     "n": ""
+    },
+    {
+     "f": "L28_018",
+     "t": "Kumb vaatab paremale?",
+     "n": ""
+    },
+    {
+     "f": "L28_019",
+     "t": "Kumb vaatab vasakule?",
+     "n": ""
+    },
+    {
+     "f": "L28_020",
+     "t": "See vaatab paremale.",
+     "n": ""
+    },
+    {
+     "f": "L28_021",
+     "t": "See vaatab vasakule.",
+     "n": ""
+    },
+    {
+     "f": "L28_022",
+     "t": "Puuduta pilti, mis on vasakul.",
+     "n": ""
+    },
+    {
+     "f": "L28_023",
+     "t": "Puuduta pilti, mis on paremal.",
+     "n": ""
+    },
+    {
+     "f": "L28_024_1",
+     "t": "on vasakul.",
+     "n": "Osa lausest: „[pildisõna] on vasakul.“"
+    },
+    {
+     "f": "L28_025_1",
+     "t": "on paremal.",
+     "n": "Osa lausest: „[pildisõna] on paremal.“"
+    },
+    {
+     "f": "L28_026_1",
+     "t": "Kus on",
+     "n": "Osa lausest: „Kus on [pildisõna]? Vasakul või paremal?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L28_026_2",
+     "t": "Vasakul või paremal?",
+     "n": "Osa lausest: „Kus on [pildisõna]? Vasakul või paremal?“"
+    },
+    {
+     "f": "L28_027",
+     "t": "Puuduta pilti, mis on kõige vasakul.",
+     "n": ""
+    },
+    {
+     "f": "L28_028",
+     "t": "Puuduta pilti, mis on kõige paremal.",
+     "n": ""
+    },
+    {
+     "f": "L28_029_1",
+     "t": "on kõige vasakul.",
+     "n": "Osa lausest: „[pildisõna] on kõige vasakul.“"
+    },
+    {
+     "f": "L28_030_1",
+     "t": "on kõige paremal.",
+     "n": "Osa lausest: „[pildisõna] on kõige paremal.“"
+    }
+   ]
+  },
+  {
+   "title": "Häälik ja pilt",
+   "note": "",
+   "items": [
+    {
+     "f": "L21_001",
+     "t": "Mis algab selle häälikuga?",
+     "n": ""
+    },
+    {
+     "f": "L21_002",
+     "t": "Mis lõpeb selle häälikuga?",
+     "n": ""
+    },
+    {
+     "f": "L21_003",
+     "t": "Leia pilt, mille nimi algab selle häälikuga.",
+     "n": ""
+    },
+    {
+     "f": "L21_004",
+     "t": "Leia pilt, mille nimi lõpeb selle häälikuga.",
+     "n": ""
+    },
+    {
+     "f": "L21_005",
+     "t": "Ja selle häälikuga?",
+     "n": ""
+    },
+    {
+     "f": "L21_006",
+     "t": "Kuula sõna lõppu.",
+     "n": ""
+    },
+    {
+     "f": "L21_007",
+     "t": "Ütle iga pildi nimi aeglaselt. Kuula esimest häälikut.",
+     "n": ""
+    },
+    {
+     "f": "L21_008",
+     "t": "Ütle iga pildi nimi aeglaselt. Kuula viimast häälikut.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Kumb on raskem?",
+   "note": "",
+   "items": [
+    {
+     "f": "L22_001",
+     "t": "Kumb on raskem?",
+     "n": ""
+    },
+    {
+     "f": "L22_002",
+     "t": "Kumb on kergem?",
+     "n": ""
+    },
+    {
+     "f": "L22_003",
+     "t": "Mis on kõige raskem?",
+     "n": ""
+    },
+    {
+     "f": "L22_004",
+     "t": "Mis on kõige kergem?",
+     "n": ""
+    },
+    {
+     "f": "L22_005_1",
+     "t": "on raskem kui",
+     "n": "Osa lausest: „[pildisõna] on raskem kui [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "L22_006_1",
+     "t": "on kõige raskem.",
+     "n": "Osa lausest: „[pildisõna] on kõige raskem.“"
+    },
+    {
+     "f": "L22_007_1",
+     "t": "on kõige kergem.",
+     "n": "Osa lausest: „[pildisõna] on kõige kergem.“"
+    },
+    {
+     "f": "L22_008",
+     "t": "Pildid on ühesuurused. Mõtle, kumba oleks raskem tõsta.",
+     "n": ""
+    },
+    {
+     "f": "L22_009",
+     "t": "Pildid on ühesuurused. Mõtle, mida oleks kõige raskem tõsta.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Kes mida teeb?",
+   "note": "",
+   "items": [
+    {
+     "f": "L23_001",
+     "t": "Kes oskab lennata?",
+     "n": ""
+    },
+    {
+     "f": "L23_002",
+     "t": "Kes elab vees?",
+     "n": ""
+    },
+    {
+     "f": "L23_003",
+     "t": "Kes ronib puu otsa?",
+     "n": ""
+    },
+    {
+     "f": "L23_004",
+     "t": "Kes koob võrku?",
+     "n": ""
+    },
+    {
+     "f": "L23_005",
+     "t": "Kellel on pikk kael?",
+     "n": ""
+    },
+    {
+     "f": "L23_006",
+     "t": "Kellel on lont?",
+     "n": ""
+    },
+    {
+     "f": "L23_007",
+     "t": "Kellel on triibud?",
+     "n": ""
+    },
+    {
+     "f": "L23_008",
+     "t": "Kes liigub hüpates?",
+     "n": ""
+    },
+    {
+     "f": "L23_009",
+     "t": "Millega saab sõita?",
+     "n": ""
+    },
+    {
+     "f": "L23_010",
+     "t": "Mis annab valgust?",
+     "n": ""
+    },
+    {
+     "f": "L23_011",
+     "t": "Mis näitab aega?",
+     "n": ""
+    },
+    {
+     "f": "L23_012",
+     "t": "Mis kaitseb vihma eest?",
+     "n": ""
+    },
+    {
+     "f": "L23_013",
+     "t": "Mida saab lugeda?",
+     "n": ""
+    },
+    {
+     "f": "L23_014",
+     "t": "Kuhu saab kirja panna?",
+     "n": ""
+    },
+    {
+     "f": "L23_015",
+     "t": "Öökull lendab öösel.",
+     "n": ""
+    },
+    {
+     "f": "L23_016",
+     "t": "Part oskab lennata ja ujuda.",
+     "n": ""
+    },
+    {
+     "f": "L23_017",
+     "t": "Flamingo oskab lennata.",
+     "n": ""
+    },
+    {
+     "f": "L23_018",
+     "t": "Delfiin elab meres.",
+     "n": ""
+    },
+    {
+     "f": "L23_019",
+     "t": "Orav ronib osavalt puu otsa.",
+     "n": ""
+    },
+    {
+     "f": "L23_020",
+     "t": "Kass oskab puu otsa ronida.",
+     "n": ""
+    },
+    {
+     "f": "L23_021",
+     "t": "Ämblik koob võrku.",
+     "n": ""
+    },
+    {
+     "f": "L23_022",
+     "t": "Kaelkirjakul on pikk kael.",
+     "n": ""
+    },
+    {
+     "f": "L23_023",
+     "t": "Flamingol on pikk kael.",
+     "n": ""
+    },
+    {
+     "f": "L23_024",
+     "t": "Elevandil on pikk lont.",
+     "n": ""
+    },
+    {
+     "f": "L23_025",
+     "t": "Sebral on mustad ja valged triibud.",
+     "n": ""
+    },
+    {
+     "f": "L23_026",
+     "t": "Jänes liigub hüpates.",
+     "n": ""
+    },
+    {
+     "f": "L23_027",
+     "t": "Konn hüppab kaugele.",
+     "n": ""
+    },
+    {
+     "f": "L23_028",
+     "t": "Autoga saab sõita.",
+     "n": ""
+    },
+    {
+     "f": "L23_029",
+     "t": "Rongiga saab sõita.",
+     "n": ""
+    },
+    {
+     "f": "L23_030",
+     "t": "Lamp annab valgust.",
+     "n": ""
+    },
+    {
+     "f": "L23_031",
+     "t": "Päike annab valgust ja sooja.",
+     "n": ""
+    },
+    {
+     "f": "L23_032",
+     "t": "Kell näitab aega.",
+     "n": ""
+    },
+    {
+     "f": "L23_033",
+     "t": "Vihmavari kaitseb vihma eest.",
+     "n": ""
+    },
+    {
+     "f": "L23_034",
+     "t": "Raamatut saab lugeda.",
+     "n": ""
+    },
+    {
+     "f": "L23_035",
+     "t": "Kirja saab panna ümbrikusse.",
+     "n": ""
+    },
+    {
+     "f": "L23_036",
+     "t": "Mõtle, milleks neid asju kasutatakse.",
+     "n": ""
+    },
+    {
+     "f": "L23_037",
+     "t": "Mõtle, kuidas need loomad liiguvad ja elavad.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Päeva osad",
+   "note": "",
+   "items": [
+    {
+     "f": "L24_001",
+     "t": "Kus on hommik?",
+     "n": ""
+    },
+    {
+     "f": "L24_002",
+     "t": "Kus on päev?",
+     "n": ""
+    },
+    {
+     "f": "L24_003",
+     "t": "Kus on õhtu?",
+     "n": ""
+    },
+    {
+     "f": "L24_004",
+     "t": "Kus on öö?",
+     "n": ""
+    },
+    {
+     "f": "L24_005",
+     "t": "Leia hommik.",
+     "n": ""
+    },
+    {
+     "f": "L24_006",
+     "t": "Leia päev.",
+     "n": ""
+    },
+    {
+     "f": "L24_007",
+     "t": "Leia õhtu.",
+     "n": ""
+    },
+    {
+     "f": "L24_008",
+     "t": "Leia öö.",
+     "n": ""
+    },
+    {
+     "f": "L24_009",
+     "t": "Millal me ärkame?",
+     "n": ""
+    },
+    {
+     "f": "L24_010",
+     "t": "Millal päike tõuseb?",
+     "n": ""
+    },
+    {
+     "f": "L24_011",
+     "t": "Millal on päike kõige kõrgemal?",
+     "n": ""
+    },
+    {
+     "f": "L24_012",
+     "t": "Millal sööme lõunat?",
+     "n": ""
+    },
+    {
+     "f": "L24_013",
+     "t": "Millal päike loojub?",
+     "n": ""
+    },
+    {
+     "f": "L24_014",
+     "t": "Millal paneme pidžaama selga?",
+     "n": ""
+    },
+    {
+     "f": "L24_015",
+     "t": "Millal me magame?",
+     "n": ""
+    },
+    {
+     "f": "L24_016",
+     "t": "Millal paistavad kuu ja tähed?",
+     "n": ""
+    },
+    {
+     "f": "L24_017",
+     "t": "Mis tuleb pärast hommikut?",
+     "n": ""
+    },
+    {
+     "f": "L24_018",
+     "t": "Mis tuleb pärast päeva?",
+     "n": ""
+    },
+    {
+     "f": "L24_019",
+     "t": "Mis tuleb pärast õhtut?",
+     "n": ""
+    },
+    {
+     "f": "L24_020",
+     "t": "Mis tuleb pärast ööd?",
+     "n": ""
+    },
+    {
+     "f": "L24_021",
+     "t": "Hommikul tõuseb päike ja me ärkame.",
+     "n": ""
+    },
+    {
+     "f": "L24_022",
+     "t": "Päeval on päike kõrgel ja väljas on valge.",
+     "n": ""
+    },
+    {
+     "f": "L24_023",
+     "t": "Õhtul päike loojub ja taevas läheb punaseks.",
+     "n": ""
+    },
+    {
+     "f": "L24_024",
+     "t": "Öösel on pime ja paistavad kuu ja tähed.",
+     "n": ""
+    },
+    {
+     "f": "L24_025",
+     "t": "Pärast hommikut tuleb päev.",
+     "n": ""
+    },
+    {
+     "f": "L24_026",
+     "t": "Pärast päeva tuleb õhtu.",
+     "n": ""
+    },
+    {
+     "f": "L24_027",
+     "t": "Pärast õhtut tuleb öö.",
+     "n": ""
+    },
+    {
+     "f": "L24_028",
+     "t": "Pärast ööd tuleb hommik.",
+     "n": ""
+    },
+    {
+     "f": "L24_029",
+     "t": "Vaata päikest ja taevast.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Foor",
+   "note": "",
+   "items": [
+    {
+     "f": "L25_001",
+     "t": "Mis tule ajal võib üle tee minna?",
+     "n": ""
+    },
+    {
+     "f": "L25_002",
+     "t": "Mis tule ajal tuleb oodata?",
+     "n": ""
+    },
+    {
+     "f": "L25_003",
+     "t": "Mis tule ajal peavad autod seisma?",
+     "n": ""
+    },
+    {
+     "f": "L25_004",
+     "t": "Mis tuli ütleb autodele: ole valmis?",
+     "n": ""
+    },
+    {
+     "f": "L25_005",
+     "t": "Mis tule ajal võivad autod sõita?",
+     "n": ""
+    },
+    {
+     "f": "L25_006",
+     "t": "Roheline mehike: võib minna. Vaata ikka enne vasakule ja paremale.",
+     "n": ""
+    },
+    {
+     "f": "L25_007",
+     "t": "Punane mehike: seisa ja oota.",
+     "n": ""
+    },
+    {
+     "f": "L25_008",
+     "t": "Punane tuli: autod seisavad.",
+     "n": ""
+    },
+    {
+     "f": "L25_009",
+     "t": "Kollane tuli: ole valmis, tuli vahetub.",
+     "n": ""
+    },
+    {
+     "f": "L25_010",
+     "t": "Roheline tuli: autod võivad sõita.",
+     "n": ""
+    },
+    {
+     "f": "L25_011",
+     "t": "Mis aitab autojuhil sind pimedas näha?",
+     "n": ""
+    },
+    {
+     "f": "L25_012",
+     "t": "Mis helendab pimedas, kui sellele valgust paistab?",
+     "n": ""
+    },
+    {
+     "f": "L25_013",
+     "t": "Helkur helendab pimedas, kui autotuled sellele paistavad.",
+     "n": ""
+    },
+    {
+     "f": "L25_014",
+     "t": "Punane tähendab: seisa. Roheline tähendab: mine.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Ilm ja riided",
+   "note": "",
+   "items": [
+    {
+     "f": "L26_001",
+     "t": "Väljas sajab lund ja on külm. Mida on hea kanda?",
+     "n": ""
+    },
+    {
+     "f": "L26_002",
+     "t": "Väljas sajab vihma. Mida on hea kanda?",
+     "n": ""
+    },
+    {
+     "f": "L26_003",
+     "t": "Väljas on palav ja päike paistab. Mida on hea kanda?",
+     "n": ""
+    },
+    {
+     "f": "L26_004",
+     "t": "Külmaga tahame jääda soojaks.",
+     "n": ""
+    },
+    {
+     "f": "L26_005",
+     "t": "Vihmaga tahame jääda kuivaks.",
+     "n": ""
+    },
+    {
+     "f": "L26_006",
+     "t": "Palavaga on hea kanda vähe riideid ja mütsi päikese eest.",
+     "n": ""
+    },
+    {
+     "f": "L26_007",
+     "t": "Talvemüts hoiab pea soojas.",
+     "n": ""
+    },
+    {
+     "f": "L26_008",
+     "t": "Labakindad hoiavad käed soojas.",
+     "n": ""
+    },
+    {
+     "f": "L26_009",
+     "t": "Kummikutega jäävad jalad kuivaks.",
+     "n": ""
+    },
+    {
+     "f": "L26_010",
+     "t": "Vihmajope hoiab kuivana.",
+     "n": ""
+    },
+    {
+     "f": "L26_011",
+     "t": "Sandaalides on palava ilmaga jalgadel hea.",
+     "n": ""
+    },
+    {
+     "f": "L26_012",
+     "t": "Päikesemüts kaitseb pead päikese eest.",
+     "n": ""
+    },
+    {
+     "f": "L26_013",
+     "t": "Vaata ilma. Mis ei sobi selle ilmaga?",
+     "n": ""
+    },
+    {
+     "f": "L26_014",
+     "t": "Mis ei sobi selle ilmaga?",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Tähememoriin",
+   "note": "",
+   "items": [
+    {
+     "f": "G01_001",
+     "t": "Leia suur- ja väiketähe paarid.",
+     "n": ""
+    },
+    {
+     "f": "G01_002",
+     "t": "Leia paarid.",
+     "n": ""
+    },
+    {
+     "f": "G01_005_1",
+     "t": "Paar:",
+     "n": "Osa lausest: „Paar: [täht].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "G01_004_1",
+     "t": "Jah,",
+     "n": "Osa lausest: „Jah, [täht]!“ Loe nii, nagu sõna tuleks kohe järele."
+    }
+   ]
+  },
+  {
+   "title": "Loomade kodud",
+   "note": "",
+   "items": [
+    {
+     "f": "G02_001_1",
+     "t": "Kus elab",
+     "n": "Osa lausest: „Kus elab [pildisõna]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "G02_002",
+     "t": "Orav elab puu otsas.",
+     "n": ""
+    },
+    {
+     "f": "G02_003",
+     "t": "Karu magab talvel koopas.",
+     "n": ""
+    },
+    {
+     "f": "G02_004",
+     "t": "Kala elab vees.",
+     "n": ""
+    },
+    {
+     "f": "G02_005",
+     "t": "Orav elab metsas puu otsas.",
+     "n": ""
+    },
+    {
+     "f": "G02_006",
+     "t": "Öökull elab metsas puuõõnes.",
+     "n": ""
+    },
+    {
+     "f": "G02_007",
+     "t": "Jänes elab metsas ja põllul.",
+     "n": ""
+    },
+    {
+     "f": "G02_008",
+     "t": "Karu elab metsas ja magab talvel koopas.",
+     "n": ""
+    },
+    {
+     "f": "G02_009",
+     "t": "Hiir elab maa all urus.",
+     "n": ""
+    },
+    {
+     "f": "G02_010",
+     "t": "Konn elab tiigi ääres.",
+     "n": ""
+    },
+    {
+     "f": "G02_011",
+     "t": "Part ujub tiigis.",
+     "n": ""
+    },
+    {
+     "f": "G02_012",
+     "t": "Elevant elab soojal savannil.",
+     "n": ""
+    },
+    {
+     "f": "G02_013",
+     "t": "Kaelkirjak elab savannil.",
+     "n": ""
+    },
+    {
+     "f": "G02_014",
+     "t": "Sebra elab savannil.",
+     "n": ""
+    },
+    {
+     "f": "G02_015",
+     "t": "Ämblik elab oma võrgus.",
+     "n": ""
+    },
+    {
+     "f": "G02_016",
+     "t": "Kes elab siin?",
+     "n": ""
+    },
+    {
+     "f": "G02_017",
+     "t": "Kes siin elab?",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Pildiotsija",
+   "note": "",
+   "items": [
+    {
+     "f": "G03_001",
+     "t": "Leia sama pilt.",
+     "n": ""
+    },
+    {
+     "f": "G03_002",
+     "t": "Kus on samasugune?",
+     "n": ""
+    },
+    {
+     "f": "G03_003",
+     "t": "Otsi sama pilt.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Mustrirada",
+   "note": "",
+   "items": [
+    {
+     "f": "G04_001",
+     "t": "Mis tuleb mustris edasi?",
+     "n": ""
+    },
+    {
+     "f": "G04_002",
+     "t": "Mis tuleb edasi?",
+     "n": ""
+    },
+    {
+     "f": "G04_003",
+     "t": "Ja mis nüüd?",
+     "n": ""
+    },
+    {
+     "f": "G04_004",
+     "t": "Mis on järgmine?",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Väikesest suureni",
+   "note": "",
+   "items": [
+    {
+     "f": "G05_001",
+     "t": "Väike, keskmine, suur.",
+     "n": ""
+    },
+    {
+     "f": "G05_002",
+     "t": "Väike, keskmine, suur, kõige suurem.",
+     "n": ""
+    },
+    {
+     "f": "G05_003",
+     "t": "Puuduta kõige väiksemast kõige suuremani.",
+     "n": ""
+    },
+    {
+     "f": "G05_004",
+     "t": "Väikesest suureni.",
+     "n": ""
+    },
+    {
+     "f": "G05_005",
+     "t": "Jälle väikesest suureni.",
+     "n": ""
+    },
+    {
+     "f": "G05_006",
+     "t": "Alusta kõige väiksemast.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Leia erinev",
+   "note": "",
+   "items": [
+    {
+     "f": "G06_001",
+     "t": "Leia, milline pilt on teistest erinev.",
+     "n": ""
+    },
+    {
+     "f": "G06_002",
+     "t": "Mis on erinev?",
+     "n": ""
+    },
+    {
+     "f": "G06_003",
+     "t": "Kus on teistsugune?",
+     "n": ""
+    },
+    {
+     "f": "G06_004",
+     "t": "Leia erinev.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Värvid",
+   "note": "",
+   "items": [
+    {
+     "f": "G07_001_1",
+     "t": "Leia",
+     "n": "Osa lausest: „Leia [värv] värv.“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "G07_001_2",
+     "t": "värv.",
+     "n": "Osa lausest: „Leia [värv] värv.“"
+    },
+    {
+     "f": "G07_002_1",
+     "t": "Kus on",
+     "n": "Osa lausest: „Kus on [värv]?“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "G07_003_1",
+     "t": "Nüüd",
+     "n": "Osa lausest: „Nüüd [värv].“ Loe nii, nagu sõna tuleks kohe järele."
+    }
+   ]
+  },
+  {
+   "title": "Loeme koos",
+   "note": "",
+   "items": [
+    {
+     "f": "G08_001",
+     "t": "Seal on üks.",
+     "n": ""
+    },
+    {
+     "f": "G08_002",
+     "t": "Loenda. Kui palju neid on?",
+     "n": ""
+    },
+    {
+     "f": "G08_003",
+     "t": "Mitu pilti?",
+     "n": ""
+    },
+    {
+     "f": "G08_004",
+     "t": "Loenda. Mitu?",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Leia paariline",
+   "note": "",
+   "items": [
+    {
+     "f": "G09_001",
+     "t": "Kelle vari see on?",
+     "n": ""
+    },
+    {
+     "f": "G09_002",
+     "t": "Ja see vari?",
+     "n": ""
+    },
+    {
+     "f": "G09_003",
+     "t": "Kes see võiks olla?",
+     "n": ""
+    },
+    {
+     "f": "G09_004_1",
+     "t": "See on",
+     "n": "Osa lausest: „See on [pildisõna].“ Loe nii, nagu sõna tuleks kohe järele."
+    }
+   ]
+  },
+  {
+   "title": "Suur ja väike (mäng)",
+   "note": "",
+   "items": [
+    {
+     "f": "G10_001",
+     "t": "Vali kõige suurem.",
+     "n": ""
+    },
+    {
+     "f": "G10_002",
+     "t": "Vali kõige väiksem.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Mis kadus?",
+   "note": "",
+   "items": [
+    {
+     "f": "G11_001",
+     "t": "Mis kadus?",
+     "n": ""
+    },
+    {
+     "f": "G11_002",
+     "t": "Mis on puudu?",
+     "n": ""
+    },
+    {
+     "f": "G11_003",
+     "t": "Vaata pilte hoolega. Üks kaob kohe ära.",
+     "n": ""
+    },
+    {
+     "f": "G11_004",
+     "t": "Vaata hoolega.",
+     "n": ""
+    },
+    {
+     "f": "G11_005_1",
+     "t": "kadus.",
+     "n": "Osa lausest: „[pildisõna] kadus.“"
+    }
+   ]
+  },
+  {
+   "title": "Liikumismängud",
+   "note": "",
+   "items": [
+    {
+     "f": "P01_001",
+     "t": "Tõmba tõru näpuga oravale pessa. Võid ka telefoni kallutada.",
+     "n": ""
+    },
+    {
+     "f": "P01_002",
+     "t": "Kalluta telefoni ja püüa korviga õunu.",
+     "n": ""
+    },
+    {
+     "f": "P01_003",
+     "t": "Kalluta telefoni ja vaata, kuhu mullid lendavad. Puuduta mulli.",
+     "n": ""
+    },
+    {
+     "f": "P01_004",
+     "t": "Lohista korv puu alla. Siis raputa telefoni.",
+     "n": ""
+    },
+    {
+     "f": "P01_005",
+     "t": "Kõik on korvis!",
+     "n": ""
+    },
+    {
+     "f": "P01_006_1",
+     "t": "Korvis on",
+     "n": "Osa lausest: „Korvis on [arv]!“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "P01_007",
+     "t": "Korv jäi tühjaks.",
+     "n": ""
+    },
+    {
+     "f": "P01_008",
+     "t": "Proovime uuesti!",
+     "n": ""
+    },
+    {
+     "f": "P01_009",
+     "t": "Oih, see on lind!",
+     "n": ""
+    },
+    {
+     "f": "P01_010",
+     "t": "Linde me ei püüa.",
+     "n": ""
+    },
+    {
+     "f": "P01_011",
+     "t": "Lind lendab edasi.",
+     "n": ""
+    },
+    {
+     "f": "P01_012",
+     "t": "Püüa ainult mulle.",
+     "n": ""
+    },
+    {
+     "f": "P01_013",
+     "t": "See oli lind!",
+     "n": ""
+    },
+    {
+     "f": "P01_014",
+     "t": "Las ta lendab.",
+     "n": ""
+    },
+    {
+     "f": "P01_015",
+     "t": "Ettevaatust, lind!",
+     "n": ""
+    },
+    {
+     "f": "P01_016",
+     "t": "Linde ei püüa.",
+     "n": ""
+    },
+    {
+     "f": "P01_017",
+     "t": "Pesas!",
+     "n": ""
+    },
+    {
+     "f": "P01_018",
+     "t": "Tõru on pesas!",
+     "n": ""
+    },
+    {
+     "f": "P01_019",
+     "t": "Orav on rõõmus!",
+     "n": ""
+    },
+    {
+     "f": "P01_020",
+     "t": "Jõudsid kohale!",
+     "n": ""
+    },
+    {
+     "f": "P01_021",
+     "t": "Korv on täis!",
+     "n": ""
+    },
+    {
+     "f": "P01_022",
+     "t": "Täis korv!",
+     "n": ""
+    },
+    {
+     "f": "P01_023",
+     "t": "Vaata, kui palju!",
+     "n": ""
+    },
+    {
+     "f": "P01_024",
+     "t": "Nii palju mulle!",
+     "n": ""
+    },
+    {
+     "f": "P01_025",
+     "t": "Plõks!",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Pausi pakkumine",
+   "note": "Pärast pikemat mängimist küsib Krapsik, kas teha pausi.",
+   "items": [
+    {
+     "f": "P02_001",
+     "t": "Kas teeme pausi või mängime edasi?",
+     "n": ""
+    },
+    {
+     "f": "P02_002",
+     "t": "Hästi mängisid!",
+     "n": ""
+    },
+    {
+     "f": "P02_003",
+     "t": "Tõmba tõru pessa.",
+     "n": ""
+    },
+    {
+     "f": "P02_004",
+     "t": "Püüa õunad korvi.",
+     "n": ""
+    },
+    {
+     "f": "P02_005",
+     "t": "Korv puu alla ja raputa!",
+     "n": ""
+    },
+    {
+     "f": "P02_006",
+     "t": "Lõhu mulle.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Puhumismängud",
+   "note": "Tuulik ja sünnipäevatort: laps puhub telefoni poole.",
+   "items": [
+    {
+     "f": "P03_001",
+     "t": "Puhu tuulikut! Mida tugevamini puhud, seda kiiremini see keerleb.",
+     "n": ""
+    },
+    {
+     "f": "P03_002",
+     "t": "Puhu tuulikut!",
+     "n": ""
+    },
+    {
+     "f": "P03_003",
+     "t": "Puhu küünlad ära! Puhu tugevalt telefoni poole.",
+     "n": ""
+    },
+    {
+     "f": "P03_004",
+     "t": "Puhu küünlad ära!",
+     "n": ""
+    },
+    {
+     "f": "P03_005",
+     "t": "Vaata, kuidas keerleb!",
+     "n": ""
+    },
+    {
+     "f": "P03_006",
+     "t": "Tubli puhuja!",
+     "n": ""
+    },
+    {
+     "f": "P03_007",
+     "t": "Palju õnne!",
+     "n": ""
+    },
+    {
+     "f": "P03_008",
+     "t": "Kõik küünlad on kustu!",
+     "n": ""
+    },
+    {
+     "f": "P03_009",
+     "t": "Puhu purje ja sõida sadamasse! Kalluta telefoni või liiguta näppu, et kividest mööda sõita.",
+     "n": ""
+    },
+    {
+     "f": "P03_010",
+     "t": "Puhu purje ja sõida sadamasse!",
+     "n": ""
+    },
+    {
+     "f": "P03_011",
+     "t": "Ettevaatust!",
+     "n": ""
+    },
+    {
+     "f": "P03_012",
+     "t": "Sadamas!",
+     "n": ""
+    },
+    {
+     "f": "P03_013_1",
+     "t": "Sadamas! Tähti:",
+     "n": "Osa lausest: „Sadamas! Tähti: [arv].“ Loe nii, nagu sõna tuleks kohe järele."
+    },
+    {
+     "f": "P03_014",
+     "t": "Nüüd on kaks tuulikut! Puhu mõlemat.",
+     "n": ""
+    },
+    {
+     "f": "P03_015",
+     "t": "Puhu võililleseemned lendu!",
+     "n": ""
+    },
+    {
+     "f": "P03_016",
+     "t": "Kõik seemned lendasid!",
+     "n": ""
+    },
+    {
+     "f": "P03_017",
+     "t": "Puhu mulle!",
+     "n": ""
+    },
+    {
+     "f": "P03_018",
+     "t": "Kui palju mulle!",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Iga päev ja mänguaja piir",
+   "note": "Hambapesu ja mänguaja lõpp.",
+   "items": [
+    {
+     "f": "P04_001",
+     "t": "Peseme hambaid! Alustame ülemistest hammastest.",
+     "n": ""
+    },
+    {
+     "f": "P04_002",
+     "t": "Ülemised hambad, parem pool.",
+     "n": ""
+    },
+    {
+     "f": "P04_003",
+     "t": "Ülemised hambad, vasak pool.",
+     "n": ""
+    },
+    {
+     "f": "P04_004",
+     "t": "Alumised hambad, parem pool.",
+     "n": ""
+    },
+    {
+     "f": "P04_005",
+     "t": "Alumised hambad, vasak pool.",
+     "n": ""
+    },
+    {
+     "f": "P04_006",
+     "t": "Hambad on puhtad! Tubli!",
+     "n": ""
+    },
+    {
+     "f": "P04_011",
+     "t": "Varsti on aeg puhata.",
+     "n": ""
+    },
+    {
+     "f": "P04_012",
+     "t": "Tänaseks on mänguaeg läbi. Mängime homme edasi!",
+     "n": ""
+    },
+    {
+     "f": "P04_013",
+     "t": "Terve nädal on pestud! Said medali.",
+     "n": ""
+    },
+    {
+     "f": "P04_014",
+     "t": "Terve nädal on pestud! Said karika!",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Naljastuudio",
+   "note": "Rääkiv loom ja Helipillid.",
+   "items": [
+    {
+     "f": "P06_001",
+     "t": "Hoia nuppu all ja räägi!",
+     "n": ""
+    },
+    {
+     "f": "P06_002",
+     "t": "Hoia nuppu all ja tee mõni heli!",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Hääle näidis",
+   "note": "Kõlab, kui vanem valib Krapsiku hääle.",
+   "items": [
+    {
+     "f": "P05_001",
+     "t": "Tere! Mina olen Krapsik.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Poemäng (Mängime koos)",
+   "note": "Kaks last mängivad kahe telefoniga poodi: üks müüb, teine ostab.",
+   "items": [
+    {
+     "f": "P07_001",
+     "t": "Kas sina oled müüja või ostja?",
+     "n": ""
+    },
+    {
+     "f": "P07_002",
+     "t": "Pood on avatud! Ootame ostjat.",
+     "n": ""
+    },
+    {
+     "f": "P07_003",
+     "t": "Sina oled müüja. Kuula, mida ostja soovib, ja anna talle see.",
+     "n": ""
+    },
+    {
+     "f": "P07_004",
+     "t": "Sina oled ostja. Ütle müüjale, mida sa soovid.",
+     "n": ""
+    },
+    {
+     "f": "P07_005",
+     "t": "Maksa müüjale tõrudega.",
+     "n": ""
+    },
+    {
+     "f": "P07_006",
+     "t": "Ostja ei soovinud seda. Kuula uuesti!",
+     "n": ""
+    },
+    {
+     "f": "P07_007",
+     "t": "Seda pole sinu nimekirjas.",
+     "n": ""
+    },
+    {
+     "f": "P07_008",
+     "t": "Aitäh!",
+     "n": ""
+    },
+    {
+     "f": "P07_009",
+     "t": "Kõik on ostetud! Vahetame rolle?",
+     "n": ""
+    },
+    {
+     "f": "P07_010",
+     "t": "Sõber kadus ära.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Jõulud",
+   "note": "Advendikalender: kõlab detsembris, kui laps aknaid avab.",
+   "items": [
+    {
+     "f": "P08_001",
+     "t": "Ava tänane aken!",
+     "n": ""
+    },
+    {
+     "f": "P08_004",
+     "t": "Häid jõule!",
+     "n": ""
+    },
+    {
+     "f": "P08_002",
+     "t": "Kuusk sai uue ehte!",
+     "n": ""
+    },
+    {
+     "f": "P08_003",
+     "t": "Homme saab avada järgmise akna.",
+     "n": ""
+    }
+   ]
+  },
+  {
+   "title": "Kahe minuti duell (Mängime koos)",
+   "note": "Lapsed annavad teineteisele arvutusülesandeid.",
+   "items": [
+    {
+     "f": "P09_001",
+     "t": "Mõtle sõbrale ülesanne!",
+     "n": ""
+    }
+   ]
+  }
+ ]
+}
