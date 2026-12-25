@@ -116,6 +116,18 @@
   .story audio{width:100%}
   .note{color:var(--hall);font-size:14px;margin-top:16px}
 
+  .sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+  .sheet{background:#fff;border:2px solid #f1e4d2;border-radius:24px;padding:20px;display:flex;flex-direction:column}
+  .sheet .ico{font-size:40px;line-height:1}
+  .sheet h3{margin:10px 0 6px;font-size:21px}
+  .sheet p{color:var(--hall);margin:0 0 16px;font-size:16px;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-grid;place-items:center;min-width:40px;height:42px;padding:0 12px;border-radius:13px;background:var(--roheline);color:#fff;font-weight:900;font-size:20px;text-decoration:none;box-shadow:0 4px 0 #2a8a57;transition:transform .15s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.wide{font-size:16px}
+  .more{margin-top:22px;background:var(--taust);border:2px dashed #e8cfae;border-radius:22px;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+  .more p{margin:0;max-width:640px}
+
   footer{background:var(--tekst);color:#d9d4ea;padding:44px 0;font-size:15px}
   footer a{color:#fff}
   .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
@@ -131,6 +143,7 @@
       <li><a href="#sisu">Mida laps õpib</a></li>
       <li><a href="#vanemale">Vanemale</a></li>
       <li><a href="#unejutud">Unejutud</a></li>
+      <li><a href="#toolehed">Töölehed</a></li>
       <li><a href="#keeled">Keeled</a></li>
       <li><a href="#hind">Hind</a></li>
       <li><a href="#lasteaiad">Lasteaedadele</a></li>
@@ -252,6 +265,62 @@
         </div>
       </div>
       <p class="note">Lood on Krapsiku enda omad. Hääled on loodud tehisintellektiga.</p>
+    </div>
+  </section>
+
+  <section id="toolehed" class="band">
+    <div class="wrap">
+      <h2>🖨️ Töölehed printimiseks</h2>
+      <p class="sub">Prindi tasuta näidistöölehti – samad, mis Krapsiku äpis. Tähed ja numbrid on kirjutatud nii, nagu Eesti koolis õpetatakse, rohelise alguspunkti ja juhtjoontega. Paber ja pliiats annavad ekraanist puhkust ja harjutavad kätt.</p>
+      <div class="sheets">
+        <div class="sheet">
+          <div class="ico">✍️</div>
+          <h3>Kirjuta tähti</h3>
+          <p>Suur täht alguspunktidega, read järele ja ise kirjutamiseks ning sõna lugemiseks.</p>
+          <div class="chips">
+            <a class="chip" href="toolehed/taht-a.pdf" target="_blank" rel="noopener">A</a>
+            <a class="chip" href="toolehed/taht-e.pdf" target="_blank" rel="noopener">E</a>
+            <a class="chip" href="toolehed/taht-o.pdf" target="_blank" rel="noopener">O</a>
+            <a class="chip" href="toolehed/taht-m.pdf" target="_blank" rel="noopener">M</a>
+            <a class="chip" href="toolehed/taht-s.pdf" target="_blank" rel="noopener">S</a>
+          </div>
+        </div>
+        <div class="sheet">
+          <div class="ico">🔢</div>
+          <h3>Kirjuta numbreid</h3>
+          <p>Number täppidega loendamiseks ja read kirjutamiseks.</p>
+          <div class="chips">
+            <a class="chip" href="toolehed/number-1.pdf" target="_blank" rel="noopener">1</a>
+            <a class="chip" href="toolehed/number-2.pdf" target="_blank" rel="noopener">2</a>
+            <a class="chip" href="toolehed/number-3.pdf" target="_blank" rel="noopener">3</a>
+            <a class="chip" href="toolehed/number-4.pdf" target="_blank" rel="noopener">4</a>
+            <a class="chip" href="toolehed/number-5.pdf" target="_blank" rel="noopener">5</a>
+          </div>
+        </div>
+        <div class="sheet">
+          <div class="ico">🍎</div>
+          <h3>Loenda ja kirjuta</h3>
+          <p>Mitu on? Loenda kujundid ja kirjuta number kasti.</p>
+          <div class="chips"><a class="chip wide" href="toolehed/loenda.pdf" target="_blank" rel="noopener">Prindi</a></div>
+        </div>
+        <div class="sheet">
+          <div class="ico">🟡</div>
+          <h3>Jätka mustrit</h3>
+          <p>Vaata mustrit ja joonista, mis tuleb edasi.</p>
+          <div class="chips"><a class="chip wide" href="toolehed/muster.pdf" target="_blank" rel="noopener">Prindi</a></div>
+        </div>
+        <div class="sheet">
+          <div class="ico">🔷</div>
+          <h3>Kujundid</h3>
+          <p>Ring, ruut, kolmnurk ja ristkülik: joonista järele ja ütle nimed.</p>
+          <div class="chips"><a class="chip wide" href="toolehed/kujundid.pdf" target="_blank" rel="noopener">Prindi</a></div>
+        </div>
+      </div>
+      <div class="more">
+        <p><b>Krapsiku äpis on rohkem:</b> kõik tähed ja numbrid 1–12, kuni kuus tähte või numbrit ühel lehel ning loendamise lehed iga kord uute ülesannetega. Prindi otse telefonist või tahvlist.</p>
+        <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=ee.krapsik.app"><span><small>Laadi alla</small><b>Google Play</b></span></a>
+      </div>
+      <p class="note">Töölehed on PDF-failid A4-paberile. Ava ja prindi brauserist.</p>
     </div>
   </section>
 
