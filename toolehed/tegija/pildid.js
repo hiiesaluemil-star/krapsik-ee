@@ -168,17 +168,19 @@ const PILDID = {
     <path class="k" fill="#263633" d="M46 68L54 68L50 72Z"/>
     <path fill="none" d="M50 72L50 77M44 79Q50 82 56 79"/>` },
   lind: { sona: 'LIND', svg: `
-    <path fill="none" stroke-width="4.5" d="M6 86L94 80"/>
-    <path class="p" fill="#1f3a68" d="M40 58L5 86L26 69L15 95L45 64Z"/>
-    <path fill="none" d="M55 66L53 83M61 64L61 82"/>
-    <ellipse class="p" fill="#1f3a68" cx="54" cy="55" rx="22" ry="13" transform="rotate(-25 54 55)"/>
-    <path class="p" fill="#fdf6e3" d="M40 64C48 74 64 72 72 54C63 61 51 64 40 64Z"/>
-    <path class="p" fill="#16294d" d="M68 46C54 44 38 52 22 72C42 65 58 60 68 52Z"/>
-    <circle class="p" fill="#1f3a68" cx="71" cy="37" r="11.5"/>
-    <ellipse class="p" fill="#c0392b" cx="77" cy="45" rx="7" ry="5.2" transform="rotate(-25 77 45)"/>
-    <ellipse class="p" fill="#c0392b" cx="79.5" cy="31" rx="4.4" ry="3.2" transform="rotate(20 79.5 31)"/>
-    <path class="k" fill="#263633" d="M81 36L90 38.5L81 41Z"/>
-    <circle fill="#ffffff" stroke="none" cx="73.5" cy="35.5" r="3"/><circle class="k" fill="#263633" stroke="none" cx="74" cy="35.5" r="1.7"/>` },
+    <path class="p" fill="#1f3a68" d="M60 47C50 30 32 15 7 8C20 22 32 38 46 55Z"/>
+    <path fill="none" stroke-width="1.6" d="M50 42C40 30 28 21 16 15"/>
+    <path class="p" fill="#1f3a68" d="M38 63L3 80L22 70L11 95L44 69Z"/>
+    <path class="p" fill="#1f3a68" d="M30 64C40 50 56 41 71 39C82 39 87 48 83 57C75 67 53 72 30 64Z"/>
+    <path class="p" fill="#fdf6e3" d="M36 64C52 66 70 62 84 53C82 66 65 75 46 72C41 71 38 68 36 64Z"/>
+    <path class="p" fill="#2a4d86" d="M49 57C60 70 74 82 90 93C80 75 73 62 67 52Z"/>
+    <path fill="none" stroke-width="1.6" d="M60 61C68 70 76 78 84 86"/>
+    <circle class="p" fill="#1f3a68" cx="74" cy="43" r="10.5"/>
+    <path class="p" fill="#c0392b" d="M85.5 43.5C89 52 83 60 71.5 57.5C71 51 76 46 85.5 43.5Z"/>
+    <ellipse class="p" fill="#c0392b" cx="82.5" cy="37.5" rx="3.4" ry="2.8" transform="rotate(40 82.5 37.5)"/>
+    <path class="k" fill="#263633" d="M84 40.5L94 43L84.5 45.5Z"/>
+    <circle fill="#ffffff" stroke="none" cx="77" cy="40.5" r="2.8"/><circle class="k" fill="#263633" stroke="none" cx="77.5" cy="40.5" r="1.6"/>
+` },
   nool: { sona: 'NOOL', svg: `
     <path class="p" fill="#ffa726" d="M10 43L60 43L60 28L91 50L60 72L60 57L10 57Z"/>` },
   redel: { sona: 'REDEL', svg: `
