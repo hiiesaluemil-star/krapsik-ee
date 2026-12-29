@@ -522,8 +522,9 @@ function kujund(nimi, x, y, s, { viis = 'taid', w = 0.5 } = {}) {
   return `<g fill="none" stroke="${GREY}" stroke-width="0.6" stroke-dasharray="1.4 1.4" stroke-linejoin="round">${KUJUND[nimi](x, y, s)}</g>`;
 }
 
-function kujundiLeht(o) {
-  const nimed = o.tase === 1 ? ['ring', 'ruut', 'kolmnurk', 'ristkylik'] : o.tase === 2 ? ['ring', 'ruut', 'kolmnurk', 'ristkylik', 'ovaal'] : ['ring', 'ruut', 'kolmnurk', 'ristkylik', 'romb', 'taht'];
+function kujundiLeht(o, r) {
+  const koik = o.tase === 1 ? ['ring', 'ruut', 'kolmnurk', 'ristkylik'] : o.tase === 2 ? ['ring', 'ruut', 'kolmnurk', 'ristkylik', 'ovaal'] : ['ring', 'ruut', 'kolmnurk', 'ristkylik', 'romb', 'taht'];
+  const nimed = o.vahetus ? shuffle(r, koik) : koik;
   const h = 212 / nimed.length;
   let k = '';
   nimed.forEach((n, i) => {
@@ -589,9 +590,11 @@ function rajaTee(tyyp, x1, x2, y, h) {
   return pts;
 }
 
-function jooneLeht(o) {
-  const paarid = [['auto', 'maja'], ['liblikas', 'lill'], ['kass', 'kala'], ['lind', 'puu'], ['janes', 'porgand'], ['konn', 'leht']];
-  const tyybid = o.vanus <= 3 ? ["sirge", "sirge", "laine", "mag", "sirge", "laine"] : o.tase === 1 ? ['sirge', 'laine', 'mag', 'sakk', 'sirge', 'laine'] : o.tase === 2 ? ['laine', 'mag', 'sakk', 'trepp', 'aasad', 'laine'] : ['pisisakk', 'aasad', 'trepp', 'mag', 'sakk', 'aasad'];
+function jooneLeht(o, r) {
+  const koikPaarid = [['auto', 'maja'], ['liblikas', 'lill'], ['kass', 'kala'], ['lind', 'puu'], ['janes', 'porgand'], ['konn', 'leht'], ['uss', 'oun'], ['kass', 'pall'], ['lind', 'pilv'], ['hiir', 'tort'], ['amblik', 'oks'], ['buss', 'maja'], ['janes', 'kabi'], ['liblikas', 'paike']];
+  const paarid = o.vahetus ? shuffle(r, koikPaarid).slice(0, 6) : koikPaarid.slice(0, 6);
+  const alus = o.vanus <= 3 ? ["sirge", "sirge", "laine", "mag", "sirge", "laine"] : o.tase === 1 ? ['sirge', 'laine', 'mag', 'sakk', 'sirge', 'laine'] : o.tase === 2 ? ['laine', 'mag', 'sakk', 'trepp', 'aasad', 'laine'] : ['pisisakk', 'aasad', 'trepp', 'mag', 'sakk', 'aasad'];
+  const tyybid = o.vahetus ? shuffle(r, alus) : alus;
   let k = '';
   paarid.forEach(([a, b], i) => {
     const y = 56 + i * 35, mid = y + 16;
@@ -854,7 +857,7 @@ function tapiLeht(o, r) {
   const [lo, hi] = TAPI_ARV[o.vanus] || TAPI_ARV[6];
   const sobivad = Object.keys(TAPIPILDID).filter(k => !TAPIPILDID[k].p || TAPIPILDID[k].p.length <= hi);
   const jarg = shuffle(rng(hash('tapid|' + o.seeme + '|' + o.vanus)), sobivad);
-  const nimi = jarg[(o.lapseNr || 0) % jarg.length], kuju = TAPIPILDID[nimi];
+  const nimi = jarg[((o.lapseNr || 0) + (o.vahetus || 0)) % jarg.length], kuju = TAPIPILDID[nimi];
   const n = Math.max(kuju.p ? kuju.p.length : 12, lo + Math.floor(r() * (hi - lo + 1)));
   let pts = tapiPunktid(kuju, n);
   // Alguspunkt on alati mõni nurk; pilt võib olla peegelpildis.
@@ -1009,16 +1012,16 @@ const TOOLEHED = [
   { id: 'lahuta', nimi: 'Lahuta', ryhm: 'Numbrid ja matemaatika', kirjeldus: 'Mitu jäi alles?', vanus: [5, 6], teha: lahutaLeht },
   { id: 'kell', nimi: 'Mis kell on?', ryhm: 'Numbrid ja matemaatika', kirjeldus: 'Täistunnid kellal', vanus: [6, 6], teha: kellaLeht },
 
-  { id: 'nimi', nimi: 'Minu nimi', ryhm: 'Tähed ja keel', kirjeldus: 'Lapse oma nimi järele kirjutamiseks', vajab: 'nimi', vanus: [4, 6], teha: nimeLeht },
+  { id: 'nimi', nimi: 'Minu nimi', ryhm: 'Tähed ja keel', kirjeldus: 'Lapse oma nimi järele kirjutamiseks', vajab: 'nimi', vanus: [4, 6], teha: nimeLeht, segatav: false },
   { id: 'haalik', nimi: 'Mis häälikuga algab?', ryhm: 'Tähed ja keel', kirjeldus: 'Pilt ja esimene häälik', vanus: [5, 6], teha: haalikuLeht },
   { id: 'silbid', nimi: 'Mitu silpi?', ryhm: 'Tähed ja keel', kirjeldus: 'Plaksuta ja värvi ringid', vanus: [5, 6], teha: silpideLeht },
-  { id: 'tahed', nimi: 'Kirjuta tähti', ryhm: 'Tähed ja keel', kirjeldus: 'Valitud tähed alguspunktidega', vajab: 'tahed', vanus: [5, 6], teha: tahtedeLeht },
+  { id: 'tahed', nimi: 'Kirjuta tähti', ryhm: 'Tähed ja keel', kirjeldus: 'Valitud tähed alguspunktidega', vajab: 'tahed', vanus: [5, 6], teha: tahtedeLeht, segatav: false },
   { id: 'jaht', nimi: 'Tähejaht', ryhm: 'Tähed ja keel', kirjeldus: 'Leia tähed teiste seast', vajab: 'tahed', vanus: [5, 6], teha: tahejahiLeht },
   { id: 'varvisona', nimi: 'Värvi ja kirjuta', ryhm: 'Tähed ja keel', kirjeldus: 'Suured pildid ja sõnad', vanus: [5, 6], teha: varviJaKirjutaLeht },
   { id: 'sonad', nimi: 'Kirjuta sõnu', ryhm: 'Tähed ja keel', kirjeldus: 'Pilt ja sõna kirjutamiseks', vanus: [6, 6], teha: sonadeLeht },
   { id: 'lugemine', nimi: 'Loe ja ühenda', ryhm: 'Tähed ja keel', kirjeldus: 'Sõna ja õige pilt', vanus: [6, 6], teha: lugemiseLeht },
 
-  { id: 'diplom', nimi: 'Diplom', ryhm: 'Tunnustus', kirjeldus: 'Lapse nimega diplom', vanus: [2, 6], teha: (o) => [diplomiLeht(o)] },
+  { id: 'diplom', nimi: 'Diplom', ryhm: 'Tunnustus', kirjeldus: 'Lapse nimega diplom', vanus: [2, 6], teha: (o) => [diplomiLeht(o)], segatav: false },
 ];
 
 const VANUSED = { 2: '2–3 a (sõim)', 3: '3–4 a', 4: '4–5 a', 5: '5–6 a', 6: '6–7 a (eelkool)' };
@@ -1030,10 +1033,11 @@ function koostaLehed(seaded) {
   const tase = seaded.vanus <= 3 ? 1 : seaded.vanus <= 5 ? 2 : 3;
   const tulemus = [];
   const yks = (laps, li, t) => {
-    const seed = hash(t.id + '|' + seaded.seeme + '|' + (seaded.erinevad ? li : 0));
-    const o = { ...seaded, tase, nimi: seaded.nimiLehel ? laps : '', lapseNimi: laps, lapseNr: seaded.erinevad ? li : 0 };
+    const k = t.id + '|' + (seaded.erinevad ? li : 0), v = (seaded.vahetus || {})[k] || 0;
+    const seed = hash(t.id + '|' + seaded.seeme + '|' + (seaded.erinevad ? li : 0) + (v ? '|v' + v : ''));
+    const o = { ...seaded, tase, nimi: seaded.nimiLehel ? laps : '', lapseNimi: laps, lapseNr: seaded.erinevad ? li : 0, vahetus: v };
     if (t.id === 'nimi' || t.id === 'diplom') o.nimi = laps;
-    return t.teha(o, rng(seed)).map(svg => ({ svg, laps, leht: t.nimi }));
+    return t.teha(o, rng(seed)).map(svg => ({ svg, laps, leht: t.nimi, k, v, segatav: t.segatav !== false }));
   };
   if (seaded.jarjekord === 'leht') {
     for (const t of valitud) lapsed.forEach((laps, li) => tulemus.push(...yks(laps, li, t)));

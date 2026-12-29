@@ -10,6 +10,9 @@
   try { s = { ...vaikimisi, ...JSON.parse(localStorage.getItem(VOTI) || '{}') }; } catch (e) { s = { ...vaikimisi }; }
   let seeme = Math.floor(Math.random() * 1e9);
   let koik = false;
+  // Lehtede vahetused: võti 'leht|laps' → variant 0…19.
+  let vahetus = {};
+  const VARIANTE = 20;
 
   const sobib = (t) => s.vanus >= t.vanus[0] && s.vanus <= t.vanus[1];
   const soovitus = (v) => ({
@@ -81,7 +84,14 @@
   $('diplom').value = s.diplom; $('kuupaev').value = s.kuupaev;
   $('diplom').oninput = () => { s.diplom = $('diplom').value; hiljem(); };
   $('kuupaev').oninput = () => { s.kuupaev = $('kuupaev').value; hiljem(); };
-  $('uued').onclick = () => { seeme = Math.floor(Math.random() * 1e9); uuenda(); };
+  $('uued').onclick = () => { seeme = Math.floor(Math.random() * 1e9); vahetus = {}; uuenda(); };
+  $('lehed').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-k]');
+    if (!b) return;
+    const k = b.dataset.k;
+    vahetus[k] = (((vahetus[k] || 0) + Number(b.dataset.d)) % VARIANTE + VARIANTE) % VARIANTE;
+    uuenda();
+  });
   $('koikVanused').onclick = () => { koik = !koik; uuenda(); };
   $('prindi').onclick = () => window.print();
 
@@ -132,21 +142,22 @@
 
     const nimed = s.nimed.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 40);
     $('koopiadRida').style.display = nimed.length ? 'none' : '';
-    const lehed = s.lehed.length ? koostaLehed({ ...s, nimed, seeme }) : [];
+    const lehed = s.lehed.length ? koostaLehed({ ...s, nimed, seeme, vahetus }) : [];
     const el = $('lehed');
     if (!lehed.length) {
       el.innerHTML = '<div class="empty">Vali vasakult vähemalt üks tööleht.</div>';
     } else {
       const pealdis = l => esc(l.leht) + (l.laps ? ' · ' + esc(l.laps) : '');
+      const kast = l => `<div class="lk">${l.svg}${l.segatav ? `<div class="vali"><button class="nool" data-k="${esc(l.k)}" data-d="-1" title="Eelmine variant" aria-label="Eelmine variant">◀</button><button class="logo" data-k="${esc(l.k)}" data-d="1" title="Vaheta – tuleb uus samasugune leht" aria-label="Vaheta leht"><img src="tegija/ikoon.png" alt=""><span>🔀</span></button><span class="nr">${l.v + 1}/${VARIANTE}</span><button class="nool" data-k="${esc(l.k)}" data-d="1" title="Järgmine variant" aria-label="Järgmine variant">▶</button></div>` : ''}</div>`;
       if (pool) {
         let html = '';
         for (let i = 0; i < lehed.length; i += 2) {
           const a = lehed[i], b = lehed[i + 1];
-          html += `<figure class="paar"><div class="pool">${a.svg}${b ? b.svg : '<div class="tyhi"></div>'}</div><figcaption>${pealdis(a)}${b ? ' | ' + pealdis(b) : ''}</figcaption></figure>`;
+          html += `<figure class="paar"><div class="pool">${kast(a)}${b ? kast(b) : '<div class="tyhi"></div>'}</div><figcaption>${pealdis(a)}${b ? ' | ' + pealdis(b) : ''}</figcaption></figure>`;
         }
         el.innerHTML = html;
       } else {
-        el.innerHTML = lehed.map(l => `<figure>${l.svg}<figcaption>${pealdis(l)}</figcaption></figure>`).join('');
+        el.innerHTML = lehed.map(l => `<figure>${kast(l)}<figcaption>${pealdis(l)}</figcaption></figure>`).join('');
       }
     }
     const paberid = pool ? Math.ceil(lehed.length / 2) : lehed.length;
