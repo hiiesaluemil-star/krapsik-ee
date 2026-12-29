@@ -168,26 +168,49 @@
   footer a{color:#fff}
   .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
   .foot ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:18px}
+
+  /* Päis 2026-12: selge Krapsiku logo ja lasteaiad eraldi */
+  .nav{gap:14px}
+  .logo img{width:42px;height:42px;border-radius:12px;box-shadow:0 2px 6px #2a234022}
+  .logo .lt{display:flex;flex-direction:column;line-height:1.05}
+  .logo .lt b{font-size:24px;font-weight:900}
+  .logo .lt small{font-size:12px;font-weight:700;color:var(--hall);letter-spacing:.1px}
+  .nav ul{gap:18px;margin-left:auto}
+  .nav ul a{white-space:nowrap}
+  .pill-l{background:var(--roheline);color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;text-decoration:none;white-space:nowrap;font-size:15px;box-shadow:0 3px 0 #2a8a57}
+  .pill-l:hover{filter:brightness(1.05)}
+  .nav-btns .btn{white-space:nowrap}
+  @media(max-width:1180px){.logo .lt small{display:none}}
+  @media(max-width:1020px){.nav ul{display:none}.pill-l{margin-left:auto}}
+  @media(max-width:560px){.nav-btns{display:none}.nav{gap:8px}.pill-l{padding:7px 11px;font-size:14px}.logo .lt b{font-size:21px}}
+  .tl{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+  @media(max-width:860px){.tl{grid-template-columns:1fr}}
+  .tl-img{width:100%;border-radius:20px;box-shadow:0 8px 28px #2a234022;display:block}
+  .tl-list{padding-left:22px;margin:0 0 24px}
+  .tl-list li{margin:4px 0}
+  .lh .badge{display:inline-block;background:var(--roheline);color:#fff;font-weight:800;border-radius:999px;padding:5px 14px;font-size:14px;margin-bottom:14px}
+  .lh h1 em{color:var(--roheline)}
+  .lh-pic{max-width:340px;width:100%;margin:0 auto;display:block}
+  .gives{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.gives{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#"><span class="k">K</span>Krapsik</a>
+    <a class="logo" href="#"><img src="/toolehed/tegija/ikoon.png" alt=""><span class="lt"><b>Krapsik</b></span></a>
     <ul>
       <li><a href="#sisu">Mida laps õpib</a></li>
-      <li><a href="#vanemale">Vanemale</a></li>
       <li><a href="#oue">Õue!</a></li>
       <li><a href="#unejutud">Unejutud</a></li>
-      <li><a href="#toolehed">Töölehed</a></li>
-      <li><a href="#keeled">Keeled</a></li>
+      <li><a href="/toolehed/">Töölehed</a></li>
       <li><a href="#hind">Hind</a></li>
-      <li><a href="#lasteaiad">Lasteaedadele</a></li>
       <li><a href="#kkk">KKK</a></li>
     </ul>
+    <a class="pill-l" href="/lasteaed/">🏫 Lasteaedadele</a>
     <div class="nav-btns">
-      <a class="btn btn-try btn-sm" href="proovi/">▶ Proovi</a>
+      <a class="btn btn-try btn-sm" href="/proovi/">▶ Proovi</a>
       <a class="btn btn-play btn-sm" href="https://play.google.com/store/apps/details?id=ee.krapsik.app">Laadi alla</a>
     </div>
   </div>
@@ -358,58 +381,20 @@
   </section>
 
   <section id="toolehed" class="band">
-    <div class="wrap">
-      <h2>🖨️ Töölehed printimiseks</h2>
-      <p class="sub">Prindi tasuta näidistöölehti – samad, mis Krapsiku äpis. Tähed ja numbrid on kirjutatud nii, nagu Eesti koolis õpetatakse, rohelise alguspunkti ja juhtjoontega. Paber ja pliiats annavad ekraanist puhkust ja harjutavad kätt.</p>
-      <div class="sheets">
-        <div class="sheet">
-          <div class="ico">✍️</div>
-          <h3>Kirjuta tähti</h3>
-          <p>Suur täht alguspunktidega, read järele ja ise kirjutamiseks ning sõna lugemiseks.</p>
-          <div class="chips">
-            <a class="chip" href="toolehed/taht-a.pdf" target="_blank" rel="noopener">A</a>
-            <a class="chip" href="toolehed/taht-e.pdf" target="_blank" rel="noopener">E</a>
-            <a class="chip" href="toolehed/taht-o.pdf" target="_blank" rel="noopener">O</a>
-            <a class="chip" href="toolehed/taht-m.pdf" target="_blank" rel="noopener">M</a>
-            <a class="chip" href="toolehed/taht-s.pdf" target="_blank" rel="noopener">S</a>
-          </div>
-        </div>
-        <div class="sheet">
-          <div class="ico">🔢</div>
-          <h3>Kirjuta numbreid</h3>
-          <p>Number täppidega loendamiseks ja read kirjutamiseks.</p>
-          <div class="chips">
-            <a class="chip" href="toolehed/number-1.pdf" target="_blank" rel="noopener">1</a>
-            <a class="chip" href="toolehed/number-2.pdf" target="_blank" rel="noopener">2</a>
-            <a class="chip" href="toolehed/number-3.pdf" target="_blank" rel="noopener">3</a>
-            <a class="chip" href="toolehed/number-4.pdf" target="_blank" rel="noopener">4</a>
-            <a class="chip" href="toolehed/number-5.pdf" target="_blank" rel="noopener">5</a>
-          </div>
-        </div>
-        <div class="sheet">
-          <div class="ico">🍎</div>
-          <h3>Loenda ja kirjuta</h3>
-          <p>Mitu on? Loenda kujundid ja kirjuta number kasti.</p>
-          <div class="chips"><a class="chip wide" href="toolehed/loenda.pdf" target="_blank" rel="noopener">Prindi</a></div>
-        </div>
-        <div class="sheet">
-          <div class="ico">🟡</div>
-          <h3>Jätka mustrit</h3>
-          <p>Vaata mustrit ja joonista, mis tuleb edasi.</p>
-          <div class="chips"><a class="chip wide" href="toolehed/muster.pdf" target="_blank" rel="noopener">Prindi</a></div>
-        </div>
-        <div class="sheet">
-          <div class="ico">🔷</div>
-          <h3>Kujundid</h3>
-          <p>Ring, ruut, kolmnurk ja ristkülik: joonista järele ja ütle nimed.</p>
-          <div class="chips"><a class="chip wide" href="toolehed/kujundid.pdf" target="_blank" rel="noopener">Prindi</a></div>
-        </div>
+    <div class="wrap tl">
+      <div>
+        <h2>🖨️ Tasuta töölehed</h2>
+        <p class="sub" style="margin-bottom:16px">Töölehtede tegija 2–7-aastastele: vali vanus, lisa laste nimed ja prindi igale lapsele oma lehed.</p>
+        <ul class="tl-list">
+          <li><b>28 töölehte:</b> tähed, häälikud, silbid, numbrid, loendamine, liitmine, kell, mustrid, labürindid, värvimine ja diplom</li>
+          <li><b>Igale vanusele oma lehed</b> – sõimest eelkoolini</li>
+          <li><b>Värviline või mustvalge.</b> Mustvalgel lehel saab pilte ise värvida.</li>
+          <li>Tähed ja numbrid on nagu Eesti koolis, rohelise alguspunktiga</li>
+          <li>🔒 Laste nimed jäävad sinu arvutisse</li>
+        </ul>
+        <a class="btn btn-try" href="/toolehed/"><span><small>Tasuta, ilma kontota</small><b>Ava töölehtede tegija</b></span></a>
       </div>
-      <div class="more">
-        <p><b>Krapsiku äpis on rohkem:</b> kõik tähed ja numbrid 1–12, kuni kuus tähte või numbrit ühel lehel ning loendamise lehed iga kord uute ülesannetega. Prindi otse telefonist või tahvlist.</p>
-        <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=ee.krapsik.app"><span><small>Laadi alla</small><b>Google Play</b></span></a>
-      </div>
-      <p class="note">Töölehed on PDF-failid A4-paberile. Ava ja prindi brauserist.</p>
+      <a href="/toolehed/"><img class="tl-img" src="/toolehed/tegija/eelvaade.jpg" alt="Krapsiku töölehtede tegija" loading="lazy"></a>
     </div>
   </section>
 
@@ -464,83 +449,12 @@
         <a class="btn" href="https://youtube.com/@krapsik_eesti">Ava YouTube'i kanal</a>
       </div>
       <div class="feature lasteaed">
-        <h3>Lasteaiaõpetajale</h3>
-        <p>Krapsik sobib ka rühmaga mängimiseks. <b>Rühmamängus</b> juhib mängu õpetaja seade ja laste tahvelarvutid liituvad sama WiFi kaudu. <b>Koosta ise ülesanne</b> laseb teha ülesandeid oma sõnade ja tähtedega, näiteks nädala teema järgi. Tähti ja numbreid kirjutatakse nii, nagu Eesti koolis õpetatakse. Reklaame ei ole.</p>
-        <p>Enne ostu saab Krapsikut <a href="proovi/">brauseris proovida</a>. Küsimuste korral kirjuta meile.</p>
-        <a class="btn" href="lasteaed/juhend.html">Juhend õpetajale</a>
-        <button type="button" class="btn" onclick="kontakt()">Kirjuta meile</button>
-        <div id="kontakt" class="kontakt" hidden>
-          <p>Meie e-posti aadress:<br><b>krapsik.eesti@gmail.com</b></p>
-          <div class="kbtns">
-            <button type="button" class="btn btn-sm" onclick="kopeeriAadress()">Kopeeri aadress</button>
-            <a class="btn btn-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=krapsik.eesti@gmail.com&amp;su=Krapsik%20lasteaiale" target="_blank" rel="noopener">Ava Gmailis</a>
-            <a class="btn btn-sm" href="mailto:krapsik.eesti@gmail.com?subject=Krapsik%20lasteaiale">Ava e-posti programmis</a>
-          </div>
-          <span id="aadressOk" class="ok">✓ Aadress kopeeritud</span>
-        </div>
-      </div>
-    </div>
-    <div class="wrap">
-      <h3 class="mat-h">📚 Materjalid lasteaiale</h3>
-      <p class="mat-sub">Kõik on vabalt allalaaditav. Prindi, saada edasi või jaga kolleegidega.</p>
-      <div class="mat">
-        <div class="m">
-          <div class="ico">📘</div>
-          <h4>Juhend õpetajale</h4>
-          <p>Kuidas Krapsikut rühmas kasutada: paigaldamine, rühmamäng mitme tahvliga, oma ülesanded nädala teema järgi, töölehed, liikumispaus, Õue! ja Unejutud. Lõpus on nõuanded.</p>
-          <div class="btns">
-            <a class="btn btn-sm btn-g" href="lasteaed/juhend.html">Ava juhend</a>
-            <a class="btn btn-sm btn-sec" href="lasteaed/juhend.pdf" download>⬇ PDF</a>
-          </div>
-        </div>
-        <div class="m">
-          <img class="thumb" src="lasteaed/krapsik_flaier.jpg" alt="Krapsiku flaier lapsevanematele" loading="lazy">
-          <h4>Flaier lapsevanematele</h4>
-          <p>Ühe lehega selgitus, mis Krapsik on ja kust seda saab. Prinditaval A4-l on rida „Soovitab:“, kuhu saab kirjutada rühma nime. Pilti saab saata ELIIS-is või e-kirjaga.</p>
-          <div class="btns">
-            <a class="btn btn-sm btn-g" href="lasteaed/krapsik_flaier.pdf" download>⬇ PDF printimiseks</a>
-            <a class="btn btn-sm btn-sec" href="lasteaed/krapsik_flaier.jpg" download>⬇ Pilt saatmiseks</a>
-          </div>
-        </div>
-        <div class="m">
-          <div class="ico">🖨️</div>
-          <h4>Töölehed</h4>
-          <p>Tähed, numbrid, loendamine, mustrid ja kujundid, kirjutatud nii, nagu Eesti koolis õpetatakse. Näidislehed on siin lehel. Äpis saab ühele lehele kokku panna täpselt need tähed ja numbrid, mida rühm harjutab.</p>
-          <div class="btns">
-            <a class="btn btn-sm btn-g" href="#toolehed">Vaata töölehti</a>
-          </div>
-        </div>
-      </div>
-      <div class="msg">
-        <h4>✉️ Valmis sõnum lapsevanematele</h4>
-        <p>Muuda soovi korral ja saada ELIIS-is või e-kirjaga koos flaieri pildiga.</p>
-        <textarea id="sonum" aria-label="Sõnum lapsevanematele">Tere!
-
-Meie rühmas mängime vahel eestikeelset õppemängu Krapsik. Selles harjutatakse mängides tähti ja häälikuid, numbreid, kujundeid ja ümbritsevat maailma. Lisaks on seal õueülesanded aastaaja järgi ja rahulikud unejutud õhtuks. Kui soovite, saab laps samu mänge ka kodus mängida.
-
-Krapsik on Google Play poes (Android telefon ja tahvel): ühekordne ost 4,99 €, reklaame ega tellimust ei ole ja lapse andmed jäävad telefoni. Enne ostu saab Krapsikut proovida brauseris: https://krapsik.ee/proovi
-
-Lisainfo: https://krapsik.ee</textarea>
-        <div class="row">
-          <button class="btn btn-sm btn-g" onclick="kopeeri()">Kopeeri tekst</button>
-          <span id="kopeeritud">✓ Kopeeritud!</span>
-        </div>
+        <h3>🏫 Lasteaedadele</h3>
+        <p>Rühmamäng mitme tahvliga, oma ülesanded nädala teema järgi, tasuta töölehed, juhend õpetajale ja flaier lapsevanematele. Kõik on koos lasteaedade lehel.</p>
+        <a class="btn" href="/lasteaed/">Ava lasteaedade leht →</a>
       </div>
     </div>
   </section>
-  <script>
-    function kontakt(){var k=document.getElementById("kontakt");k.hidden=!k.hidden;}
-    function kopeeriAadress(){
-      var a="krapsik.eesti@gmail.com";
-      (navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).catch(function(){var t=document.createElement("textarea");t.value=a;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();});
-      var o=document.getElementById("aadressOk");o.style.display="block";setTimeout(function(){o.style.display="none";},2000);
-    }
-    function kopeeri(){
-      var t=document.getElementById('sonum');
-      (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){t.select();document.execCommand('copy');});
-      var k=document.getElementById('kopeeritud');k.style.display='inline';setTimeout(function(){k.style.display='none';},2000);
-    }
-  </script>
 
   <section id="kkk" class="band">
     <div class="wrap">

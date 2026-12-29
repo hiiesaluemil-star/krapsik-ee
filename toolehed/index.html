@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krapsiku töölehed – tasuta töölehed lasteaiale ja koju</title>
+<meta name="description" content="Tasuta töölehed 2–7-aastastele: tähed, numbrid, loendamine, mustrid, labürindid, värvimine ja diplomid. Lisa laste nimed, vali vanus ja prindi. Värviline või mustvalge.">
+<meta property="og:title" content="Krapsiku töölehed – tasuta">
+<meta property="og:description" content="Vali vanus, lisa laste nimed ja prindi igale lapsele oma töölehed. Värviline või mustvalge. Tasuta.">
+<meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
+<link rel="icon" href="tegija/ikoon.png">
+<link rel="stylesheet" href="tegija/stiil.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="tegija/ikoon.png" alt="">
+  <div>
+    <h1>Krapsiku töölehed</h1>
+    <p>Tasuta töölehed 2–7-aastastele. Vali, lisa nimed, prindi.</p>
+  </div>
+  <a class="back" href="../">← krapsik.ee</a>
+</div></header>
+
+<div class="wrap">
+  <aside class="panel" aria-label="Valikud">
+    <div class="step">
+      <h2><span class="n">1</span>Vanuserühm</h2>
+      <div class="seg" id="vanus"></div>
+      <p class="hint">Iga vanuse jaoks on oma töölehed ja raskus.</p>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">2</span>Lapsed</h2>
+      <textarea id="nimed" placeholder="Laste nimed, üks nimi reale&#10;Mia&#10;Karl&#10;Sofia"></textarea>
+      <div class="inline" id="koopiadRida">Nimedeta: <input type="number" id="koopiad" min="1" max="40" value="1"> koopiat igast lehest</div>
+      <label class="row"><input type="checkbox" id="nimiLehel" checked> Kirjuta lapse nimi iga lehe päisesse</label>
+      <label class="row"><input type="checkbox" id="erinevad"> Igale lapsele veidi erinevad ülesanded</label>
+      <label class="row"><input type="checkbox" id="mallu"> Jäta nimed meelde selles arvutis</label>
+      <p class="hint">🔒 Nimed jäävad sinu arvutisse. Neid ei saadeta kuhugi.</p>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">3</span>Värv</h2>
+      <div class="seg" id="varv">
+        <button data-v="0" class="on">🎨 Värviline</button>
+        <button data-v="1">⚪ Mustvalge</button>
+      </div>
+      <p class="hint">Mustvalgel lehel on pildid värvimiseks valged ja tinti kulub vähem.</p>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">4</span>Töölehed</h2>
+      <div id="lehtedeValik"></div>
+      <button class="mini" id="koikVanused">Näita ka teiste vanuste töölehti</button>
+    </div>
+
+    <div class="step" id="tahedSamm" hidden>
+      <h2><span class="n">5</span>Tähed</h2>
+      <div class="chips" id="tahed"></div>
+      <button class="mini" data-t="AEIOU">Täishäälikud</button><button class="mini" data-t="AEIOUMSLTK">Esimesed 10</button><button class="mini" data-t="">Tühjenda</button>
+      <p class="hint">Valitud tähtedega pildid tulevad ka häälikute, sõnade ja värvimise lehtedele.</p>
+    </div>
+
+    <div class="step" id="numbridSamm" hidden>
+      <h2><span class="n">6</span>Numbrid</h2>
+      <div class="chips" id="numbrid"></div>
+    </div>
+
+    <div class="step" id="diplomSamm" hidden>
+      <h2><span class="n">★</span>Diplom</h2>
+      <input type="text" id="diplom" value="on tubli õppija!" maxlength="40">
+      <div class="inline">Kuupäev <input type="text" id="kuupaev" placeholder="nt 20.05.2027" style="width:150px"></div>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">⚙</span>Printimine</h2>
+      <div class="seg" id="jarjekord">
+        <button data-v="laps" class="on">Lapse kaupa</button>
+        <button data-v="leht">Töölehe kaupa</button>
+      </div>
+      <p class="hint">Lapse kaupa: iga lapse lehed on koos. Töölehe kaupa: kõigi laste sama leht on koos.</p>
+      <button class="mini" id="uued">🔀 Tee uued ülesanded</button>
+    </div>
+  </aside>
+
+  <section class="preview">
+    <div class="bar">
+      <span class="count" id="count">0 lehte</span>
+      <span class="note">Printimise aknas vali printer. PDF-faili jaoks vali „Salvesta PDF-ina“. Paber: A4.</span>
+      <button class="print" id="prindi">🖨️ Prindi või salvesta PDF</button>
+    </div>
+    <div id="lehed"></div>
+    <div class="promo">
+      <img src="tegija/krapsik.png" alt="">
+      <p><b>Mängi ja õpi edasi Krapsiku äpis.</b> Tähed, numbrid, Õue!-ülesanded ja unejutud selge eesti kõnega. Reklaamideta, internetita.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=ee.krapsik.app">Google Play</a>
+      <a class="btn" href="../proovi/">Proovi brauseris</a>
+    </div>
+  </section>
+</div>
+
+<script src="tegija/jooned.js"></script>
+<script src="tegija/pildid.js"></script>
+<script src="tegija/lehed.js"></script>
+<script src="tegija/rakendus.js"></script>
+<!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

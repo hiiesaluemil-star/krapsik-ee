@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krapsik lasteaias – tasuta töölehed ja materjalid õpetajale</title>
+<meta name="description" content="Krapsik lasteaias: rühmamäng mitme tahvliga, oma ülesanded, Õue! ja unejutud. Tasuta töölehtede tegija, juhend õpetajale ja flaier lapsevanematele.">
+<meta property="og:title" content="Krapsik – eestikeelne õpirakendus lastele">
+<meta property="og:description" content="Tähed, numbrid, kujundid, emotsioonid ja palju muud. Ühekordne ost Google Plays.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23FF7A45'/><text x='50' y='72' font-size='64' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>K</text></svg>">
+<style>
+  :root{
+    --oranz:#FF7A45; --oranz-tume:#E85F2A; --kollane:#FFC93C; --roheline:#3BB273;
+    --sinine:#3D7BD9; --lilla:#8E5CD9; --tekst:#2A2340; --hall:#6B6580; --taust:#FFF8EF; --kaart:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tekst);background:var(--taust);line-height:1.6;font-size:17px}
+  a{color:var(--sinine)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:rgba(255,248,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid #f1e4d2}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;text-decoration:none;color:var(--tekst)}
+  .logo span.k{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--oranz);color:#fff;transform:rotate(-6deg)}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  .nav ul a{text-decoration:none;color:var(--tekst);font-weight:700;font-size:15px}
+  .nav ul a:hover{color:var(--oranz-tume)}
+  @media(max-width:760px){.nav ul{display:none}}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:800;text-decoration:none;font-size:17px;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-play{background:var(--tekst);color:#fff;box-shadow:0 6px 0 #120e20}
+  .btn-play small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1}
+  .btn-play b{display:block;line-height:1.1}
+  .btn-sec{background:#fff;color:var(--tekst);border:2px solid #eadcc8}
+  .btn-sm{padding:9px 16px;font-size:14px}
+  .btn-try{background:var(--oranz);color:#fff;box-shadow:0 6px 0 var(--oranz-tume)}
+  .btn-try small{display:block;font-size:11px;font-weight:600;opacity:.9;line-height:1}
+  .btn-try b{display:block;line-height:1.1}
+  .btn-try.btn-sm{box-shadow:0 4px 0 var(--oranz-tume)}
+  .nav-btns{display:flex;gap:8px}
+
+  .hero{padding:64px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .hero h1{font-size:clamp(36px,5.5vw,58px);line-height:1.08;margin:0 0 18px;font-weight:900;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--oranz-tume)}
+  .hero p.lead{font-size:20px;color:var(--hall);margin:0 0 26px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+  .facts li{background:#fff;border:2px solid #f1e4d2;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+
+  .tiles{position:relative;aspect-ratio:1/1;max-width:420px;margin:0 auto;width:100%}
+  .tile{position:absolute;display:grid;place-items:center;border-radius:22%;color:#fff;font-weight:900;box-shadow:0 10px 0 rgba(0,0,0,.12);animation:hop 3.2s ease-in-out infinite}
+  .t1{background:var(--oranz);width:38%;height:38%;left:6%;top:8%;font-size:clamp(60px,9vw,96px);transform:rotate(-8deg)}
+  .t2{background:var(--sinine);width:30%;height:30%;right:8%;top:4%;font-size:clamp(44px,7vw,72px);animation-delay:.4s}
+  .t3{background:var(--roheline);width:32%;height:32%;left:30%;top:50%;font-size:clamp(48px,7vw,76px);animation-delay:.8s}
+  .t4{background:var(--kollane);color:var(--tekst);width:26%;height:26%;right:6%;top:44%;font-size:clamp(36px,6vw,60px);animation-delay:1.2s}
+  .t5{background:var(--lilla);width:22%;height:22%;left:4%;bottom:6%;font-size:clamp(30px,5vw,48px);animation-delay:1.6s}
+
+  .phone{background:#1d1830;border-radius:34px;padding:10px;box-shadow:0 18px 40px rgba(42,35,64,.22)}
+  .phone img{display:block;width:100%;height:auto;border-radius:25px}
+  .hero-phone{position:relative;max-width:300px;margin:0 auto;width:100%}
+  .hero-phone .phone{position:relative;z-index:2;transform:rotate(2deg)}
+  .grid.parent{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:26px}
+  .gallery figure{margin:0;text-align:center}
+  .gallery figcaption{margin-top:12px;font-weight:800}
+  @keyframes hop{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  @media(prefers-reduced-motion:reduce){.tile{animation:none}}
+
+  section{padding:64px 0}
+  h2{font-size:clamp(28px,4vw,40px);margin:0 0 10px;font-weight:900;letter-spacing:-.3px}
+  .sub{color:var(--hall);font-size:18px;margin:0 0 34px;max-width:40em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .card{background:var(--kaart);border-radius:22px;padding:24px;border:2px solid #f1e4d2}
+  .card .ico{font-size:34px;line-height:1;margin-bottom:10px}
+  .card h3{margin:0 0 6px;font-size:20px}
+  .card p{margin:0;color:var(--hall);font-size:16px}
+
+  .band{background:#fff;border-top:2px solid #f1e4d2;border-bottom:2px solid #f1e4d2}
+  .langs{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+  .lang{background:var(--taust);border:2px solid #f1e4d2;border-radius:16px;padding:12px 18px;font-weight:700}
+  .lang span{display:block;font-weight:600;color:var(--hall);font-size:14px}
+
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+  @media(max-width:760px){.price{grid-template-columns:1fr}}
+  .price-box{background:var(--tekst);color:#fff;border-radius:28px;padding:34px}
+  .price-box .sum{font-size:64px;font-weight:900;line-height:1;margin:8px 0}
+  .price-box ul{padding-left:20px;margin:18px 0 26px}
+  .price-box .btn-play{background:var(--oranz);box-shadow:0 6px 0 var(--oranz-tume)}
+  .family{background:#fff;border:2px solid #f1e4d2;border-radius:28px;padding:34px}
+  .family table{width:100%;border-collapse:collapse;margin-top:14px}
+  .family td{padding:10px 4px;border-bottom:1px dashed #eadcc8}
+  .family td:last-child{text-align:right;font-weight:800}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+  .feature{border-radius:28px;padding:34px;color:#fff}
+  .feature h3{font-size:26px;margin:0 0 10px}
+  .feature p{margin:0 0 20px;opacity:.95}
+  .yt{background:#D93D3D}
+  .lasteaed{background:var(--roheline)}
+  .feature .btn{background:#fff;color:var(--tekst)}
+  .feature p a{color:#fff;font-weight:800}
+  .feature button.btn{border:0;cursor:pointer;font-family:inherit}
+  .kontakt{margin-top:16px;background:rgba(255,255,255,.16);border-radius:18px;padding:16px}
+  .kontakt p{margin:0 0 12px}
+  .kontakt b{font-size:19px;word-break:break-all}
+  .kbtns{display:flex;flex-wrap:wrap;gap:8px}
+  .kontakt .ok{display:none;margin-top:10px;font-weight:800}
+  .mat-h{font-size:26px;margin:44px 0 6px;font-weight:900}
+  .mat-sub{color:var(--hall);margin:0 0 20px}
+  .mat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.mat{grid-template-columns:1fr}}
+  .m{background:#fff;border-radius:24px;padding:24px;box-shadow:0 4px 18px #2a234012;display:flex;flex-direction:column}
+  .m h4{font-size:21px;margin:8px 0 6px}
+  .m p{margin:0 0 16px;color:var(--hall);font-size:16px;flex:1}
+  .m .ico{font-size:34px}
+  .m .thumb{display:block;width:100%;max-width:200px;border-radius:10px;box-shadow:0 3px 12px #2a234026;margin:4px 0 6px}
+  .m .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .btn-g{background:var(--roheline);color:#fff;box-shadow:0 4px 0 #2a8a57}
+  .msg{background:#fff;border-radius:24px;padding:24px;box-shadow:0 4px 18px #2a234012;margin-top:20px}
+  .msg h4{font-size:21px;margin:0 0 4px}
+  .msg p{margin:0 0 12px;color:var(--hall)}
+  .msg textarea{width:100%;min-height:190px;border:2px solid #eadcc8;border-radius:14px;padding:14px;font:inherit;font-size:16px;color:var(--tekst);background:#FFFCF7;resize:vertical}
+  .msg .row{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .msg button{cursor:pointer;border:0}
+  #kopeeritud{color:var(--roheline);font-weight:800;display:none}
+
+  details{background:#fff;border:2px solid #f1e4d2;border-radius:18px;padding:16px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:800;font-size:18px}
+  details p{margin:10px 0 0;color:var(--hall)}
+
+  .stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .story{background:linear-gradient(#1E2C54,#0D1530);color:#fff;border-radius:24px;padding:26px}
+  .story .ico{font-size:40px;line-height:1}
+  .story h3{margin:10px 0 6px;font-size:21px}
+  .story p{color:#cfd6f0;margin:0 0 16px;font-size:16px}
+  .story audio{width:100%}
+  .note{color:var(--hall);font-size:14px;margin-top:16px}
+
+  #oue{background:linear-gradient(#DDF0FA,#EEF7E6 60%);border-top:2px solid #cfe5c2;border-bottom:2px solid #cfe5c2}
+  .oue-steps{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+  .oue-steps li{background:#fff;border:2px solid #cfe5c2;border-radius:999px;padding:8px 16px;font-weight:800}
+  .tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .task{background:#fff;border:2px solid #cfe5c2;border-radius:24px;padding:20px;display:flex;flex-direction:column}
+  .task .season{display:inline-block;align-self:flex-start;font-size:14px;font-weight:800;color:#3f6b35;background:#EEF7E6;border-radius:999px;padding:3px 12px}
+  .task .ico{font-size:40px;line-height:1;margin-top:10px}
+  .task h3{margin:8px 0 6px;font-size:21px}
+  .task p{color:var(--hall);margin:0 0 14px;font-size:16px;flex:1}
+  .task audio{width:100%}
+
+  .sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+  .sheet{background:#fff;border:2px solid #f1e4d2;border-radius:24px;padding:20px;display:flex;flex-direction:column}
+  .sheet .ico{font-size:40px;line-height:1}
+  .sheet h3{margin:10px 0 6px;font-size:21px}
+  .sheet p{color:var(--hall);margin:0 0 16px;font-size:16px;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-grid;place-items:center;min-width:40px;height:42px;padding:0 12px;border-radius:13px;background:var(--roheline);color:#fff;font-weight:900;font-size:20px;text-decoration:none;box-shadow:0 4px 0 #2a8a57;transition:transform .15s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.wide{font-size:16px}
+  .more{margin-top:22px;background:var(--taust);border:2px dashed #e8cfae;border-radius:22px;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+  .more p{margin:0;max-width:640px}
+
+  footer{background:var(--tekst);color:#d9d4ea;padding:44px 0;font-size:15px}
+  footer a{color:#fff}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+  .foot ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:18px}
+
+  /* Päis 2026-12: selge Krapsiku logo ja lasteaiad eraldi */
+  .nav{gap:14px}
+  .logo img{width:42px;height:42px;border-radius:12px;box-shadow:0 2px 6px #2a234022}
+  .logo .lt{display:flex;flex-direction:column;line-height:1.05}
+  .logo .lt b{font-size:24px;font-weight:900}
+  .logo .lt small{font-size:12px;font-weight:700;color:var(--hall);letter-spacing:.1px}
+  .nav ul{gap:18px;margin-left:auto}
+  .nav ul a{white-space:nowrap}
+  .pill-l{background:var(--roheline);color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;text-decoration:none;white-space:nowrap;font-size:15px;box-shadow:0 3px 0 #2a8a57}
+  .pill-l:hover{filter:brightness(1.05)}
+  .nav-btns .btn{white-space:nowrap}
+  @media(max-width:1180px){.logo .lt small{display:none}}
+  @media(max-width:1020px){.nav ul{display:none}.pill-l{margin-left:auto}}
+  @media(max-width:560px){.nav-btns{display:none}.nav{gap:8px}.pill-l{padding:7px 11px;font-size:14px}.logo .lt b{font-size:21px}}
+  .tl{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+  @media(max-width:860px){.tl{grid-template-columns:1fr}}
+  .tl-img{width:100%;border-radius:20px;box-shadow:0 8px 28px #2a234022;display:block}
+  .tl-list{padding-left:22px;margin:0 0 24px}
+  .tl-list li{margin:4px 0}
+  .lh .badge{display:inline-block;background:var(--roheline);color:#fff;font-weight:800;border-radius:999px;padding:5px 14px;font-size:14px;margin-bottom:14px}
+  .lh h1 em{color:var(--roheline)}
+  .lh-pic{max-width:340px;width:100%;margin:0 auto;display:block}
+  .gives{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.gives{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/"><img src="/toolehed/tegija/ikoon.png" alt=""><span class="lt"><b>Krapsik</b></span></a>
+    <ul>
+      <li><a href="/#sisu">Mida laps õpib</a></li>
+      <li><a href="/#oue">Õue!</a></li>
+      <li><a href="/#unejutud">Unejutud</a></li>
+      <li><a href="/toolehed/">Töölehed</a></li>
+      <li><a href="/#hind">Hind</a></li>
+      <li><a href="/#kkk">KKK</a></li>
+    </ul>
+    <a class="pill-l" href="/lasteaed/">🏫 Lasteaedadele</a>
+    <div class="nav-btns">
+      <a class="btn btn-try btn-sm" href="/proovi/">▶ Proovi</a>
+      <a class="btn btn-play btn-sm" href="https://play.google.com/store/apps/details?id=ee.krapsik.app">Laadi alla</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero lh">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">Lasteaiaõpetajale</span>
+        <h1>Krapsik <em>lasteaias</em></h1>
+        <p class="lead">Eestikeelne õppemäng, millega rühm saab koos mängida, tähti ja numbreid harjutada ning õue minna. Siit leiad tasuta töölehed, juhendi õpetajale ja materjalid lapsevanematele.</p>
+        <div class="cta">
+          <a class="btn btn-try" href="/toolehed/"><span><small>Tasuta · igale lapsele oma nimega</small><b>Töölehtede tegija</b></span></a>
+          <a class="btn btn-sec" href="juhend.html">📘 Juhend õpetajale</a>
+          <a class="btn btn-sec" href="/proovi/">▶ Proovi brauseris</a>
+        </div>
+      </div>
+      <img class="lh-pic" src="krapsik.png" alt="Krapsik">
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Mida Krapsik rühmale annab</h2>
+      <p class="sub">Krapsik on mäng ja õppimine. Dokumenteerimine jääb ELIIS-i, Krapsik seda ei tee.</p>
+      <div class="gives">
+        <div class="m"><div class="ico">👥</div><h4>Rühmamäng</h4><p>Õpetaja seade juhib mängu ja laste tahvelarvutid liituvad sama WiFi kaudu. Kogu rühm mängib koos.</p></div>
+        <div class="m"><div class="ico">✏️</div><h4>Koosta ise ülesanne</h4><p>Tee ülesandeid oma sõnade, tähtede ja numbritega, näiteks nädala teema järgi.</p></div>
+        <div class="m"><div class="ico">🌳</div><h4>Õue!</h4><p>60 õueülesannet aastaaja järgi. Krapsik saadab lapsed vaatlema, liikuma ja avastama.</p></div>
+        <div class="m"><div class="ico">🌙</div><h4>Unejutud</h4><p>16 rahulikku kuuldemängu vaikseks ajaks.</p></div>
+        <div class="m"><div class="ico">✍️</div><h4>Nagu koolis</h4><p>Tähti ja numbreid kirjutatakse nii, nagu Eesti koolis õpetatakse. Häälikud on värvitud nagu klassis.</p></div>
+        <div class="m"><div class="ico">🔒</div><h4>Turvaline</h4><p>Reklaame ei ole, internetti pole vaja ja lapse andmed jäävad seadmesse.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolehed" >
+    <div class="wrap tl">
+      <div>
+        <h2>🖨️ Tasuta töölehed</h2>
+        <p class="sub" style="margin-bottom:16px">Töölehtede tegija 2–7-aastastele: vali vanus, lisa laste nimed ja prindi igale lapsele oma lehed.</p>
+        <ul class="tl-list">
+          <li><b>28 töölehte:</b> tähed, häälikud, silbid, numbrid, loendamine, liitmine, kell, mustrid, labürindid, värvimine ja diplom</li>
+          <li><b>Igale vanusele oma lehed</b> – sõimest eelkoolini</li>
+          <li><b>Värviline või mustvalge.</b> Mustvalgel lehel saab pilte ise värvida.</li>
+          <li>Tähed ja numbrid on nagu Eesti koolis, rohelise alguspunktiga</li>
+          <li>🔒 Laste nimed jäävad sinu arvutisse</li>
+        </ul>
+        <a class="btn btn-try" href="/toolehed/"><span><small>Tasuta, ilma kontota</small><b>Ava töölehtede tegija</b></span></a>
+      </div>
+      <a href="/toolehed/"><img class="tl-img" src="/toolehed/tegija/eelvaade.jpg" alt="Krapsiku töölehtede tegija" loading="lazy"></a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>📚 Materjalid lasteaiale</h2>
+      <p class="sub">Kõik on vabalt allalaaditav. Prindi, saada edasi või jaga kolleegidega.</p>
+      <div class="mat">
+        <div class="m">
+          <div class="ico">📘</div>
+          <h4>Juhend õpetajale</h4>
+          <p>Kuidas Krapsikut rühmas kasutada: paigaldamine, rühmamäng mitme tahvliga, oma ülesanded nädala teema järgi, töölehed, liikumispaus, Õue! ja Unejutud. Lõpus on nõuanded.</p>
+          <div class="btns">
+            <a class="btn btn-sm btn-g" href="juhend.html">Ava juhend</a>
+            <a class="btn btn-sm btn-sec" href="juhend.pdf" download>⬇ PDF</a>
+          </div>
+        </div>
+        <div class="m">
+          <img class="thumb" src="krapsik_flaier.jpg" alt="Krapsiku flaier lapsevanematele" loading="lazy">
+          <h4>Flaier lapsevanematele</h4>
+          <p>Ühe lehega selgitus, mis Krapsik on ja kust seda saab. Prinditaval A4-l on rida „Soovitab:“, kuhu saab kirjutada rühma nime. Pilti saab saata ELIIS-is või e-kirjaga.</p>
+          <div class="btns">
+            <a class="btn btn-sm btn-g" href="krapsik_flaier.pdf" download>⬇ PDF printimiseks</a>
+            <a class="btn btn-sm btn-sec" href="krapsik_flaier.jpg" download>⬇ Pilt saatmiseks</a>
+          </div>
+        </div>
+        <div class="m">
+          <div class="ico">🖨️</div>
+          <h4>Töölehed</h4>
+          <p>Tähed, numbrid, loendamine, mustrid ja kujundid, kirjutatud nii, nagu Eesti koolis õpetatakse. Töölehtede tegijas valid vanuse, lisad laste nimed ja prindid igale lapsele oma lehed.</p>
+          <div class="btns">
+            <a class="btn btn-sm btn-g" href="/toolehed/">Ava töölehtede tegija</a>
+          </div>
+        </div>
+      </div>
+      <div class="msg">
+        <h4>✉️ Valmis sõnum lapsevanematele</h4>
+        <p>Muuda soovi korral ja saada ELIIS-is või e-kirjaga koos flaieri pildiga.</p>
+        <textarea id="sonum" aria-label="Sõnum lapsevanematele">Tere!
+
+Meie rühmas mängime vahel eestikeelset õppemängu Krapsik. Selles harjutatakse mängides tähti ja häälikuid, numbreid, kujundeid ja ümbritsevat maailma. Lisaks on seal õueülesanded aastaaja järgi ja rahulikud unejutud õhtuks. Kui soovite, saab laps samu mänge ka kodus mängida.
+
+Krapsik on Google Play poes (Android telefon ja tahvel): ühekordne ost 4,99 €, reklaame ega tellimust ei ole ja lapse andmed jäävad telefoni. Enne ostu saab Krapsikut proovida brauseris: https://krapsik.ee/proovi
+
+Lisainfo: https://krapsik.ee</textarea>
+        <div class="row">
+          <button class="btn btn-sm btn-g" onclick="kopeeri()">Kopeeri tekst</button>
+          <span id="kopeeritud">✓ Kopeeritud!</span>
+        </div>
+      </div>
+    </div>
+  
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="feature lasteaed">
+        <h3>Küsimused? Kirjuta meile</h3>
+        <p>Vastame hea meelega küsimustele Krapsiku kasutamise kohta rühmas.</p>
+        <div id="kontakt" class="kontakt">
+          <p>Meie e-posti aadress:<br><b>krapsik.eesti@gmail.com</b></p>
+          <div class="kbtns">
+            <button type="button" class="btn btn-sm" onclick="kopeeriAadress()">Kopeeri aadress</button>
+            <a class="btn btn-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=krapsik.eesti@gmail.com&amp;su=Krapsik%20lasteaiale" target="_blank" rel="noopener">Ava Gmailis</a>
+            <a class="btn btn-sm" href="mailto:krapsik.eesti@gmail.com?subject=Krapsik%20lasteaiale">Ava e-posti programmis</a>
+          </div>
+          <span id="aadressOk" class="ok">✓ Aadress kopeeritud</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    function kontakt(){var k=document.getElementById("kontakt");k.hidden=!k.hidden;}
+    function kopeeriAadress(){
+      var a="krapsik.eesti@gmail.com";
+      (navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).catch(function(){var t=document.createElement("textarea");t.value=a;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();});
+      var o=document.getElementById("aadressOk");o.style.display="block";setTimeout(function(){o.style.display="none";},2000);
+    }
+    function kopeeri(){
+      var t=document.getElementById('sonum');
+      (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){t.select();document.execCommand('copy');});
+      var k=document.getElementById('kopeeritud');k.style.display='inline';setTimeout(function(){k.style.display='none';},2000);
+    }
+  </script>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong style="color:#fff;font-size:18px">Krapsik</strong><br>
+      Eestikeelne õpirakendus lastele<br>
+      <a href="mailto:krapsik.eesti@gmail.com">krapsik.eesti@gmail.com</a>
+    </div>
+    <ul>
+      <li><a href="https://play.google.com/store/apps/details?id=ee.krapsik.app">Google Play</a></li>
+      <li><a href="https://youtube.com/@krapsik_eesti">YouTube</a></li>
+      <li><a href="https://www.facebook.com/share/194M7Nx35N/">Facebook</a></li>
+      <li><a href="/privaatsus.html">Privaatsuspoliitika</a></li>
+      <li style="font-size:13px;opacity:.75"><a href="/blounce/">Blounce – meie numbrimullide mäng</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
