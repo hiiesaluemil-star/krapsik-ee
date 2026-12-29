@@ -1125,6 +1125,65 @@ function sonakaardiLeht(o, r) {
   return [leht(o, 'Sõnakaardid', 'Lõika kaardid välja. Loe sõna ja vaata pilti.', k)];
 }
 
+// Sorteeri: kaks kasti, all väljalõigatavad pildid.
+const SORDID = [
+  { a: 'PUUVILJAD', b: 'KÖÖGIVILJAD', pa: ['oun', 'pirn', 'kirss', 'ploom', 'banaan', 'mustikas', 'maasikas', 'viinamari'], pb: ['porgand', 'tomat', 'kartul', 'kapsas', 'korvits', 'kurk'] },
+  { a: 'KODULOOMAD', b: 'METSLOOMAD', pa: ['kass', 'koer', 'lehm', 'siga', 'lammas', 'kana'], pb: ['janes', 'karu', 'rebane', 'siil'] },
+  { a: 'SÕIDUKID', b: 'LOOMAD', pa: ['auto', 'lennuk', 'buss', 'rong', 'laev', 'jalgratas', 'paasteauto', 'rakett'], pb: ['kass', 'koer', 'lehm', 'janes', 'karu', 'siil', 'kana', 'lammas'] },
+  { a: 'RIIDED', b: 'TOIT', pa: ['sokk', 'myts', 'lips', 'kindas', 'saabas', 'kiiver'], pb: ['muna', 'kukkel', 'tort', 'leib', 'piparkook', 'oun', 'banaan'] },
+  { a: 'TALV', b: 'SUVI', pa: ['lumehelves', 'lumememm', 'kelk', 'kindas', 'myts'], pb: ['jaatis', 'tulp', 'paike', 'rukkilill', 'maasikas', 'lill'] },
+  { a: 'LENDAB', b: 'EI LENDA', pa: ['lind', 'lennuk', 'rakett', 'liblikas', 'ohupall', 'mesilane', 'lepatriinu'], pb: ['koer', 'kass', 'auto', 'buss', 'siil', 'lehm', 'maja'] },
+  { a: 'SAAB SÜÜA', b: 'EI SAA SÜÜA', pa: ['oun', 'leib', 'banaan', 'porgand', 'muna', 'tort', 'kukkel'], pb: ['pall', 'auto', 'tool', 'sokk', 'pliiats', 'raamat', 'kell'] },
+];
+
+function sortLeht(o, r) {
+  const sordid = SORDID.map(s => ({ ...s, pa: s.pa.filter(k => PILDID[k]), pb: s.pb.filter(k => PILDID[k]) }));
+  const skoor = s => TEEMA ? [...s.pa, ...s.pb].filter(teemas).length : 0;
+  const rt = rng(hash('sort|' + o.seeme + '|' + o.vanus));
+  const omad = sordid.filter(s => skoor(s) >= 2).sort((x, y) => skoor(y) - skoor(x));
+  const jarg = [...omad, ...shuffle(rt, sordid.filter(s => !omad.includes(s)))];
+  let s = jarg[((o.lapseNr || 0) + (o.vahetus || 0)) % jarg.length];
+  if (r() < 0.5) s = { a: s.b, b: s.a, pa: s.pb, pb: s.pa };
+  const n = Math.min(o.vanus <= 3 ? 3 : o.vanus <= 5 ? 4 : 5, s.pa.length - 1, s.pb.length - 1);
+  // Esimene pilt läheb kasti päisesse näidiseks, ülejäänud lõigatakse välja.
+  const A = shuffle(r, s.pa), B = shuffle(r, s.pb.filter(k => !A.slice(0, n + 1).includes(k)));
+  const naideA = A[0], naideB = B[0];
+  const kaardid = shuffle(r, [...A.slice(1, n + 1), ...B.slice(1, n + 1)]);
+  const sona = o.vanus >= 6;
+  const w = n >= 5 ? 34 : 40, h = w;
+  const cols = Math.ceil(kaardid.length / 2), rows = 2;
+  const x0 = 105 - (cols * w) / 2, y0 = 272 - rows * h;
+  let k = '';
+  // Kastid
+  const ky = 56, kh = y0 - 12 - ky;
+  [[12, s.a, naideA, GREEN], [107, s.b, naideB, ORANGE]].forEach(([x, nimi, naide, varv]) => {
+    k += `<rect x="${x}" y="${ky}" width="91" height="${kh}" rx="5" fill="#fff" stroke="${varv}" stroke-width="1" class="cs"/>`;
+    k += `<g class="o">${pilt(naide, x + 4, ky + 3, 15)}</g>`;
+    k += tekst(nimi, x + 22, ky + 13, Math.min(6.4, 66 / (nimi.length * 0.66)), { bold: true, color: varv, cls: 'c' });
+    k += `<line x1="${x + 4}" y1="${ky + 21}" x2="${x + 87}" y2="${ky + 21}" stroke="${LIGHT}" stroke-width="0.4"/>`;
+    // Kleepimiskohad
+    const kc = 2, kr = Math.ceil(n / kc);
+    const sy = ky + 25 + (kh - 28 - kr * (h + 2)) / 2;
+    for (let i = 0; i < n; i++) {
+      const rr = Math.floor(i / kc), vii = rr === kr - 1 && n % kc ? 1 : kc;
+      const c = i % kc;
+      const sx = x + 45.5 - (vii * (w + 2)) / 2 + c * (w + 2) + 1;
+      k += `<rect x="${sx}" y="${sy + rr * (h + 2)}" width="${w}" height="${h}" rx="2" fill="none" stroke="${LIGHT}" stroke-width="0.5" stroke-dasharray="1.6 1.2"/>`;
+    }
+  });
+  // Väljalõigatavad kaardid
+  k += `<rect x="${x0}" y="${y0}" width="${cols * w}" height="${rows * h}" fill="#fff"/>`;
+  k += tekst('LÕIKA SIIT VÄLJA', 105, y0 - 4, 3.6, { anchor: 'middle', bold: true, color: GREY });
+  kaardid.forEach((p, i) => {
+    const x = x0 + (i % cols) * w, y = y0 + Math.floor(i / cols) * h;
+    const ps = h - (sona ? 12 : 8);
+    k += pilt(p, x + (w - ps) / 2, y + (sona ? 2.5 : 4), ps);
+    if (sona) { const t = PILDID[p].sona; k += tekst(t, x + w / 2, y + h - 3.6, Math.min(4.6, (w - 4) / (t.length * 0.62)), { anchor: 'middle', bold: true }); }
+  });
+  k += loikeJooned(x0, y0, cols, rows, w, h);
+  return [leht(o, 'Sorteeri', 'Lõika pildid välja ja kleebi õigesse kasti.', k)];
+}
+
 // --- Kataloog ----------------------------------------------------------------
 
 // vanus: [noorim, vanim]; 2 = sõim (2–3 a), 3 = 3–4 a, 4 = 4–5 a, 5 = 5–6 a, 6 = eelkool (6–7 a)
@@ -1163,6 +1222,7 @@ const TOOLEHED = [
   { id: 'joonista', nimi: 'Joonista ise', ryhm: 'Käeosavus ja värvimine', kirjeldus: 'Suur raam ja teema ülesanne', vanus: [2, 6], teha: joonistaLeht },
   { id: 'malu', nimi: 'Mälumäng', ryhm: 'Mängud (lõika välja)', kirjeldus: 'Paarikaardid väljalõikamiseks', vanus: [3, 6], teha: maluLeht },
   { id: 'bingo', nimi: 'Bingo', ryhm: 'Mängud (lõika välja)', kirjeldus: 'Igale lapsele oma bingokaart', vanus: [3, 6], teha: bingoLeht, alatiErinev: true },
+  { id: 'sort', nimi: 'Sorteeri', ryhm: 'Mängud (lõika välja)', kirjeldus: 'Lõika pildid välja ja kleebi õigesse rühma', vanus: [2, 6], teha: sortLeht },
   { id: 'sonakaardid', nimi: 'Sõnakaardid', ryhm: 'Mängud (lõika välja)', kirjeldus: 'Pilt ja sõna seinale või mänguks', vanus: [4, 6], teha: sonakaardiLeht },
   { id: 'kaart', nimi: 'Õnnitluskaart', ryhm: 'Kaardid ja tunnustus', kirjeldus: 'Tähtpäeva kaart värvimiseks', vanus: [2, 6], teha: kaardiLeht },
   { id: 'diplom', nimi: 'Diplom', ryhm: 'Kaardid ja tunnustus', kirjeldus: 'Lapse nimega diplom', vanus: [2, 6], teha: (o) => [diplomiLeht(o)], segatav: false },

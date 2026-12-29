@@ -162,7 +162,7 @@
   function teemaValitud() {
     const t = teemaById(s.teema), el = $('teemaValitud');
     if (!t) { el.innerHTML = ''; return; }
-    const soov = ['kaart', 'joonista', 'bingo', 'malu', 'varvipilt', 'tapid', 'loenda', 'sonakaardid']
+    const soov = ['kaart', 'joonista', 'bingo', 'malu', 'sort', 'varvipilt', 'tapid', 'loenda', 'sonakaardid']
       .map(id => TOOLEHED.find(x => x.id === id)).filter(x => x && sobib(x) && (x.id !== 'kaart' || t.tervitus));
     el.innerHTML = `<div class="tchip"><i>${t.ikoon}</i><b>${esc(t.nimi)}</b><button type="button" data-eemalda aria-label="Eemalda teema">✕</button></div>` +
       `<div class="tsoov">Sobivad lehed (vajuta, et lisada):</div><div class="tsoovid">${soov.map(x => `<button type="button" class="${s.lehed.includes(x.id) ? 'on' : ''}" data-leht="${x.id}">${s.lehed.includes(x.id) ? '✓ ' : '+ '}${esc(x.nimi)}</button>`).join('')}</div>`;

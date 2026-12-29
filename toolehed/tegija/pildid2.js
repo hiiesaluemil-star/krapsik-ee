@@ -347,14 +347,6 @@ const PILDI_INFO = {
 };
 
 // Sorteerimiseks: kaks rühma, mis on lapsele selged.
-const SORTEERI = [
-  { a: 'PUUVILJAD', b: 'KÖÖGIVILJAD', ka: 'puuvili', kb: 'koogivili' },
-  { a: 'KODULOOMAD', b: 'METSLOOMAD', ka: 'koduloom', kb: 'metsloom' },
-  { a: 'SÕIDUKID', b: 'LOOMAD', ka: 'soiduk', kb: ['koduloom', 'metsloom'] },
-  { a: 'RIIDED', b: 'TOIT', ka: 'riie', kb: ['toit', 'puuvili'] },
-  { a: 'TALV', b: 'SUVI', ka: 'talv', kb: 'suvi' },
-];
-
 // Loendamise ja teemade jaoks sobivad kõik pildid peale mõne erandi.
 for (const k of Object.keys(PILDI_INFO)) {
   if (!LOENDA.includes(k) && !['lumehelves', 'vikerkaar', 'redel', 'nool', 'uks', 'hammas', 'vihmavari'].includes(k)) LOENDA.push(k);
