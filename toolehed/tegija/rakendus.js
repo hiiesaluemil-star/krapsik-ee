@@ -4,7 +4,7 @@
   const VOTI = 'krapsik-toolehed-v1';
   const vaikimisi = {
     vanus: 5, mv: 0, lehed: null, tahed: ['A'], numbrid: [1], koopiad: 1,
-    nimiLehel: true, erinevad: false, mallu: false, jarjekord: 'laps', paber: 'a4', teema: '', diplom: 'on tubli õppija!', kuupaev: '', nimed: '',
+    nimiLehel: true, erinevad: false, mallu: false, jarjekord: 'laps', paber: 'a4', teema: '', diplom: 'on tubli õppija!', kuupaev: '', kpLehel: false, kpTekst: '', nimed: '',
   };
   let s;
   try { s = { ...vaikimisi, ...JSON.parse(localStorage.getItem(VOTI) || '{}') }; } catch (e) { s = { ...vaikimisi }; }
@@ -27,10 +27,16 @@
   function salvesta() {
     const kopia = { ...s };
     if (!s.mallu) kopia.nimed = '';
+    delete kopia.kpTekst; delete kopia.kpAlgne; // kuupäev on alati tänane
     try { localStorage.setItem(VOTI, JSON.stringify(kopia)); } catch (e) { /* privaatne aken */ }
   }
 
   // --- Menüü ---
+  $('lahtesta').onclick = () => {
+    if (!confirm('Kas kustutada kõik valikud (vanus, teema, laste nimed, lehed) ja alustada otsast?')) return;
+    try { localStorage.removeItem(VOTI); } catch (e) { /* privaatne aken */ }
+    location.href = location.pathname;
+  };
   const vanus = $('vanus');
   for (const [v, nimi] of Object.entries(VANUSED)) {
     const b = document.createElement('button');
@@ -73,10 +79,19 @@
 
   $('nimed').value = s.nimed;
   $('koopiad').value = s.koopiad;
-  for (const id of ['nimiLehel', 'erinevad', 'mallu']) {
+  for (const id of ['nimiLehel', 'erinevad', 'mallu', 'kpLehel']) {
     $(id).checked = !!s[id];
-    $(id).onchange = () => { s[id] = $(id).checked; uuenda(); };
+    $(id).onchange = () => { s[id] = $(id).checked; kpNahtav(); uuenda(); };
   }
+  // Kuupäev päises: vaikimisi tänane, tühjaks jättes tuleb joon käsitsi kirjutamiseks.
+  const tanaTekst = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear(); };
+  function kpNahtav() {
+    $('kpRida').hidden = !s.kpLehel;
+    if (s.kpLehel && !s.kpAlgne) { s.kpTekst = tanaTekst(); s.kpAlgne = true; }
+    $('kpTekst').value = s.kpTekst;
+  }
+  kpNahtav();
+  $('kpTekst').oninput = () => { s.kpTekst = $('kpTekst').value; hiljem(); };
   let viivitus;
   const hiljem = () => { clearTimeout(viivitus); viivitus = setTimeout(uuenda, 300); };
   $('nimed').oninput = () => { s.nimed = $('nimed').value; hiljem(); };

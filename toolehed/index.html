@@ -9,7 +9,7 @@
 <meta property="og:description" content="Vali vanus, lisa laste nimed ja prindi igale lapsele oma töölehed. Värviline või mustvalge. Tasuta.">
 <meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
 <link rel="icon" href="tegija/ikoon.png">
-<link rel="stylesheet" href="tegija/stiil.css?v=1798585107">
+<link rel="stylesheet" href="tegija/stiil.css?v=1798586416">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -24,7 +24,7 @@
 <div class="wrap">
   <aside class="panel" aria-label="Valikud">
     <div class="step">
-      <h2><span class="n">1</span>Vanuserühm</h2>
+      <h2><span class="n">1</span>Vanuserühm<button type="button" id="lahtesta" class="lahtesta" title="Kustuta kõik valikud ja alusta otsast">↺ Alusta otsast</button></h2>
       <div class="seg" id="vanus"></div>
       <p class="hint">Iga vanuse jaoks on oma töölehed ja raskus.</p>
     </div>
@@ -45,6 +45,8 @@
       <textarea id="nimed" placeholder="Laste nimed, üks nimi reale&#10;Mia&#10;Karl&#10;Sofia"></textarea>
       <div class="inline" id="koopiadRida">Nimedeta: <input type="number" id="koopiad" min="1" max="40" value="1"> koopiat igast lehest</div>
       <label class="row"><input type="checkbox" id="nimiLehel" checked> Kirjuta lapse nimi iga lehe päisesse</label>
+      <label class="row"><input type="checkbox" id="kpLehel"> Lisa kuupäev iga lehe päisesse</label>
+      <div class="inline" id="kpRida" hidden>Kuupäev <input type="text" id="kpTekst" placeholder="tühi = käsitsi" style="width:170px"></div>
       <label class="row"><input type="checkbox" id="erinevad"> Igale lapsele veidi erinevad ülesanded</label>
       <label class="row"><input type="checkbox" id="mallu"> Jäta nimed meelde selles arvutis</label>
       <p class="hint">🔒 Nimed jäävad sinu arvutisse. Neid ei saadeta kuhugi.</p>
@@ -115,12 +117,12 @@
   </section>
 </div>
 
-<script src="tegija/jooned.js?v=1798585107"></script>
-<script src="tegija/pildid.js?v=1798585107"></script>
-<script src="tegija/pildid2.js?v=1798585107"></script>
-<script src="tegija/teemad.js?v=1798585107"></script>
-<script src="tegija/lehed.js?v=1798585107"></script>
-<script src="tegija/rakendus.js?v=1798585107"></script>
+<script src="tegija/jooned.js?v=1798586416"></script>
+<script src="tegija/pildid.js?v=1798586416"></script>
+<script src="tegija/pildid2.js?v=1798586416"></script>
+<script src="tegija/teemad.js?v=1798586416"></script>
+<script src="tegija/lehed.js?v=1798586416"></script>
+<script src="tegija/rakendus.js?v=1798586416"></script>
 <!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

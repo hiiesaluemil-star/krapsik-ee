@@ -391,5 +391,5 @@ const PILDI_INFO = {
 // Sorteerimiseks: kaks rühma, mis on lapsele selged.
 // Loendamise ja teemade jaoks sobivad kõik pildid peale mõne erandi.
 for (const k of Object.keys(PILDI_INFO)) {
-  if (!LOENDA.includes(k) && !['lumehelves', 'vikerkaar', 'redel', 'nool', 'uks', 'hammas', 'vihmavari'].includes(k)) LOENDA.push(k);
+  if (!LOENDA.includes(k) && !['lumehelves', 'vikerkaar', 'redel', 'nool', 'uks', 'hammas', 'vihmavari', 'eesti'].includes(k)) LOENDA.push(k);
 }

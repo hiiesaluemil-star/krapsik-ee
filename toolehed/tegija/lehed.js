@@ -1,4 +1,6 @@
 // Krapsiku töölehtede tegija: iga tööleht on üks A4 SVG (mm-ühikutes).
+// Number 3: kaks ümarat kaart, mis kohtuvad keskel (äpi andmetes algas alumine kaar sirge jupiga).
+JOONED['3'] = [[[0.33,0.27],[0.343,0.25],[0.356,0.234],[0.371,0.22],[0.387,0.208],[0.404,0.199],[0.421,0.192],[0.44,0.186],[0.459,0.183],[0.479,0.181],[0.5,0.18],[0.529,0.182],[0.556,0.188],[0.581,0.197],[0.603,0.21],[0.622,0.225],[0.638,0.243],[0.65,0.262],[0.659,0.284],[0.664,0.306],[0.665,0.33],[0.661,0.359],[0.651,0.385],[0.638,0.408],[0.62,0.428],[0.599,0.446],[0.576,0.46],[0.551,0.472],[0.524,0.481],[0.497,0.487],[0.47,0.49],[0.513,0.492],[0.55,0.498],[0.584,0.508],[0.612,0.52],[0.636,0.536],[0.656,0.555],[0.671,0.576],[0.682,0.599],[0.688,0.624],[0.69,0.65],[0.686,0.682],[0.676,0.711],[0.659,0.737],[0.638,0.76],[0.614,0.779],[0.586,0.795],[0.557,0.807],[0.527,0.814],[0.498,0.817],[0.47,0.815],[0.436,0.808],[0.411,0.798],[0.39,0.785]]];
 // Kõik käib brauseris – nimesid ei saadeta kuhugi.
 
 const INK = '#263633', GREEN = '#47766F', GREY = '#9AA5A0', LIGHT = '#D5DBD8';
@@ -151,6 +153,7 @@ function leht(o, pealkiri, ulesanne, keha) {
   ${(() => { const p = 'KRAPSIKU TÖÖLEHT' + (TEEMA ? ' · ' + (TEEMA.lyhi || TEEMA.nimi).toLocaleUpperCase('et') : ''); return tekst(p, 38, 19.5, Math.min(3.4, 84 / (p.length * 0.82)), { bold: true, color: GREEN, cls: 'c', spacing: p.length > 26 ? 0.25 : 0.6 }); })()}
   ${tekst(pealkiri.toLocaleUpperCase('et'), 38, 30, peaS, { bold: true })}
   ${tekst('NIMI', 129, 17.2, 2.8, { bold: true, color: GREEN, cls: 'c', spacing: 0.4 })}
+  ${o.kpLehel ? (o.kpTekst ? tekst('KUUPÄEV', 174, 17.2, 2.8, { bold: true, color: GREEN, cls: 'c', spacing: 0.4, anchor: 'end' }) + tekst(o.kpTekst, 196, 17.4, 3.4, { bold: true, anchor: 'end' }) : tekst('KUUPÄEV', 148, 17.2, 2.8, { bold: true, color: GREEN, cls: 'c', spacing: 0.4 }) + `<line x1="164" y1="17.6" x2="196" y2="17.6" stroke="${GREY}" stroke-width="0.35"/>`) : ''}
   <rect x="128" y="19" width="68" height="13" rx="2.5" fill="#fff" stroke="${LIGHT}" stroke-width="0.4"/>
   ${nimi ? nimeTekst(nimi, 131, 28.6, 62) : ''}
   <rect class="hdr" x="10" y="39" width="190" height="10" rx="3" fill="${SOFT}"/>

@@ -43,6 +43,8 @@ svg.leht text { font-family: 'KK', sans-serif; font-feature-settings: "cv04" 1, 
 .step { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .step:last-child { border-bottom: 0; }
 .step h2 { font-size: 17px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+.lahtesta { margin-left: auto; font: inherit; font-size: 13px; font-weight: 600; color: var(--green); background: #fff; border: 1px solid #cfdcd6; border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+.lahtesta:hover { background: #eef5f1; }
 .step h2 .n { background: var(--green); color: #fff; width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 14px; flex: none; }
 .hint { font-size: 13.5px; color: var(--grey); margin: 6px 0 0; line-height: 1.35; }
 
