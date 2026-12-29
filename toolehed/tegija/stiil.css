@@ -82,7 +82,7 @@ label.row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(
 #lehed figure svg { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 10px rgba(38,54,51,.14); }
 #lehed figcaption { font-size: 13px; color: var(--grey); margin-top: 5px; text-align: center; }
 #lehed figure.paar { grid-column: span 2; }
-#lehed .pool { position: relative; display: flex; background: #fff; border-radius: 6px; box-shadow: 0 2px 10px rgba(38,54,51,.14); overflow: hidden; }
+#lehed .pool { position: relative; display: flex; background: #fff; border-radius: 6px; box-shadow: 0 2px 10px rgba(38,54,51,.14); }
 #lehed .pool .lk, #lehed .pool .tyhi { width: 50%; flex: 0 0 50%; }
 #lehed .pool svg { border-radius: 0; box-shadow: none; }
 #lehed .lk { position: relative; }
@@ -91,11 +91,11 @@ label.row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(
 .vali button { font: inherit; border: 0; cursor: pointer; border-radius: 999px; display: grid; place-items: center; }
 .vali .nool { width: 28px; height: 28px; background: #EEF3F1; color: var(--ink, #263633); font-size: 12px; }
 .vali .nool:hover { background: #DDE9E5; }
-.vali .logo { position: relative; width: 40px; height: 40px; background: var(--orange); box-shadow: 0 2px 0 #B9683A; padding: 0; }
-.vali .logo:hover { filter: brightness(1.06); }
-.vali .logo:active { transform: translateY(1px); box-shadow: none; }
-.vali .logo img { width: 27px; height: 27px; }
-.vali .logo span { position: absolute; right: -4px; bottom: -4px; font-size: 13px; background: #fff; border-radius: 999px; width: 19px; height: 19px; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.lk > .logo { position: absolute; top: -12px; right: -12px; z-index: 2; border: 0; cursor: pointer; border-radius: 999px; display: grid; place-items: center; width: 46px; height: 46px; background: var(--orange); box-shadow: 0 2px 0 #B9683A; padding: 0; }
+.lk > .logo:hover { filter: brightness(1.06); }
+.lk > .logo:active { transform: translateY(1px); box-shadow: none; }
+.lk > .logo img { width: 30px; height: 30px; }
+.lk > .logo span { position: absolute; right: -4px; bottom: -4px; font-size: 13px; background: #fff; border-radius: 999px; width: 19px; height: 19px; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .vali .nr { font-size: 12px; font-weight: 700; color: var(--grey); min-width: 34px; text-align: center; }
 #lehed .pool::after { content: '✂'; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed #8a9a96; color: #8a9a96; font-size: 11px; line-height: 1; padding-top: 4px; padding-left: 2px; }
 @media (max-width: 700px) { #lehed figure.paar { grid-column: auto; } }
@@ -116,7 +116,7 @@ label.row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(
   #lehed figure:last-child { break-after: auto; page-break-after: auto; }
   #lehed figure svg { width: 210mm; height: 296.5mm; border-radius: 0; box-shadow: none; }
   #lehed .pool { width: 297mm; height: 209.5mm; border-radius: 0; box-shadow: none; }
-  .vali { display: none !important; }
+  .vali, .lk > .logo { display: none !important; }
   #lehed .pool .lk, #lehed .pool .tyhi { width: 148.5mm; height: 209.5mm; flex: 0 0 148.5mm; }
   #lehed .pool svg { width: 148.5mm; height: 209.5mm; }
   #lehed .pool::after { font-size: 9pt; color: #9aa; border-left: 0.3mm dashed #9aa; }
