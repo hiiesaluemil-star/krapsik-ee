@@ -148,7 +148,7 @@
       el.innerHTML = '<div class="empty">Vali vasakult vähemalt üks tööleht.</div>';
     } else {
       const pealdis = l => esc(l.leht) + (l.laps ? ' · ' + esc(l.laps) : '');
-      const kast = l => `<div class="lk">${l.svg}${l.segatav ? `<button class="logo" data-k="${esc(l.k)}" data-d="1" title="Vaheta – tuleb uus samasugune leht" aria-label="Vaheta leht"><img src="tegija/ikoon.png" alt=""><span>🔀</span></button><div class="vali"><button class="nool" data-k="${esc(l.k)}" data-d="-1" title="Eelmine variant" aria-label="Eelmine variant">◀</button><span class="nr">${l.v + 1}/${VARIANTE}</span><button class="nool" data-k="${esc(l.k)}" data-d="1" title="Järgmine variant" aria-label="Järgmine variant">▶</button></div>` : ''}</div>`;
+      const kast = l => `<div class="lk">${l.svg}${l.segatav ? `<div class="vali"><button class="nool" data-k="${esc(l.k)}" data-d="-1" title="Eelmine variant" aria-label="Eelmine variant">◀</button><span class="nr">${l.v + 1}/${VARIANTE}</span><button class="nool" data-k="${esc(l.k)}" data-d="1" title="Järgmine variant" aria-label="Järgmine variant">▶</button></div>` : ''}</div>`;
       if (pool) {
         let html = '';
         for (let i = 0; i < lehed.length; i += 2) {
