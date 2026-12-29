@@ -757,25 +757,145 @@ function sudamePunktid(n) {
   return p;
 }
 const TAPIPILDID = {
-  maja: { sona: 'MAJA', p: [[20, 90], [20, 65], [20, 45], [35, 30], [50, 15], [65, 30], [80, 45], [80, 65], [80, 90], [50, 90]] },
-  taht: { sona: 'TÄHT', p: tahtKuju(50, 54, 46, 19).split(' ').map(s => s.split(',').map(Number)) },
-  kala: { sona: 'KALA', p: [[8, 50], [22, 36], [42, 28], [62, 31], [76, 43], [94, 28], [94, 72], [76, 57], [62, 69], [42, 72], [22, 64]] },
-  kuusk: { sona: 'KUUSK', p: [[50, 6], [71, 36], [61, 36], [80, 60], [66, 60], [87, 85], [55, 85], [55, 95], [45, 95], [45, 85], [13, 85], [34, 60], [20, 60], [39, 36], [29, 36]] },
-  syda: { sona: 'SÜDA', p: sudamePunktid(16) },
+  maja: { sona: 'MAJA', teemad: ['kodu'], p: [[10, 95], [10, 50], [50, 12], [66, 27], [66, 14], [78, 14], [78, 38], [90, 50], [90, 95]],
+    d: '<rect x="42" y="68" width="16" height="27"/><rect x="18" y="58" width="15" height="14"/><path d="M25.5 58v14M18 65h15"/><rect x="67" y="58" width="15" height="14"/><path d="M74.5 58v14M67 65h15"/>' },
+  taht: { sona: 'TÄHT', teemad: ['joulud', 'kosmos'], p: tahtKuju(50, 54, 46, 19).split(' ').map(s => s.split(',').map(Number)),
+    d: '<circle cx="43" cy="52" r="2.4" fill="#263633"/><circle cx="57" cy="52" r="2.4" fill="#263633"/><path d="M43 61Q50 67 57 61"/>' },
+  kala: { sona: 'KALA', teemad: ['meri'], p: [[8, 50], [22, 36], [42, 28], [62, 31], [76, 43], [94, 28], [94, 72], [76, 57], [62, 69], [42, 72], [22, 64]],
+    d: '<circle cx="26" cy="46" r="3" fill="#263633"/><path d="M40 36Q47 50 40 64M50 46Q58 40 64 48Q58 54 50 52"/>' },
+  kuusk: { sona: 'KUUSK', teemad: ['joulud', 'mets'], p: [[50, 6], [71, 36], [61, 36], [80, 60], [66, 60], [87, 85], [55, 85], [55, 95], [45, 95], [45, 85], [13, 85], [34, 60], [20, 60], [39, 36], [29, 36]],
+    d: '<circle cx="50" cy="30" r="3.5"/><circle cx="42" cy="52" r="3.5"/><circle cx="60" cy="50" r="3.5"/><circle cx="36" cy="76" r="3.5"/><circle cx="54" cy="72" r="3.5"/><circle cx="70" cy="78" r="3.5"/>' },
+  syda: { sona: 'SÜDA', teemad: ['emadepaev', 'sobrapaev'], f: sudamePunktid,
+    d: '<path d="M34 34Q38 26 46 28"/>' },
+  laev: { sona: 'LAEV', teemad: ['meri', 'transport'], p: [[46, 6], [46, 62], [6, 62], [22, 86], [78, 86], [94, 62], [54, 62], [54, 56], [86, 56], [54, 6]],
+    d: '<circle cx="34" cy="73" r="4"/><circle cx="50" cy="73" r="4"/><circle cx="66" cy="73" r="4"/><path d="M4 96Q14 90 24 96T44 96T64 96T84 96T100 96"/>' },
+  rakett: { sona: 'RAKETT', teemad: ['kosmos'], p: [[50, 4], [64, 22], [66, 62], [80, 82], [64, 77], [60, 88], [40, 88], [36, 77], [20, 82], [34, 62], [36, 22]],
+    d: '<circle cx="50" cy="40" r="8"/><circle cx="50" cy="40" r="4.5"/><path d="M44 92L50 100L56 92"/>' },
+  auto: { sona: 'AUTO', teemad: ['liiklus', 'transport'], p: [[6, 72], [6, 52], [24, 48], [36, 30], [68, 30], [82, 48], [94, 52], [94, 72]],
+    d: '<path d="M39 35L31 48H50V35ZM55 35V48H76L66 35Z"/><circle cx="26" cy="74" r="10" fill="#fff"/><circle cx="26" cy="74" r="4"/><circle cx="74" cy="74" r="10" fill="#fff"/><circle cx="74" cy="74" r="4"/><circle cx="90" cy="58" r="2.5"/>' },
+  kass: { sona: 'KASS', teemad: ['koduloomad'], p: [[50, 92], [24, 85], [12, 62], [14, 34], [18, 8], [38, 24], [62, 24], [82, 8], [86, 34], [88, 62], [76, 85]],
+    d: '<ellipse cx="36" cy="48" rx="4" ry="5.5" fill="#263633"/><ellipse cx="64" cy="48" rx="4" ry="5.5" fill="#263633"/><path d="M46 60L54 60L50 65Z" fill="#263633"/><path d="M50 65Q44 72 40 68M50 65Q56 72 60 68M40 62L20 58M40 66L20 68M60 62L80 58M60 66L80 68"/>' },
+  liblikas: { sona: 'LIBLIKAS', teemad: ['putukad', 'kevad'], p: [[50, 30], [70, 10], [92, 16], [90, 40], [70, 50], [86, 70], [78, 90], [56, 80], [50, 62], [44, 80], [22, 90], [14, 70], [30, 50], [10, 40], [8, 16], [30, 10]],
+    d: '<ellipse cx="50" cy="52" rx="4" ry="22" fill="#fff"/><path d="M48 31Q42 16 36 12M52 31Q58 16 64 12"/><circle cx="28" cy="28" r="6"/><circle cx="72" cy="28" r="6"/><circle cx="30" cy="72" r="4.5"/><circle cx="70" cy="72" r="4.5"/>' },
+  seen: { sona: 'SEEN', teemad: ['mets', 'sugis'], p: [[8, 52], [18, 26], [50, 10], [82, 26], [92, 52], [62, 52], [64, 90], [36, 90], [38, 52]],
+    d: '<circle cx="32" cy="34" r="5"/><circle cx="54" cy="24" r="4"/><circle cx="70" cy="40" r="4.5"/><circle cx="46" cy="42" r="3"/>' },
+  paike: { sona: 'PÄIKE', teemad: ['ilm', 'suvi'], p: tahtKuju(50, 50, 47, 30, 10).split(' ').map(s => s.split(',').map(Number)),
+    d: '<circle cx="50" cy="50" r="22"/><circle cx="42" cy="45" r="2.6" fill="#263633"/><circle cx="58" cy="45" r="2.6" fill="#263633"/><path d="M40 56Q50 65 60 56"/>' },
+  kuu: { sona: 'KUU', teemad: ['kosmos', 'oo'], f: kuuPunktid, otsad: true,
+    d: '<path d="M22 46Q27 50 32 46M24 62Q30 66 36 62"/><polygon points="' + tahtKuju(86, 24, 7, 3) + '"/><polygon points="' + tahtKuju(90, 74, 5, 2.2) + '"/>' },
+  janes: { sona: 'JÄNES', teemad: ['metsloomad', 'lihavotted'], p: [[50, 94], [26, 88], [18, 66], [26, 48], [28, 10], [42, 6], [44, 42], [56, 42], [58, 6], [72, 10], [74, 48], [82, 66], [74, 88]],
+    d: '<path d="M34 14L37 42M66 14L63 42"/><circle cx="39" cy="62" r="3" fill="#263633"/><circle cx="61" cy="62" r="3" fill="#263633"/><ellipse cx="50" cy="72" rx="4" ry="3" fill="#263633"/><path d="M50 75V80M44 82Q50 86 56 82M42 74L28 72M42 77L28 80M58 74L72 72M58 77L72 80"/>' },
+  puu: { sona: 'PUU', teemad: ['mets', 'sugis'], p: [[44, 94], [44, 66], [22, 66], [10, 52], [14, 34], [28, 20], [44, 10], [62, 12], [78, 22], [90, 38], [88, 56], [76, 66], [56, 66], [56, 94]],
+    d: '<circle cx="30" cy="42" r="5"/><circle cx="58" cy="28" r="5"/><circle cx="72" cy="48" r="5"/><circle cx="44" cy="54" r="5"/><path d="M50 94V74M50 80L58 72"/>' },
+  jaatis: { sona: 'JÄÄTIS', teemad: ['suvi'], p: [[50, 96], [30, 50], [22, 48], [16, 36], [24, 22], [38, 20], [44, 8], [58, 6], [66, 18], [80, 24], [84, 38], [76, 48], [70, 50]],
+    d: '<path d="M36 60L54 78M47 54L60 67M64 60L46 78M53 54L40 67"/><circle cx="40" cy="36" r="2"/><circle cx="60" cy="30" r="2"/><circle cx="54" cy="16" r="2"/>' },
+  vihmavari: { sona: 'VIHMAVARI', teemad: ['ilm', 'sugis'], p: [[6, 50], [14, 28], [32, 12], [50, 8], [68, 12], [86, 28], [94, 50], [82, 44], [72, 50], [62, 44], [53, 50], [53, 84], [46, 92], [36, 88], [40, 83], [47, 84], [47, 50], [38, 44], [28, 50], [18, 44]],
+    d: '<path d="M50 8Q36 26 28 50M50 8Q64 26 72 50M50 8V50"/>' },
+  lennuk: { sona: 'LENNUK', teemad: ['transport'], p: [[50, 4], [56, 14], [56, 38], [94, 56], [94, 64], [56, 56], [56, 80], [68, 90], [68, 96], [50, 92], [32, 96], [32, 90], [44, 80], [44, 56], [6, 64], [6, 56], [44, 38], [44, 14]],
+    d: '<circle cx="50" cy="22" r="2.5"/><circle cx="50" cy="32" r="2.5"/><circle cx="50" cy="42" r="2.5"/><circle cx="50" cy="52" r="2.5"/>' },
+  tulp: { sona: 'TULP', teemad: ['emadepaev', 'kevad'], p: [[26, 14], [38, 26], [50, 10], [62, 26], [74, 14], [76, 40], [66, 56], [54, 60], [54, 94], [46, 94], [46, 60], [34, 56], [24, 40]],
+    d: '<path d="M46 86Q28 84 22 66Q40 68 46 80M54 80Q66 66 80 70Q74 84 54 88"/><path d="M38 28Q42 44 50 56M62 28Q58 44 50 56"/>' },
+  kink: { sona: 'KINK', teemad: ['joulud', 'sunnipaev'], p: [[14, 92], [14, 40], [30, 40], [22, 28], [26, 16], [40, 18], [50, 34], [60, 18], [74, 16], [78, 28], [70, 40], [86, 40], [86, 92]],
+    d: '<path d="M44 40V92M56 40V92M14 56H86"/><circle cx="50" cy="38" r="4"/>' },
+  muna: { sona: 'MUNA', teemad: ['lihavotted', 'kevad'], f: n => [...Array(n)].map((_, i) => { const a = -Math.PI / 2 + (i / n) * Math.PI * 2; return [50 + 36 * Math.cos(a) * (0.84 + 0.16 * Math.sin(a)), 52 + 44 * Math.sin(a)]; }),
+    d: '<path d="M18 50L26 42L34 50L42 42L50 50L58 42L66 50L74 42L82 50"/><path d="M20 66Q30 60 40 66T60 66T80 66"/><circle cx="40" cy="28" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="50" cy="80" r="3"/>' },
 };
-function tapiLeht(o, r) {
-  const sobivad = o.vanus <= 5 ? ['maja', 'taht', 'kala'] : ['kala', 'kuusk', 'syda', 'taht'];
-  const nimi = pick(r, sobivad), kuju = TAPIPILDID[nimi];
-  const s = 1.7, x0 = 20, y0 = 60;
-  const kx = kuju.p.reduce((a, p) => a + p[0], 0) / kuju.p.length, ky = kuju.p.reduce((a, p) => a + p[1], 0) / kuju.p.length;
-  let k = `<polyline points="${kuju.p.slice(0, 2).map(([x, y]) => `${x0 + x * s},${y0 + y * s}`).join(' ')}" fill="none" stroke="${GREY}" stroke-width="0.6" stroke-dasharray="1.4 1.4"/>`;
-  kuju.p.forEach(([x, y], i) => {
-    const px = x0 + x * s, py = y0 + y * s;
-    k += `<circle cx="${px}" cy="${py}" r="1.9" fill="${i === 0 ? START : INK}" class="${i === 0 ? 'start' : ''}"/>`;
-    let vx = x - kx, vy = y - ky; const l = Math.hypot(vx, vy) || 1; vx /= l; vy /= l;
-    k += tekst(String(i + 1), px + vx * 5.5, py + vy * 5.5 + 1.6, 4.6, { anchor: 'middle', bold: true });
+function kuuPunktid(n) {
+  // Sirp: välimine kaar vasakult ringi, sisemine kaar tagasi.
+  const no = Math.max(4, Math.round(n * 0.6)), ni = n - no, p = [];
+  for (let i = 0; i < no; i++) { const a = (-70 - (220 * i) / (no - 1)) * Math.PI / 180; p.push([50 + 42 * Math.cos(a), 50 + 42 * Math.sin(a)]); }
+  const a0 = 100.9, a1 = 259.1;
+  for (let i = 1; i <= ni; i++) { const a = (a0 + ((a1 - a0) * i) / (ni + 1)) * Math.PI / 180; p.push([72 + 40.2 * Math.cos(a), 50 + 40.2 * Math.sin(a)]); }
+  return p;
+}
+// Mitu numbrit lehel: [vähim, suurim] vanuse järgi.
+const TAPI_ARV = { 2: [6, 8], 3: [8, 10], 4: [10, 14], 5: [14, 20], 6: [20, 30] };
+function tapiPunktid(kuju, n) {
+  if (kuju.f) {
+    if (kuju.otsad) return kuju.f(n);
+    const tihe = kuju.f(n * 24), m = tihe.length, d = [0];
+    for (let i = 1; i <= m; i++) d.push(d[i - 1] + Math.hypot(tihe[i % m][0] - tihe[i - 1][0], tihe[i % m][1] - tihe[i - 1][1]));
+    const p = [];
+    for (let k = 0, j = 0; k < n; k++) {
+      const siht = (d[m] * k) / n;
+      while (d[j + 1] < siht) j++;
+      const t = (siht - d[j]) / (d[j + 1] - d[j] || 1), a = tihe[j], b = tihe[(j + 1) % m];
+      p.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+    }
+    return p;
+  }
+  const v = kuju.p, m = v.length, L = v.map((a, i) => Math.hypot(v[(i + 1) % m][0] - a[0], v[(i + 1) % m][1] - a[1]));
+  const kokku = L.reduce((a, b) => a + b, 0), lisa = Math.max(0, n - m);
+  const k = L.map(l => (lisa * l) / kokku), t = k.map(Math.floor);
+  let jaak = lisa - t.reduce((a, b) => a + b, 0);
+  k.map((x, i) => [x - t[i], i]).sort((a, b) => b[0] - a[0]).slice(0, jaak).forEach(([, i]) => t[i]++);
+  const p = [];
+  v.forEach((a, i) => {
+    const b = v[(i + 1) % m];
+    p.push(a);
+    for (let j = 1; j <= t[i]; j++) p.push([a[0] + ((b[0] - a[0]) * j) / (t[i] + 1), a[1] + ((b[1] - a[1]) * j) / (t[i] + 1)]);
   });
-  return [leht(o, 'Ühenda täpid', 'Ühenda täpid järjest: 1, 2, 3 … Mis pilt tuli? Värvi see.', k)];
+  return p;
+}
+function sees(p, x, y) {
+  let s = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [xi, yi] = p[i], [xj, yj] = p[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) s = !s;
+  }
+  return s;
+}
+function loiguKaugus(px, py, [ax, ay], [bx, by]) {
+  const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l));
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
+function tapiLeht(o, r) {
+  const [lo, hi] = TAPI_ARV[o.vanus] || TAPI_ARV[6];
+  const sobivad = Object.keys(TAPIPILDID).filter(k => !TAPIPILDID[k].p || TAPIPILDID[k].p.length <= hi);
+  const jarg = shuffle(rng(hash('tapid|' + o.seeme + '|' + o.vanus)), sobivad);
+  const nimi = jarg[(o.lapseNr || 0) % jarg.length], kuju = TAPIPILDID[nimi];
+  const n = Math.max(kuju.p ? kuju.p.length : 12, lo + Math.floor(r() * (hi - lo + 1)));
+  let pts = tapiPunktid(kuju, n);
+  // Alguspunkt on alati mõni nurk; pilt võib olla peegelpildis.
+  const algus = kuju.p ? pts.indexOf(pick(r, kuju.p)) : Math.floor(r() * pts.length);
+  pts = [...pts.slice(algus), ...pts.slice(0, algus)];
+  const peegel = r() < 0.5 && nimi !== 'taht';
+  const s = 1.72, x0 = 19, y0 = 58;
+  const P = pts.map(([x, y]) => [x0 + (peegel ? 100 - x : x) * s, y0 + y * s]);
+  const suur = o.vanus <= 4, rr = suur ? 2.3 : 1.8, fs = suur ? 6 : P.length > 19 ? 4.3 : 4.8;
+  const tr = peegel ? `translate(${x0 + 100 * s} ${y0}) scale(${-s} ${s})` : `translate(${x0} ${y0}) scale(${s})`;
+  let k = `<g transform="${tr}" fill="none" stroke="${INK}" stroke-width="${0.45 / s}" stroke-linecap="round" stroke-linejoin="round">${kuju.d || ''}</g>`;
+  k += `<line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[1][0]}" y2="${P[1][1]}" stroke="${GREY}" stroke-width="0.6" stroke-dasharray="1.4 1.4"/>`;
+  const sildid = [];
+  P.forEach(([px, py], i) => {
+    const a = P[(i - 1 + P.length) % P.length], b = P[(i + 1) % P.length];
+    let u1x = a[0] - px, u1y = a[1] - py, u2x = b[0] - px, u2y = b[1] - py;
+    const l1 = Math.hypot(u1x, u1y) || 1, l2 = Math.hypot(u2x, u2y) || 1;
+    let bx = -(u1x / l1 + u2x / l2), by = -(u1y / l1 + u2y / l2);
+    if (Math.hypot(bx, by) < 0.2) { bx = (b[1] - a[1]); by = -(b[0] - a[0]); }
+    const bl = Math.hypot(bx, by) || 1; bx /= bl; by /= bl;
+    if (sees(P, px + bx * 1.5, py + by * 1.5)) { bx = -bx; by = -by; }
+    const base = Math.atan2(by, bx), w = String(i + 1).length * fs * 0.32 + 1.2;
+    let koht = null;
+    for (const d of [fs * 0.95, fs * 1.25, fs * 1.6]) {
+      for (const da of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, Math.PI]) {
+        const cx = px + Math.cos(base + da) * d, cy = py + Math.sin(base + da) * d;
+        const ok = P.every(([qx, qy]) => Math.hypot(qx - cx, qy - cy) > w + rr * 0.5)
+          && P.every((q, j) => loiguKaugus(cx, cy, q, P[(j + 1) % P.length]) > fs * 0.5)
+          && sildid.every(([sx, sy, sw]) => Math.abs(sx - cx) > sw + w || Math.abs(sy - cy) > fs * 0.95)
+          && cx > 8 && cx < 202 && cy > 54 && cy < 272;
+        if (ok) { koht = [cx, cy]; break; }
+      }
+      if (koht) break;
+    }
+    if (!koht) koht = [px + Math.cos(base) * fs, py + Math.sin(base) * fs];
+    sildid.push([koht[0], koht[1], w]);
+    k += `<circle cx="${px}" cy="${py}" r="${i === 0 ? rr * 1.25 : rr}" fill="${i === 0 ? START : INK}" class="${i === 0 ? 'start' : ''}"/>`;
+    k += tekst(String(i + 1), koht[0], koht[1] + fs * 0.35, fs, { anchor: 'middle', bold: true, color: i === 0 ? START : INK, cls: i === 0 ? 'c' : '' });
+  });
+  const ul = `Ühenda täpid järjest: 1, 2, 3 … kuni ${P.length}. Mis pilt tuli? Värvi see.`;
+  return [leht(o, 'Ühenda täpid', ul, k)];
 }
 
 function kellaLeht(o, r) {
@@ -871,7 +991,7 @@ const TOOLEHED = [
   { id: 'jooned', nimi: 'Juhata teele', ryhm: 'Käeosavus ja värvimine', kirjeldus: 'Jooned käe harjutamiseks', vanus: [2, 6], teha: jooneLeht },
   { id: 'kujundid', nimi: 'Kujundid', ryhm: 'Käeosavus ja värvimine', kirjeldus: 'Joonista järele ja värvi', vanus: [3, 6], teha: kujundiLeht },
   { id: 'ruudustik', nimi: 'Joonista järele', ryhm: 'Käeosavus ja värvimine', kirjeldus: 'Värvi ruudud nagu näidisel', vanus: [5, 6], teha: ruudustikuLeht },
-  { id: 'tapid', nimi: 'Ühenda täpid', ryhm: 'Käeosavus ja värvimine', kirjeldus: 'Numbrite järgi pilt', vanus: [5, 6], teha: tapiLeht },
+  { id: 'tapid', nimi: 'Ühenda täpid', ryhm: 'Käeosavus ja värvimine', kirjeldus: 'Ühenda numbrid – tuleb pilt', vanus: [3, 6], teha: tapiLeht },
 
   { id: 'paarid', nimi: 'Leia paarid', ryhm: 'Vaatlemine ja mõtlemine', kirjeldus: 'Ühenda ühesugused pildid', vanus: [2, 6], teha: paarideLeht },
   { id: 'suurvaike', nimi: 'Suur ja väike', ryhm: 'Vaatlemine ja mõtlemine', kirjeldus: 'Leia suurim ja väikseim', vanus: [2, 5], teha: suurVaikeLeht },
@@ -911,7 +1031,7 @@ function koostaLehed(seaded) {
   const tulemus = [];
   const yks = (laps, li, t) => {
     const seed = hash(t.id + '|' + seaded.seeme + '|' + (seaded.erinevad ? li : 0));
-    const o = { ...seaded, tase, nimi: seaded.nimiLehel ? laps : '', lapseNimi: laps };
+    const o = { ...seaded, tase, nimi: seaded.nimiLehel ? laps : '', lapseNimi: laps, lapseNr: seaded.erinevad ? li : 0 };
     if (t.id === 'nimi' || t.id === 'diplom') o.nimi = laps;
     return t.teha(o, rng(seed)).map(svg => ({ svg, laps, leht: t.nimi }));
   };

@@ -74,6 +74,11 @@
 
     <div class="step">
       <h2><span class="n">⚙</span>Printimine</h2>
+      <div class="seg" id="paber">
+        <button data-v="a4" class="on">A4</button>
+        <button data-v="pool">Pool A4</button>
+      </div>
+      <p class="hint" id="paberHint">Üks tööleht ühele A4 paberile.</p>
       <div class="seg" id="jarjekord">
         <button data-v="laps" class="on">Lapse kaupa</button>
         <button data-v="leht">Töölehe kaupa</button>
@@ -86,7 +91,7 @@
   <section class="preview">
     <div class="bar">
       <span class="count" id="count">0 lehte</span>
-      <span class="note">Printimise aknas vali printer. PDF-faili jaoks vali „Salvesta PDF-ina“. Paber: A4.</span>
+      <span class="note">Printimise aknas vali printer. PDF-faili jaoks vali „Salvesta PDF-ina“. <span id="paberNote">Paber: A4.</span></span>
       <button class="print" id="prindi">🖨️ Prindi või salvesta PDF</button>
     </div>
     <div id="lehed"></div>

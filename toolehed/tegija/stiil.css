@@ -81,6 +81,11 @@ label.row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(
 #lehed figure { margin: 0; }
 #lehed figure svg { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 10px rgba(38,54,51,.14); }
 #lehed figcaption { font-size: 13px; color: var(--grey); margin-top: 5px; text-align: center; }
+#lehed figure.paar { grid-column: span 2; }
+#lehed .pool { position: relative; display: flex; background: #fff; border-radius: 6px; box-shadow: 0 2px 10px rgba(38,54,51,.14); overflow: hidden; }
+#lehed .pool svg, #lehed .pool .tyhi { width: 50%; height: auto; flex: 0 0 50%; border-radius: 0; box-shadow: none; }
+#lehed .pool::after { content: '✂'; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed #8a9a96; color: #8a9a96; font-size: 11px; line-height: 1; padding-top: 4px; padding-left: 2px; }
+@media (max-width: 700px) { #lehed figure.paar { grid-column: auto; } }
 .empty { background: #fff; border-radius: 16px; padding: 40px 20px; text-align: center; color: var(--grey); grid-column: 1 / -1; }
 
 .promo { margin-top: 26px; background: var(--cream); border-radius: 16px; padding: 16px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
@@ -97,4 +102,7 @@ label.row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(
   #lehed figure { margin: 0; break-after: page; page-break-after: always; }
   #lehed figure:last-child { break-after: auto; page-break-after: auto; }
   #lehed figure svg { width: 210mm; height: 296.5mm; border-radius: 0; box-shadow: none; }
+  #lehed .pool { width: 297mm; height: 209.5mm; border-radius: 0; box-shadow: none; }
+  #lehed .pool svg, #lehed .pool .tyhi { width: 148.5mm; height: 209.5mm; flex: 0 0 148.5mm; }
+  #lehed .pool::after { font-size: 9pt; color: #9aa; border-left: 0.3mm dashed #9aa; }
 }

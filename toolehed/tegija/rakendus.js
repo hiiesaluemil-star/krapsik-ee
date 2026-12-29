@@ -4,7 +4,7 @@
   const VOTI = 'krapsik-toolehed-v1';
   const vaikimisi = {
     vanus: 5, mv: 0, lehed: null, tahed: ['A'], numbrid: [1], koopiad: 1,
-    nimiLehel: true, erinevad: false, mallu: false, jarjekord: 'laps', diplom: 'on tubli õppija!', kuupaev: '', nimed: '',
+    nimiLehel: true, erinevad: false, mallu: false, jarjekord: 'laps', paber: 'a4', diplom: 'on tubli õppija!', kuupaev: '', nimed: '',
   };
   let s;
   try { s = { ...vaikimisi, ...JSON.parse(localStorage.getItem(VOTI) || '{}') }; } catch (e) { s = { ...vaikimisi }; }
@@ -47,6 +47,9 @@
   }
   seg('varv', 'mv', Number);
   seg('jarjekord', 'jarjekord');
+  seg('paber', 'paber');
+  const lehestiil = document.createElement('style');
+  document.head.appendChild(lehestiil);
 
   const tahed = $('tahed');
   for (const t of TAHESTIK) {
@@ -111,6 +114,14 @@
     vanus.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === s.vanus));
     $('varv').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === s.mv));
     $('jarjekord').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === s.jarjekord));
+    const pool = s.paber === 'pool';
+    $('paber').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === s.paber));
+    $('paberHint').textContent = pool
+      ? 'Kaks töölehte ühele A4 paberile kõrvuti (A5 suurus). Prindi tavaliselt ja lõika joonest pooleks.'
+      : 'Üks tööleht ühele A4 paberile.';
+    $('paberNote').textContent = pool ? 'Paber: A4, rõhtsalt – lõika pooleks.' : 'Paber: A4.';
+    lehestiil.textContent = pool ? '@media print { @page { size: A4 landscape; margin: 0; } }' : '';
+    document.body.classList.toggle('pool', pool);
     tahed.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', s.tahed.includes(b.dataset.t)));
     numbrid.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', s.numbrid.includes(+b.dataset.n)));
     const has = (...ids) => ids.some(id => s.lehed.includes(id));
@@ -126,9 +137,20 @@
     if (!lehed.length) {
       el.innerHTML = '<div class="empty">Vali vasakult vähemalt üks tööleht.</div>';
     } else {
-      el.innerHTML = lehed.map(l => `<figure>${l.svg}<figcaption>${esc(l.leht)}${l.laps ? ' · ' + esc(l.laps) : ''}</figcaption></figure>`).join('');
+      const pealdis = l => esc(l.leht) + (l.laps ? ' · ' + esc(l.laps) : '');
+      if (pool) {
+        let html = '';
+        for (let i = 0; i < lehed.length; i += 2) {
+          const a = lehed[i], b = lehed[i + 1];
+          html += `<figure class="paar"><div class="pool">${a.svg}${b ? b.svg : '<div class="tyhi"></div>'}</div><figcaption>${pealdis(a)}${b ? ' | ' + pealdis(b) : ''}</figcaption></figure>`;
+        }
+        el.innerHTML = html;
+      } else {
+        el.innerHTML = lehed.map(l => `<figure>${l.svg}<figcaption>${pealdis(l)}</figcaption></figure>`).join('');
+      }
     }
-    $('count').textContent = lehed.length === 1 ? '1 leht' : `${lehed.length} lehte`;
+    const paberid = pool ? Math.ceil(lehed.length / 2) : lehed.length;
+    $('count').textContent = (lehed.length === 1 ? '1 leht' : `${lehed.length} lehte`) + (pool && lehed.length ? ` · ${paberid} A4 paberit` : '');
     $('prindi').disabled = !lehed.length;
     salvesta();
   }
