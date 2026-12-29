@@ -1,5 +1,36 @@
 // Teemade ja tähtpäevade pildid (samas stiilis nagu pildid.js).
 Object.assign(PILDID, {
+  torn: { sona: 'TORN', svg: `
+    <path fill="none" stroke-width="2.6" d="M50 2L50 21"/>
+    <g stroke-width="2"><path class="p" fill="#0072ce" d="M51 3C59 1 67 6 78 4L78 9.5C67 11.5 59 6.5 51 8.5Z"/>
+    <path class="p" fill="#1d1d1b" d="M51 8.5C59 6.5 67 11.5 78 9.5L78 15C67 17 59 12 51 14Z"/>
+    <path class="p" fill="#ffffff" d="M51 14C59 12 67 17 78 15L78 20.5C67 22.5 59 17.5 51 19.5Z"/></g>
+    <path class="p" fill="#b0bec5" d="M36 32L64 32L69 95L31 95Z"/>
+    <path class="p" fill="#cfd8dc" d="M32 33V21H38V25H42V21H48V25H52V21H58V25H62V21H68V33Z"/>
+    <path class="p" fill="#455a64" d="M40 52V45A4 4 0 0 1 48 45V52ZM52 52V45A4 4 0 0 1 60 45V52Z"/>
+    <path class="p" fill="#455a64" d="M45 74V66A5 5 0 0 1 55 66V74Z"/>
+    <path class="p" fill="#795548" d="M43 95V86A7 7 0 0 1 57 86V95Z"/>
+    <path fill="none" stroke-width="1.6" d="M37 60H43M57 58H63M36 80H41M59 78H65"/>
+    <path fill="none" d="M18 95H82"/>` },
+  tamm: { sona: 'TAMM', svg: `
+    <path class="p" fill="#8d6e63" d="M44 60L42 84Q40 92 30 95L70 95Q60 92 58 84L56 60Z"/>
+    <path class="p" fill="#689f38" d="M20 58C6 54 8 34 22 32C20 16 40 10 50 18C60 8 82 14 80 30C94 32 96 52 82 58C80 66 66 68 60 62C54 68 40 68 36 62C28 66 18 64 20 58Z"/>
+    <path fill="none" stroke-width="2.2" d="M28 62L28 68M72 62L72 68"/>
+    <ellipse class="p" fill="#c68642" cx="28" cy="74" rx="4.2" ry="5.4"/><path class="p" fill="#8d6e63" d="M23 72Q23 66 28 66Q33 66 33 72Z"/>
+    <ellipse class="p" fill="#c68642" cx="72" cy="74" rx="4.2" ry="5.4"/><path class="p" fill="#8d6e63" d="M67 72Q67 66 72 66Q77 66 77 72Z"/>` },
+  kannel: { sona: 'KANNEL', svg: `
+    <path class="p" fill="#d7a86e" d="M8 40Q8 30 18 32L90 54Q96 56 94 62L92 68Q90 72 84 72L16 82Q8 83 8 74Z"/>
+    <circle class="p" fill="#8d5a2b" cx="34" cy="56" r="7"/>
+    <path fill="none" stroke-width="1.6" d="M16 40L86 58M16 48L86 61.5M16 56L86 65M16 64L86 68.5M16 72L84 71"/>
+    <path fill="none" stroke-width="2.6" d="M14 38L14 78"/>
+    <circle class="p" fill="#5d4037" cx="88" cy="58" r="1.8"/><circle class="p" fill="#5d4037" cx="88" cy="61.5" r="1.8"/><circle class="p" fill="#5d4037" cx="88" cy="65" r="1.8"/><circle class="p" fill="#5d4037" cx="88" cy="68.5" r="1.8"/>` },
+  eesti: { sona: 'EESTI', svg: `
+    <g transform="translate(0 8)" stroke-width="2.6">
+    <path class="p" fill="#81c784" d="M36.3 29.8L41.2 28.1L46.1 27.0L48.9 24.3L55.3 25.4L59.5 23.3L65.1 23.8L70.7 25.2L77.7 27.3L84.8 27.9L92.1 26.8L94.6 29.5L90.4 34.1L87.6 39.5L82.0 41.7L77.0 43.6L79.4 49.0L82.0 53.6L82.0 58.0L84.8 62.6L85.5 67.2L89.0 70.7L86.2 77.5L82.7 79.4L76.3 76.9L70.7 78.8L64.4 72.6L57.4 65.3L52.2 64.7L44.0 68.5L40.9 69.9L42.6 63.9L42.3 56.6L37.7 59.0L34.2 57.1L31.7 53.6L28.6 51.2L29.3 46.3L27.9 40.9L28.6 35.5L32.1 33.6Z"/>
+    <path class="p" fill="#81c784" d="M5.4 53.6L10.3 49.8L18.0 49.8L22.3 50.4L26.5 49.8L27.9 52.0L24.4 53.9L19.5 56.3L15.2 60.1L11.7 61.2L8.2 68.8L6.8 63.4L8.6 58.5Z"/>
+    <path class="p" fill="#81c784" d="M7.5 40.9L12.4 39.5L15.9 37.1L19.5 40.1L22.3 43.3L18.0 46.3L14.5 47.7L11.7 44.1Z"/>
+    <circle class="p" fill="#e53935" cx="46" cy="30.5" r="2.4"/>
+    </g>` },
   kink: { sona: 'KINK', svg: `
     <rect class="p" fill="#ef5350" x="18" y="44" width="64" height="48" rx="3"/>
     <rect class="p" fill="#e53935" x="13" y="33" width="74" height="14" rx="3"/>
@@ -53,14 +84,24 @@ Object.assign(PILDID, {
     <path fill="none" d="M12 28L50 56L88 28M12 76L40 50M88 76L60 50"/>
     <path class="p" fill="#e9407a" d="M50 64C42 58 40 54 42 51C44 48 48 48 50 52C52 48 56 48 58 51C60 54 58 58 50 64Z"/>` },
   lipp: { sona: 'LIPP', svg: `
-    <path fill="none" stroke-width="5" d="M16 8L16 94"/>
-    <rect class="p" fill="#0072ce" x="18" y="12" width="68" height="14"/>
-    <rect class="p" fill="#263633" x="18" y="26" width="68" height="14"/>
-    <rect class="p" fill="#ffffff" x="18" y="40" width="68" height="14"/>` },
+    <path fill="none" stroke-width="5" d="M14 12L14 96"/>
+    <circle class="p" fill="#ffc107" cx="14" cy="9" r="4.5"/>
+    <path class="p" fill="#0072ce" d="M18 14C40 5 62 23 88 14L88 29C62 38 40 20 18 29Z"/>
+    <path class="p" fill="#1d1d1b" d="M18 29C40 20 62 38 88 29L88 44C62 53 40 35 18 44Z"/>
+    <path class="p" fill="#ffffff" d="M18 44C40 35 62 53 88 44L88 59C62 68 40 50 18 59Z"/>` },
   rukkilill: { sona: 'RUKKILILL', svg: `
-    <path fill="none" d="M50 52L50 94M50 76Q60 68 66 70"/>
-    <polygon class="p" fill="#3b6fd8" points="${tahtKuju(50, 34, 26, 13, 9)}"/>
-    <circle class="p" fill="#283593" cx="50" cy="34" r="6"/>` },
+    <path fill="none" d="M50 60Q47 78 50 96"/>
+    <path class="p" fill="#7cb342" d="M48.5 80Q38 76 30 66Q42 70 48.5 75Z"/>
+    <path class="p" fill="#7cb342" d="M50 90Q63 84 73 72Q64 86 50 94Z"/>
+    <path class="p" fill="#3567d4" transform="translate(50 36) rotate(8)" d="M-3 -6L-11 -22L-10 -31L-5.5 -25.5L0 -32L5.5 -25.5L10 -31L11 -22L3 -6Z"/>
+    <path class="p" fill="#4f86f0" transform="translate(50 36) rotate(59.42857142857143)" d="M-3 -6L-11 -22L-10 -31L-5.5 -25.5L0 -32L5.5 -25.5L10 -31L11 -22L3 -6Z"/>
+    <path class="p" fill="#3567d4" transform="translate(50 36) rotate(110.85714285714286)" d="M-3 -6L-11 -22L-10 -31L-5.5 -25.5L0 -32L5.5 -25.5L10 -31L11 -22L3 -6Z"/>
+    <path class="p" fill="#4f86f0" transform="translate(50 36) rotate(162.28571428571428)" d="M-3 -6L-11 -22L-10 -31L-5.5 -25.5L0 -32L5.5 -25.5L10 -31L11 -22L3 -6Z"/>
+    <path class="p" fill="#3567d4" transform="translate(50 36) rotate(213.71428571428572)" d="M-3 -6L-11 -22L-10 -31L-5.5 -25.5L0 -32L5.5 -25.5L10 -31L11 -22L3 -6Z"/>
+    <path class="p" fill="#4f86f0" transform="translate(50 36) rotate(265.14285714285717)" d="M-3 -6L-11 -22L-10 -31L-5.5 -25.5L0 -32L5.5 -25.5L10 -31L11 -22L3 -6Z"/>
+    <path class="p" fill="#3567d4" transform="translate(50 36) rotate(316.57142857142856)" d="M-3 -6L-11 -22L-10 -31L-5.5 -25.5L0 -32L5.5 -25.5L10 -31L11 -22L3 -6Z"/>
+    <circle class="p" fill="#3f3d9e" cx="50" cy="36" r="8"/>
+    <path fill="none" stroke-width="2" d="M47 33L47.2 33.2M53 33.5L53.2 33.7M50 39.5L50.2 39.7M45.5 38L45.7 38.2M54.5 38.5L54.7 38.7"/>` },
   tibu: { sona: 'TIBU', svg: `
     <path fill="none" d="M42 84L40 94M58 84L60 94"/>
     <circle class="p" fill="#ffe14d" cx="50" cy="58" r="28"/>
@@ -325,6 +366,7 @@ Object.assign(PILDID, {
 
 // Silbid ja liigid igale pildile (vanad ja uued).
 const PILDI_INFO = {
+  torn: [1, 'muu'], tamm: [1, 'mets'], kannel: [2, 'muusika'], eesti: [2, 'muu'],
   oun: [1, 'puuvili'], pirn: [1, 'puuvili'], seen: [1, 'mets'], lill: [1, 'suvi'], leht: [1, 'sugis'], kabi: [2, 'mets'], toru: [2, 'mets'],
   paike: [2, 'ilm'], pilv: [1, 'ilm'], taht: [1, 'oo'], kala: [2, 'vesi'], kass: [1, 'koduloom'], maja: [2, 'kodu'], auto: [2, 'soiduk'],
   puu: [1, 'mets'], kuusk: [1, 'mets'], pall: [1, 'mang'], muna: [2, 'toit'], syda: [2, 'muu'], liblikas: [3, 'putukas'], lumehelves: [4, 'talv'],

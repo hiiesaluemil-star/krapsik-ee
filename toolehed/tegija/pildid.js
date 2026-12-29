@@ -168,11 +168,17 @@ const PILDID = {
     <path class="k" fill="#263633" d="M46 68L54 68L50 72Z"/>
     <path fill="none" d="M50 72L50 77M44 79Q50 82 56 79"/>` },
   lind: { sona: 'LIND', svg: `
-    <path fill="none" d="M44 76L42 90M56 76L58 90"/>
-    <path class="p" fill="#ffa726" d="M84 36L97 43L84 50Z"/>
-    <path class="p" fill="#42a5f5" d="M18 58C18 36 42 28 58 36C66 26 84 28 86 42C86 64 68 78 46 77C29 76 18 68 18 58Z"/>
-    <path class="p" fill="#90caf9" d="M30 52Q46 74 64 52Z"/>
-    <circle class="k" fill="#263633" cx="74" cy="41" r="3"/>` },
+    <path fill="none" stroke-width="4.5" d="M6 86L94 80"/>
+    <path class="p" fill="#1f3a68" d="M40 58L5 86L26 69L15 95L45 64Z"/>
+    <path fill="none" d="M55 66L53 83M61 64L61 82"/>
+    <ellipse class="p" fill="#1f3a68" cx="54" cy="55" rx="22" ry="13" transform="rotate(-25 54 55)"/>
+    <path class="p" fill="#fdf6e3" d="M40 64C48 74 64 72 72 54C63 61 51 64 40 64Z"/>
+    <path class="p" fill="#16294d" d="M68 46C54 44 38 52 22 72C42 65 58 60 68 52Z"/>
+    <circle class="p" fill="#1f3a68" cx="71" cy="37" r="11.5"/>
+    <ellipse class="p" fill="#c0392b" cx="77" cy="45" rx="7" ry="5.2" transform="rotate(-25 77 45)"/>
+    <ellipse class="p" fill="#c0392b" cx="79.5" cy="31" rx="4.4" ry="3.2" transform="rotate(20 79.5 31)"/>
+    <path class="k" fill="#263633" d="M81 36L90 38.5L81 41Z"/>
+    <circle fill="#ffffff" stroke="none" cx="73.5" cy="35.5" r="3"/><circle class="k" fill="#263633" stroke="none" cx="74" cy="35.5" r="1.7"/>` },
   nool: { sona: 'NOOL', svg: `
     <path class="p" fill="#ffa726" d="M10 43L60 43L60 28L91 50L60 72L60 57L10 57Z"/>` },
   redel: { sona: 'REDEL', svg: `

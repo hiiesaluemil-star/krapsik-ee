@@ -1024,7 +1024,9 @@ function ooneTekst(t, cx, y, maxLaius, suurim) {
   read.push(rida);
   const pikim = Math.max(...read.map(x => x.length));
   const s = Math.min(suurim, maxLaius / (pikim * 0.7));
-  return read.map((rr, i) => `<text x="${cx}" y="${y + i * s * 1.12}" font-size="${s}" font-weight="700" text-anchor="middle" fill="#fff" stroke="${INK}" stroke-width="${s / 34}" stroke-linejoin="round" letter-spacing="${s * 0.03}" font-family="KK, sans-serif">${esc(rr)}</text>`).join('');
+  // Kaks kihti: paks joon all, valge täide peal – nii ei paista tähe sees kattuvaid jooni.
+  const kiht = (rr, i, lisa) => `<text x="${cx}" y="${y + i * s * 1.12}" font-size="${s}" font-weight="700" text-anchor="middle" letter-spacing="${s * 0.03}" font-family="KK, sans-serif" ${lisa}>${esc(rr)}</text>`;
+  return read.map((rr, i) => kiht(rr, i, `fill="${INK}" stroke="${INK}" stroke-width="${s / 17}" stroke-linejoin="round"`) + kiht(rr, i, 'fill="#fff"')).join('');
 }
 
 function kaardiLeht(o, r) {
