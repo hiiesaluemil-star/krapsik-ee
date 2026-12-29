@@ -15,7 +15,6 @@ svg.leht { display: block; background: #fff; }
 svg.leht text { font-family: 'KK', sans-serif; font-feature-settings: "cv04" 1, "cv07" 1; }
 .o .p { fill: #fff !important; }
 .o .ps { stroke: #fff !important; }
-.vari * { fill: #263633 !important; stroke: #263633 !important; }
 .bw .p { fill: #fff !important; }
 .bw .ps { stroke: #fff !important; }
 .bw .c { fill: #263633 !important; }
@@ -25,6 +24,8 @@ svg.leht text { font-family: 'KK', sans-serif; font-feature-settings: "cv04" 1, 
 .bw .hdr { fill: #fff !important; stroke: #C9D0CD; stroke-width: 0.4; }
 .bw image { filter: grayscale(1); }
 .bw .wm { opacity: 0.1; }
+/* Vari on alati täiesti tume, ka mustvalgel lehel. */
+.vari *, .bw .vari *, .bw .vari .p, .bw .vari .ps, .o .vari .p { fill: #263633 !important; stroke: #263633 !important; }
 
 /* Päis */
 .top { background: var(--green); color: #fff; }
