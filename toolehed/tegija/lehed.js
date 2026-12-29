@@ -825,13 +825,19 @@ function ruudustikuLeht(o, r) {
 function lugemiseLeht(o, r) {
   const m = 6;
   const valik = shuffle(r, LYHIKESED).slice(0, m);
-  const parem = shuffle(r, valik);
+  // Ükski pilt ei ole oma sõnaga samal real ega kõrvalreal.
+  let parem = shuffle(r, valik);
+  for (let katse = 0; katse < 500; katse++) {
+    if (parem.every((p, i) => Math.abs(valik.indexOf(p) - i) >= 2)) break;
+    parem = shuffle(r, valik);
+  }
   const h = 206 / m;
   let k = '';
   valik.forEach((p, i) => {
     const y = 56 + i * h;
+    const laius = [...PILDID[p].sona].reduce((s, c) => s + (c === 'I' ? 2.9 : 'MWÕÖÄ'.includes(c) ? 7.4 : 6.2), 0);
     k += tekst(PILDID[p].sona, 14, y + h * 0.62, 9, { bold: true });
-    k += `<circle cx="80" cy="${y + h / 2}" r="1.8" fill="${INK}"/>`;
+    k += `<circle cx="${14 + laius + 5}" cy="${y + h * 0.62 - 3.2}" r="1.8" fill="${INK}"/>`;
   });
   parem.forEach((p, i) => {
     const y = 56 + i * h, s = Math.min(28, h - 6);
