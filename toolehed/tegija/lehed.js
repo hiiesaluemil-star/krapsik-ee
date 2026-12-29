@@ -37,6 +37,14 @@ function hash(s) {
 }
 const rInt = (r, a, b) => a + Math.floor(r() * (b - a + 1));
 const pick = (r, list) => list[Math.floor(r() * list.length)];
+
+// Valitud teema lehtede koostamise ajal (teemad.js).
+let TEEMA = null;
+const teemas = (k) => !!TEEMA && TEEMA.pildid.includes(k);
+/** [list] segatult, teema pildid eespool. */
+function tj(r, list) { return [...shuffle(r, list.filter(teemas)), ...shuffle(r, list.filter(k => !teemas(k)))]; }
+/** Teema pildid, kui neid on vähemalt kolm, muidu kogu [list]. */
+function tp(list) { const a = list.filter(teemas); return a.length >= 3 ? a : list; }
 function shuffle(r, list) {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) {
@@ -140,7 +148,7 @@ function leht(o, pealkiri, ulesanne, keha) {
   <image class="wm" href="tegija/krapsik.png" x="166" y="240" width="32" height="32" opacity="0.14"/>
   <rect class="hdr" x="10" y="10" width="190" height="26" rx="5" fill="${CREAM}"/>
   <image href="tegija/ikoon.png" x="14" y="13" width="20" height="20"/>
-  ${tekst('KRAPSIKU TÖÖLEHT', 38, 19.5, 3.4, { bold: true, color: GREEN, cls: 'c', spacing: 0.6 })}
+  ${(() => { const p = 'KRAPSIKU TÖÖLEHT' + (TEEMA ? ' · ' + (TEEMA.lyhi || TEEMA.nimi).toLocaleUpperCase('et') : ''); return tekst(p, 38, 19.5, Math.min(3.4, 84 / (p.length * 0.82)), { bold: true, color: GREEN, cls: 'c', spacing: p.length > 26 ? 0.25 : 0.6 }); })()}
   ${tekst(pealkiri.toLocaleUpperCase('et'), 38, 30, peaS, { bold: true })}
   ${tekst('NIMI', 129, 17.2, 2.8, { bold: true, color: GREEN, cls: 'c', spacing: 0.4 })}
   <rect x="128" y="19" width="68" height="13" rx="2.5" fill="#fff" stroke="${LIGHT}" stroke-width="0.4"/>
@@ -234,7 +242,7 @@ function haalikuLeht(o, r) {
   if (o.tahed.length) {
     const eelis = valik.filter(k => o.tahed.includes([...PILDID[k].sona][0]));
     valik = [...shuffle(r, eelis), ...shuffle(r, valik.filter(k => !eelis.includes(k)))];
-  } else valik = shuffle(r, valik);
+  } else valik = tj(r, valik);
   // Igast algustähest üks pilt.
   const nahtud = new Set(), pildid = [];
   for (const k of valik) {
@@ -282,7 +290,7 @@ function tahejahiLeht(o, r) {
 }
 
 function sonadeLeht(o, r) {
-  let valik = shuffle(r, LYHIKESED);
+  let valik = tj(r, LYHIKESED);
   if (o.tahed.length) {
     const eelis = valik.filter(k => o.tahed.includes([...PILDID[k].sona][0]));
     valik = [...eelis, ...valik.filter(k => !eelis.includes(k))];
@@ -301,7 +309,7 @@ function sonadeLeht(o, r) {
 }
 
 function varviJaKirjutaLeht(o, r) {
-  let valik = shuffle(r, LYHIKESED.filter(k => [...PILDID[k].sona].length <= 4));
+  let valik = tj(r, LYHIKESED.filter(k => [...PILDID[k].sona].length <= 4));
   if (o.tahed.length) {
     const eelis = valik.filter(k => o.tahed.includes([...PILDID[k].sona][0]));
     valik = [...eelis, ...valik.filter(k => !eelis.includes(k))];
@@ -347,7 +355,7 @@ function numbriteLeht(o, r) {
     const n = nr[0], t = String(n);
     let k = abijooned(12, 56, 90, 76);
     k += t.length > 1 ? sona(t, 12, 56, 64, 'naide', { varv: INK }).svg : mark(t, 12, 56, 76, 'naide', { varv: INK });
-    const p = pick(r, LOENDA);
+    const p = pick(r, tp(LOENDA));
     for (let i = 0; i < n; i++) k += pilt(p, 104 + (i % 4) * 23, 60 + Math.floor(i / 4) * 23, 20);
     for (const y of [140, 174]) k += numbriteRida(n, y, 27);
     for (const y of [208, 240]) k += abijooned(12, y, 186, 27);
@@ -384,7 +392,7 @@ function piltideRuut(p, n, x, y, w, h, { outline = false, rist = 0 } = {}) {
 
 function loendaLeht(o, r) {
   let k = '';
-  const pildid = shuffle(r, LOENDA);
+  const pildid = tj(r, LOENDA);
   for (let i = 0; i < 6; i++) {
     const x = 12 + (i % 2) * 95, y = 56 + Math.floor(i / 2) * 70;
     const n = rInt(r, 1, ulem(o));
@@ -397,7 +405,7 @@ function loendaLeht(o, r) {
 
 function varviNiiMituLeht(o, r) {
   let k = '';
-  const pildid = shuffle(r, LOENDA);
+  const pildid = tj(r, LOENDA);
   for (let i = 0; i < 6; i++) {
     const y = 56 + i * 35;
     const n = rInt(r, 1, Math.min(ulem(o), 9));
@@ -412,7 +420,7 @@ function uhendaLeht(o, r) {
   const m = o.tase === 1 ? 4 : 6;
   const arvud = shuffle(r, [...Array(ulem(o)).keys()].map(x => x + 1)).slice(0, m);
   const parem = shuffle(r, arvud);
-  const pildid = shuffle(r, LOENDA);
+  const pildid = tj(r, LOENDA);
   const h = 206 / m;
   let k = '';
   arvud.forEach((n, i) => {
@@ -451,7 +459,7 @@ function piltideRida(p, n, x, y, s, rist = 0) {
 function liidaLeht(o, r) {
   const max = o.vanus <= 4 ? 5 : 10;
   let k = '';
-  const pildid = shuffle(r, LOENDA);
+  const pildid = tj(r, LOENDA);
   for (let i = 0; i < 6; i++) {
     const y = 56 + i * 35;
     const a = rInt(r, 1, Math.min(5, max - 1)), b = rInt(r, 1, Math.min(5, max - a));
@@ -473,7 +481,7 @@ function liidaLeht(o, r) {
 function lahutaLeht(o, r) {
   const max = o.vanus <= 4 ? 5 : o.vanus === 5 ? 8 : 10;
   let k = '';
-  const pildid = shuffle(r, LOENDA);
+  const pildid = tj(r, LOENDA);
   for (let i = 0; i < 6; i++) {
     const y = 56 + i * 35;
     const n = rInt(r, 2, max), m = rInt(r, 1, n - 1);
@@ -490,7 +498,7 @@ function vordleLeht(o, r) {
   const max = ulem(o);
   const margid = o.tase === 3;
   let k = '';
-  const pildid = shuffle(r, LOENDA);
+  const pildid = tj(r, LOENDA);
   for (let i = 0; i < 5; i++) {
     const y = 56 + i * 42;
     let a = rInt(r, 1, max), b = rInt(r, 1, max);
@@ -546,7 +554,7 @@ function mustriLeht(o, r) {
     const y = 56 + i * 35;
     const muster = pick(r, MUSTRID[o.tase]);
     const piltidega = i % 2 === 1;
-    const elemendid = piltidega ? shuffle(r, LOENDA).slice(0, 4) : shuffle(r, ['ring', 'ruut', 'kolmnurk', 'taht']).slice(0, 4);
+    const elemendid = piltidega ? tj(r, LOENDA).slice(0, 4) : shuffle(r, ['ring', 'ruut', 'kolmnurk', 'taht']).slice(0, 4);
     k += `<rect x="12" y="${y}" width="186" height="31" rx="4" fill="none" stroke="${LIGHT}" stroke-width="0.4"/>`;
     const naha = Math.max(6, muster.length * 2);
     for (let j = 0; j < 10; j++) {
@@ -592,7 +600,8 @@ function rajaTee(tyyp, x1, x2, y, h) {
 
 function jooneLeht(o, r) {
   const koikPaarid = [['auto', 'maja'], ['liblikas', 'lill'], ['kass', 'kala'], ['lind', 'puu'], ['janes', 'porgand'], ['konn', 'leht'], ['uss', 'oun'], ['kass', 'pall'], ['lind', 'pilv'], ['hiir', 'tort'], ['amblik', 'oks'], ['buss', 'maja'], ['janes', 'kabi'], ['liblikas', 'paike']];
-  const paarid = o.vahetus ? shuffle(r, koikPaarid).slice(0, 6) : koikPaarid.slice(0, 6);
+  let paarid = o.vahetus ? shuffle(r, koikPaarid).slice(0, 6) : koikPaarid.slice(0, 6);
+  if (TEEMA) { const t = teemaPildid(r, 12, TUNDED); paarid = [0, 1, 2, 3, 4, 5].map(i => [t[i], t[i + 6] || t[(i + 1) % t.length]]); }
   const alus = o.vanus <= 3 ? ["sirge", "sirge", "laine", "mag", "sirge", "laine"] : o.tase === 1 ? ['sirge', 'laine', 'mag', 'sakk', 'sirge', 'laine'] : o.tase === 2 ? ['laine', 'mag', 'sakk', 'trepp', 'aasad', 'laine'] : ['pisisakk', 'aasad', 'trepp', 'mag', 'sakk', 'aasad'];
   const tyybid = o.vahetus ? shuffle(r, alus) : alus;
   let k = '';
@@ -642,7 +651,7 @@ function labyrindiLeht(o, r) {
 
 function paarideLeht(o, r) {
   const m = { 2: 3, 3: 4, 4: 5, 5: 6, 6: 6 }[o.vanus];
-  const pildid = shuffle(r, Object.keys(PILDID).filter(k => k !== 'lumehelves')).slice(0, m);
+  const pildid = tj(r, Object.keys(PILDID).filter(k => k !== 'lumehelves')).slice(0, m);
   const parem = shuffle(r, pildid);
   const h = 206 / m;
   let k = '';
@@ -665,6 +674,7 @@ function diplomiLeht(o) {
   const kp = o.kuupaev || '';
   const servad = [...Array(16)].map((_, i) => {
     const x = 30 + (i % 8) * 21.4, y = i < 8 ? 24 : 254;
+    if (TEEMA) { const tp = TEEMA.pildid.filter(k => PILDID[k] && !TUNDED.includes(k)); return pilt(tp[i % tp.length], x - 5, y - 5, 10); }
     return `<polygon class="p" fill="${i % 2 ? '#ffd54f' : '#ff9a1f'}" stroke="${INK}" stroke-width="0.35" points="${tahtKuju(x, y, 4.5, 2)}"/>`;
   }).join('');
   return `<svg class="leht${o.mv ? ' bw' : ''}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">
@@ -692,7 +702,7 @@ function diplomiLeht(o) {
 
 function varviPiltLeht(o, r) {
   const sobivad = ['oun', 'seen', 'lill', 'maja', 'auto', 'kala', 'kass', 'pall', 'liblikas', 'paike', 'kuusk', 'konn', 'janes', 'lind', 'ohupall', 'tort', 'vikerkaar', 'jaatis', 'syda', 'buss'];
-  const p = pick(r, sobivad);
+  const p = pick(r, TEEMA ? TEEMA.pildid.filter(k => PILDID[k]) : sobivad);
   let k = `<g class="o">${pilt(p, 30, 62, 150, { joon: 2.2 })}</g>`;
   k += tekst(PILDID[p].sona, 105, 238, 16, { anchor: 'middle', bold: true, color: GREY });
   return [leht(o, 'Värvi pilt', 'Värvi pilt. Ütle, mis see on.', k)];
@@ -700,7 +710,7 @@ function varviPiltLeht(o, r) {
 
 function suurVaikeLeht(o, r) {
   const kolm = o.vanus >= 4;
-  const pildid = shuffle(r, LOENDA);
+  const pildid = tj(r, LOENDA);
   let k = '';
   for (let i = 0; i < 5; i++) {
     const y = 56 + i * 42;
@@ -716,7 +726,7 @@ function suurVaikeLeht(o, r) {
 
 function erinevLeht(o, r) {
   const peegel = o.vanus >= 5;
-  const pildid = shuffle(r, peegel ? ['kala', 'auto', 'lind', 'hiir', 'nool', 'banaan', 'sokk', 'kuu', 'uss', 'tool', 'buss', 'leht', 'oks'] : ['oun', 'pirn', 'kala', 'kass', 'auto', 'lind', 'janes', 'hiir', 'nool', 'kirss', 'banaan', 'porgand', 'sokk', 'kuu', 'jaatis', 'vihmavari']);
+  const pildid = (peegel ? (x) => shuffle(r, x) : (x) => tj(r, [...new Set([...x, ...(TEEMA ? TEEMA.pildid.filter(k => PILDID[k]) : [])])]))(peegel ? ['kala', 'auto', 'lind', 'hiir', 'nool', 'banaan', 'sokk', 'kuu', 'uss', 'tool', 'buss', 'leht', 'oks'] : ['oun', 'pirn', 'kala', 'kass', 'auto', 'lind', 'janes', 'hiir', 'nool', 'kirss', 'banaan', 'porgand', 'sokk', 'kuu', 'jaatis', 'vihmavari']);
   let k = '';
   for (let i = 0; i < 6; i++) {
     const y = 56 + i * 35;
@@ -735,7 +745,7 @@ function erinevLeht(o, r) {
 
 function variLeht(o, r) {
   const m = o.vanus <= 3 ? 4 : 5;
-  const valik = shuffle(r, ['oun', 'kala', 'kass', 'maja', 'auto', 'kuusk', 'lind', 'janes', 'liblikas', 'seen', 'kirss', 'vihmavari', 'konn', 'jaatis', 'ohupall', 'amblik', 'hiir', 'kell']);
+  const valik = tj(r, [...new Set(['oun', 'kala', 'kass', 'maja', 'auto', 'kuusk', 'lind', 'janes', 'liblikas', 'seen', 'kirss', 'vihmavari', 'konn', 'jaatis', 'ohupall', 'amblik', 'hiir', 'kell', ...(TEEMA ? TEEMA.pildid.filter(k => PILDID[k] && !TUNDED.includes(k) && k !== 'piisk') : [])])]);
   const h = 206 / m;
   let k = '';
   for (let i = 0; i < m; i++) {
@@ -764,13 +774,13 @@ const TAPIPILDID = {
     d: '<rect x="42" y="68" width="16" height="27"/><rect x="18" y="58" width="15" height="14"/><path d="M25.5 58v14M18 65h15"/><rect x="67" y="58" width="15" height="14"/><path d="M74.5 58v14M67 65h15"/>' },
   taht: { sona: 'TÄHT', teemad: ['joulud', 'kosmos'], p: tahtKuju(50, 54, 46, 19).split(' ').map(s => s.split(',').map(Number)),
     d: '<circle cx="43" cy="52" r="2.4" fill="#263633"/><circle cx="57" cy="52" r="2.4" fill="#263633"/><path d="M43 61Q50 67 57 61"/>' },
-  kala: { sona: 'KALA', teemad: ['meri'], p: [[8, 50], [22, 36], [42, 28], [62, 31], [76, 43], [94, 28], [94, 72], [76, 57], [62, 69], [42, 72], [22, 64]],
+  kala: { sona: 'KALA', teemad: ['vesi'], p: [[8, 50], [22, 36], [42, 28], [62, 31], [76, 43], [94, 28], [94, 72], [76, 57], [62, 69], [42, 72], [22, 64]],
     d: '<circle cx="26" cy="46" r="3" fill="#263633"/><path d="M40 36Q47 50 40 64M50 46Q58 40 64 48Q58 54 50 52"/>' },
   kuusk: { sona: 'KUUSK', teemad: ['joulud', 'mets'], p: [[50, 6], [71, 36], [61, 36], [80, 60], [66, 60], [87, 85], [55, 85], [55, 95], [45, 95], [45, 85], [13, 85], [34, 60], [20, 60], [39, 36], [29, 36]],
     d: '<circle cx="50" cy="30" r="3.5"/><circle cx="42" cy="52" r="3.5"/><circle cx="60" cy="50" r="3.5"/><circle cx="36" cy="76" r="3.5"/><circle cx="54" cy="72" r="3.5"/><circle cx="70" cy="78" r="3.5"/>' },
   syda: { sona: 'SÜDA', teemad: ['emadepaev', 'sobrapaev'], f: sudamePunktid,
     d: '<path d="M34 34Q38 26 46 28"/>' },
-  laev: { sona: 'LAEV', teemad: ['meri', 'transport'], p: [[46, 6], [46, 62], [6, 62], [22, 86], [78, 86], [94, 62], [54, 62], [54, 56], [86, 56], [54, 6]],
+  laev: { sona: 'LAEV', teemad: ['vesi', 'transport'], p: [[46, 6], [46, 62], [6, 62], [22, 86], [78, 86], [94, 62], [54, 62], [54, 56], [86, 56], [54, 6]],
     d: '<circle cx="34" cy="73" r="4"/><circle cx="50" cy="73" r="4"/><circle cx="66" cy="73" r="4"/><path d="M4 96Q14 90 24 96T44 96T64 96T84 96T100 96"/>' },
   rakett: { sona: 'RAKETT', teemad: ['kosmos'], p: [[50, 4], [64, 22], [66, 62], [80, 82], [64, 77], [60, 88], [40, 88], [36, 77], [20, 82], [34, 62], [36, 22]],
     d: '<circle cx="50" cy="40" r="8"/><circle cx="50" cy="40" r="4.5"/><path d="M44 92L50 100L56 92"/>' },
@@ -798,7 +808,7 @@ const TAPIPILDID = {
     d: '<circle cx="50" cy="22" r="2.5"/><circle cx="50" cy="32" r="2.5"/><circle cx="50" cy="42" r="2.5"/><circle cx="50" cy="52" r="2.5"/>' },
   tulp: { sona: 'TULP', teemad: ['emadepaev', 'kevad'], p: [[26, 14], [38, 26], [50, 10], [62, 26], [74, 14], [76, 40], [66, 56], [54, 60], [54, 94], [46, 94], [46, 60], [34, 56], [24, 40]],
     d: '<path d="M46 86Q28 84 22 66Q40 68 46 80M54 80Q66 66 80 70Q74 84 54 88"/><path d="M38 28Q42 44 50 56M62 28Q58 44 50 56"/>' },
-  kink: { sona: 'KINK', teemad: ['joulud', 'sunnipaev'], p: [[14, 92], [14, 40], [30, 40], [22, 28], [26, 16], [40, 18], [50, 34], [60, 18], [74, 16], [78, 28], [70, 40], [86, 40], [86, 92]],
+  kink: { sona: 'KINK', teemad: ['joulud', 'synnipaev'], p: [[14, 92], [14, 40], [30, 40], [22, 28], [26, 16], [40, 18], [50, 34], [60, 18], [74, 16], [78, 28], [70, 40], [86, 40], [86, 92]],
     d: '<path d="M44 40V92M56 40V92M14 56H86"/><circle cx="50" cy="38" r="4"/>' },
   muna: { sona: 'MUNA', teemad: ['lihavotted', 'kevad'], f: n => [...Array(n)].map((_, i) => { const a = -Math.PI / 2 + (i / n) * Math.PI * 2; return [50 + 36 * Math.cos(a) * (0.84 + 0.16 * Math.sin(a)), 52 + 44 * Math.sin(a)]; }),
     d: '<path d="M18 50L26 42L34 50L42 42L50 50L58 42L66 50L74 42L82 50"/><path d="M20 66Q30 60 40 66T60 66T80 66"/><circle cx="40" cy="28" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="50" cy="80" r="3"/>' },
@@ -856,7 +866,9 @@ function loiguKaugus(px, py, [ax, ay], [bx, by]) {
 function tapiLeht(o, r) {
   const [lo, hi] = TAPI_ARV[o.vanus] || TAPI_ARV[6];
   const sobivad = Object.keys(TAPIPILDID).filter(k => !TAPIPILDID[k].p || TAPIPILDID[k].p.length <= hi);
-  const jarg = shuffle(rng(hash('tapid|' + o.seeme + '|' + o.vanus)), sobivad);
+  const rt = rng(hash('tapid|' + o.seeme + '|' + o.vanus));
+  const omad = sobivad.filter(k => TEEMA && (TEEMA.pildid.includes(k) || TAPIPILDID[k].teemad.includes(TEEMA.id)));
+  const jarg = [...shuffle(rt, omad), ...shuffle(rt, sobivad.filter(k => !omad.includes(k)))];
   const nimi = jarg[((o.lapseNr || 0) + (o.vahetus || 0)) % jarg.length], kuju = TAPIPILDID[nimi];
   const n = Math.max(kuju.p ? kuju.p.length : 12, lo + Math.floor(r() * (hi - lo + 1)));
   let pts = tapiPunktid(kuju, n);
@@ -947,7 +959,7 @@ function ruudustikuLeht(o, r) {
 
 function lugemiseLeht(o, r) {
   const m = 6;
-  const valik = shuffle(r, LYHIKESED).slice(0, m);
+  const valik = tj(r, LYHIKESED).slice(0, m);
   // Ükski pilt ei ole oma sõnaga samal real ega kõrvalreal.
   let parem = shuffle(r, valik);
   for (let katse = 0; katse < 500; katse++) {
@@ -973,7 +985,7 @@ function lugemiseLeht(o, r) {
 const SILBID = { oun: 1, pirn: 1, seen: 1, lill: 1, leht: 1, kabi: 2, toru: 2, paike: 2, pilv: 1, taht: 1, kala: 2, kass: 1, maja: 2, auto: 2, puu: 1, kuusk: 1, pall: 1, muna: 2, syda: 2, liblikas: 3, lumehelves: 4, jaatis: 2, vihmavari: 4, kell: 1, porgand: 2, kirss: 1, banaan: 2, sokk: 1, myts: 1, kuu: 1, konn: 1, hiir: 1, hammas: 2, janes: 2, lind: 1, nool: 1, redel: 2, uks: 1, uss: 1, vikerkaar: 3, amber: 2, amblik: 2, ohupall: 3, tort: 1, tool: 1, buss: 1, oks: 1, mustikas: 3, maasikas: 3 };
 function silpideLeht(o, r) {
   // Igast silpide arvust midagi.
-  const rühmad = [1, 2, 3, 4].map(n => shuffle(r, Object.keys(SILBID).filter(k => SILBID[k] === n)));
+  const rühmad = [1, 2, 3, 4].map(n => tj(r, Object.keys(PILDI_INFO).filter(k => PILDI_INFO[k][0] === n && !TUNDED.includes(k))));
   const valik = shuffle(r, [...rühmad[0].slice(0, 3), ...rühmad[1].slice(0, 3), ...rühmad[2].slice(0, 1), ...rühmad[3].slice(0, 1)]);
   let k = '';
   valik.forEach((p, i) => {
@@ -984,6 +996,133 @@ function silpideLeht(o, r) {
     for (let j = 0; j < 4; j++) k += `<circle cx="${x + 46 + j * 12}" cy="${y + 32}" r="4.5" fill="#fff" stroke="${INK}" stroke-width="0.5"/>`;
   });
   return [leht(o, 'Mitu silpi?', 'Ütle sõna ja plaksuta. Värvi nii mitu ringi, kui oli plaksu.', k)];
+}
+
+// --- Teemad ja mängud (lõika välja) ------------------------------------------
+
+/** [n] pilti, valitud teema omad eespool. */
+function teemaPildid(r, n, valja = []) {
+  return tj(r, LOENDA.filter(k => !valja.includes(k))).slice(0, n);
+}
+const TUNDED = ['roomus', 'kurb', 'vihane', 'yllatunud'];
+
+function loikeJooned(x0, y0, cols, rows, w, h) {
+  let d = '';
+  for (let c = 0; c <= cols; c++) d += `M${x0 + c * w} ${y0}V${y0 + rows * h}`;
+  for (let rr = 0; rr <= rows; rr++) d += `M${x0} ${y0 + rr * h}H${x0 + cols * w}`;
+  return `<path d="${d}" fill="none" stroke="${GREY}" stroke-width="0.4" stroke-dasharray="2 1.4"/>` +
+    tekst('✂', x0 - 1, y0 - 1.2, 4, { color: GREY });
+}
+
+/** Õõnsad tähed värvimiseks; pikk tervitus läheb mitmele reale. */
+function ooneTekst(t, cx, y, maxLaius, suurim) {
+  const sonad = t.split(' '), read = [];
+  let rida = '';
+  for (const s of sonad) {
+    if ((rida + ' ' + s).trim().length > 13 && rida) { read.push(rida); rida = s; } else rida = (rida + ' ' + s).trim();
+  }
+  read.push(rida);
+  const pikim = Math.max(...read.map(x => x.length));
+  const s = Math.min(suurim, maxLaius / (pikim * 0.7));
+  return read.map((rr, i) => `<text x="${cx}" y="${y + i * s * 1.12}" font-size="${s}" font-weight="700" text-anchor="middle" fill="#fff" stroke="${INK}" stroke-width="${s / 34}" stroke-linejoin="round" letter-spacing="${s * 0.03}" font-family="KK, sans-serif">${esc(rr)}</text>`).join('');
+}
+
+function kaardiLeht(o, r) {
+  const tervitus = TEEMA ? (TEEMA.tervitus || (TEEMA.lyhi || TEEMA.nimi).toLocaleUpperCase('et')) : 'PALJU ÕNNE!';
+  const pool = TEEMA ? TEEMA.pildid.filter(k => PILDID[k] && !TUNDED.includes(k)) : ['tort', 'kink', 'ohupall', 'syda', 'lill', 'taht', 'kuunal'];
+  const suured = pool.filter(k => !['lumehelves', 'kell', 'valk', 'piisk'].includes(k));
+  const p = pick(r, suured.slice(0, 3));
+  const pildid = [p, ...shuffle(r, pool.filter(k => k !== p))];
+  const read = Math.ceil(tervitus.length / 13);
+  let k = `<rect x="9" y="9" width="192" height="262" rx="6" fill="none" stroke="${GREY}" stroke-width="0.5" stroke-dasharray="2.4 1.6"/>`;
+  k += tekst('✂', 9, 7.4, 5, { color: GREY });
+  for (let i = 0; i < 7; i++) k += `<g class="o">${pilt(pildid[(i + 1) % pildid.length], 16 + i * 26, 16, 18)}</g>`;
+  k += ooneTekst(tervitus, 105, 62, 176, 26);
+  const yP = 62 + read * 26 * 0.9;
+  const s = Math.min(118, 228 - yP);
+  k += `<g class="o">${pilt(p, 105 - s / 2, yP, s, { joon: 2 })}</g>`;
+  k += tekst('KELLELE:', 22, 246, 4.4, { bold: true, color: GREEN, cls: 'c' });
+  k += `<line x1="46" y1="246" x2="188" y2="246" stroke="${GREY}" stroke-width="0.4"/>`;
+  k += tekst('TEGI:', 22, 262, 4.4, { bold: true, color: GREEN, cls: 'c' });
+  k += o.lapseNimi ? tekst(o.lapseNimi, 46, 261, 7, { bold: true }) : `<line x1="46" y1="262" x2="188" y2="262" stroke="${GREY}" stroke-width="0.4"/>`;
+  return [`<svg class="leht${o.mv ? ' bw' : ''}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">
+  <rect width="210" height="297" fill="#fff"/>${k}
+  <image href="tegija/ikoon.png" x="10" y="279" width="9" height="9"/>
+  ${tekst('Krapsik', 21, 285.4, 4.2, { bold: true, color: GREEN, cls: 'c' })}
+  ${tekst('Värvi kaart, lõika välja ja kingi · krapsik.ee/toolehed', 39, 285.2, 3, { color: GREY })}
+</svg>`];
+}
+
+const JOONISTA = ['Joonista ennast.', 'Joonista oma lemmikloom.', 'Joonista, mida sa täna tegid.', 'Joonista oma kodu.', 'Joonista oma sõber.', 'Joonista, mis sulle meeldib.'];
+function joonistaLeht(o, r) {
+  const ul = pick(r, (TEEMA && TEEMA.joonista) || JOONISTA);
+  let k = `<rect x="14" y="56" width="182" height="${o.vanus >= 5 ? 168 : 206}" rx="6" fill="#fff" stroke="${INK}" stroke-width="0.6"/>`;
+  if (TEEMA) {
+    const p = teemaPildid(r, 2, TUNDED);
+    k += `<g class="o">${pilt(p[0], 18, 60, 16)}</g><g class="o">${pilt(p[1], 176, 60, 16)}</g>`;
+  }
+  if (o.vanus >= 5) {
+    k += tekst('MIDA SA JOONISTASID?', 14, 236, 4, { bold: true, color: GREEN, cls: 'c' });
+    k += abijooned(14, 240, 182, 14) + abijooned(14, 256, 182, 14);
+  }
+  return [leht(o, 'Joonista ise', ul, k)];
+}
+
+function maluLeht(o, r) {
+  const [cols, rows] = o.vanus <= 3 ? [3, 4] : [4, 4];
+  const n = (cols * rows) / 2;
+  const pildid = teemaPildid(r, n, TUNDED.slice(1));
+  const kaardid = shuffle(r, [...pildid, ...pildid]);
+  const w = 186 / cols, h = 216 / rows, x0 = 12, y0 = 56;
+  let k = '';
+  kaardid.forEach((p, i) => {
+    const x = x0 + (i % cols) * w, y = y0 + Math.floor(i / cols) * h;
+    const sona = o.vanus >= 6, s = Math.min(w, h) - (sona ? 20 : 12);
+    k += pilt(p, x + (w - s) / 2, y + (sona ? 5 : (h - s) / 2), s);
+    if (sona) k += tekst(PILDID[p].sona, x + w / 2, y + h - 6, Math.min(5.4, (w - 6) / (PILDID[p].sona.length * 0.62)), { anchor: 'middle', bold: true });
+  });
+  k += loikeJooned(x0, y0, cols, rows, w, h);
+  return [leht(o, 'Mälumäng', 'Lõika kaardid välja. Pööra pildiga alla ja leia paarid.', k)];
+}
+
+function bingoLeht(o, r) {
+  const n = o.vanus <= 4 ? 3 : 4;
+  // Kõigil lastel sama pildikomplekt, kaart on igaühel oma.
+  const ryhm = rng(hash('bingo|' + o.seeme + '|' + (TEEMA ? TEEMA.id : '') + '|' + o.vanus));
+  const kogu = teemaPildid(ryhm, n * n + (n === 3 ? 3 : 4), TUNDED.slice(1));
+  const kaart = shuffle(r, kogu).slice(0, n * n);
+  const c = n === 3 ? 54 : 41, x0 = 105 - (n * c) / 2, y0 = 58;
+  let k = '';
+  kaart.forEach((p, i) => {
+    const x = x0 + (i % n) * c, y = y0 + Math.floor(i / n) * c;
+    if (n === 3 && i === 4) {
+      k += `<image href="tegija/ikoon.png" x="${x + 8}" y="${y + 8}" width="${c - 16}" height="${c - 16}"/>`;
+      return;
+    }
+    k += pilt(p, x + 6, y + 6, c - 12);
+  });
+  let d = '';
+  for (let i = 0; i <= n; i++) d += `M${x0 + i * c} ${y0}V${y0 + n * c}M${x0} ${y0 + i * c}H${x0 + n * c}`;
+  k += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="0.8"/>`;
+  k += tekst('BINGO', 105, y0 + n * c + 15, 12, { anchor: 'middle', bold: true, color: ORANGE, cls: 'c', spacing: 2 });
+  const yl = y0 + n * c + 25;
+  k += tekst('ÕPETAJALE – MÄNGUS ON NEED PILDID:', 14, yl, 3.2, { bold: true, color: GREY });
+  kogu.forEach((p, i) => { k += pilt(p, 14 + i * 9.2, yl + 2.5, 8.4); });
+  return [leht(o, 'Bingo', 'Õpetaja ütleb pildi nime. Kui see on sinu kaardil, kata see. Täis rida – BINGO!', k)];
+}
+
+function sonakaardiLeht(o, r) {
+  const pildid = tj(r, LOENDA.filter(k => [...PILDID[k].sona].length <= 9 && !TUNDED.includes(k))).slice(0, 8);
+  const w = 93, h = 54, x0 = 12, y0 = 56;
+  let k = '';
+  pildid.forEach((p, i) => {
+    const x = x0 + (i % 2) * w, y = y0 + Math.floor(i / 2) * h;
+    k += pilt(p, x + 6, y + 8, 38);
+    const t = PILDID[p].sona;
+    k += tekst(t, x + 68, y + h / 2 + 3, Math.min(9, 44 / (t.length * 0.62)), { anchor: 'middle', bold: true });
+  });
+  k += loikeJooned(x0, y0, 2, 4, w, h);
+  return [leht(o, 'Sõnakaardid', 'Lõika kaardid välja. Loe sõna ja vaata pilti.', k)];
 }
 
 // --- Kataloog ----------------------------------------------------------------
@@ -1021,7 +1160,12 @@ const TOOLEHED = [
   { id: 'sonad', nimi: 'Kirjuta sõnu', ryhm: 'Tähed ja keel', kirjeldus: 'Pilt ja sõna kirjutamiseks', vanus: [6, 6], teha: sonadeLeht },
   { id: 'lugemine', nimi: 'Loe ja ühenda', ryhm: 'Tähed ja keel', kirjeldus: 'Sõna ja õige pilt', vanus: [6, 6], teha: lugemiseLeht },
 
-  { id: 'diplom', nimi: 'Diplom', ryhm: 'Tunnustus', kirjeldus: 'Lapse nimega diplom', vanus: [2, 6], teha: (o) => [diplomiLeht(o)], segatav: false },
+  { id: 'joonista', nimi: 'Joonista ise', ryhm: 'Käeosavus ja värvimine', kirjeldus: 'Suur raam ja teema ülesanne', vanus: [2, 6], teha: joonistaLeht },
+  { id: 'malu', nimi: 'Mälumäng', ryhm: 'Mängud (lõika välja)', kirjeldus: 'Paarikaardid väljalõikamiseks', vanus: [3, 6], teha: maluLeht },
+  { id: 'bingo', nimi: 'Bingo', ryhm: 'Mängud (lõika välja)', kirjeldus: 'Igale lapsele oma bingokaart', vanus: [3, 6], teha: bingoLeht, alatiErinev: true },
+  { id: 'sonakaardid', nimi: 'Sõnakaardid', ryhm: 'Mängud (lõika välja)', kirjeldus: 'Pilt ja sõna seinale või mänguks', vanus: [4, 6], teha: sonakaardiLeht },
+  { id: 'kaart', nimi: 'Õnnitluskaart', ryhm: 'Kaardid ja tunnustus', kirjeldus: 'Tähtpäeva kaart värvimiseks', vanus: [2, 6], teha: kaardiLeht },
+  { id: 'diplom', nimi: 'Diplom', ryhm: 'Kaardid ja tunnustus', kirjeldus: 'Lapse nimega diplom', vanus: [2, 6], teha: (o) => [diplomiLeht(o)], segatav: false },
 ];
 
 const VANUSED = { 2: '2–3 a (sõim)', 3: '3–4 a', 4: '4–5 a', 5: '5–6 a', 6: '6–7 a (eelkool)' };
@@ -1032,9 +1176,11 @@ function koostaLehed(seaded) {
   const valitud = TOOLEHED.filter(t => seaded.lehed.includes(t.id));
   const tase = seaded.vanus <= 3 ? 1 : seaded.vanus <= 5 ? 2 : 3;
   const tulemus = [];
+  TEEMA = (typeof TEEMAD !== 'undefined' && TEEMAD.find(x => x.id === seaded.teema)) || null;
   const yks = (laps, li, t) => {
-    const k = t.id + '|' + (seaded.erinevad ? li : 0), v = (seaded.vahetus || {})[k] || 0;
-    const seed = hash(t.id + '|' + seaded.seeme + '|' + (seaded.erinevad ? li : 0) + (v ? '|v' + v : ''));
+    const eri = seaded.erinevad || t.alatiErinev;
+    const k = t.id + '|' + (eri ? li : 0), v = (seaded.vahetus || {})[k] || 0;
+    const seed = hash(t.id + '|' + seaded.seeme + '|' + (eri ? li : 0) + (v ? '|v' + v : '') + (TEEMA ? '|' + TEEMA.id : ''));
     const o = { ...seaded, tase, nimi: seaded.nimiLehel ? laps : '', lapseNimi: laps, lapseNr: seaded.erinevad ? li : 0, vahetus: v };
     if (t.id === 'nimi' || t.id === 'diplom') o.nimi = laps;
     return t.teha(o, rng(seed)).map(svg => ({ svg, laps, leht: t.nimi, k, v, segatav: t.segatav !== false }));

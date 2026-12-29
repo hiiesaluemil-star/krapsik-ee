@@ -95,6 +95,25 @@ label.row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(
 .vali .nr { font-size: 12px; font-weight: 700; color: var(--grey); min-width: 34px; text-align: center; }
 #lehed .pool::after { content: '✂'; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed #8a9a96; color: #8a9a96; font-size: 11px; line-height: 1; padding-top: 4px; padding-left: 2px; }
 @media (max-width: 700px) { #lehed figure.paar { grid-column: auto; } }
+.teema { position: relative; }
+.teema input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 11px 44px 11px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+.teema input:focus { outline: none; border-color: var(--green); }
+.teemaAva { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: var(--soft); color: var(--ink); border-radius: 8px; width: 32px; height: 32px; font-size: 16px; cursor: pointer; }
+.tlist { margin-top: 6px; max-height: 360px; overflow-y: auto; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 4px; }
+.tlist .tg { font-size: 12.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--grey); padding: 10px 10px 4px; }
+.tlist .ti { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; font-size: 15.5px; border: 0; background: none; padding: 8px 10px; border-radius: 8px; cursor: pointer; color: var(--ink); }
+.tlist .ti i { font-style: normal; width: 24px; text-align: center; }
+.tlist .ti span { margin-left: auto; font-size: 13px; color: var(--grey); white-space: nowrap; }
+.tlist .ti:hover, .tlist .ti.akt { background: var(--soft); }
+.tlist .ti.valitud { font-weight: 700; color: var(--green); }
+.tchip { display: flex; align-items: center; gap: 10px; margin-top: 10px; background: var(--soft); border: 2px solid var(--green); border-radius: 12px; padding: 8px 8px 8px 12px; }
+.tchip i { font-style: normal; font-size: 22px; }
+.tchip b { flex: 1; font-size: 17px; }
+.tchip button { border: 0; background: #fff; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; font-size: 14px; }
+.tsoov { font-size: 13px; color: var(--grey); margin: 10px 0 6px; }
+.tsoovid { display: flex; flex-wrap: wrap; gap: 6px; }
+.tsoovid button { font: inherit; font-size: 14px; border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.tsoovid button.on { border-color: var(--green); background: var(--soft); color: var(--green); font-weight: 700; }
 .empty { background: #fff; border-radius: 16px; padding: 40px 20px; text-align: center; color: var(--grey); grid-column: 1 / -1; }
 
 .promo { margin-top: 26px; background: var(--cream); border-radius: 16px; padding: 16px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
