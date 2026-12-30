@@ -21,8 +21,14 @@
       if (v.paev === PAEV && v.puuEdu) { s.edu = v.puuEdu; s.paev = PAEV; }
     } catch (e) { /* */ }
   }
-  s = { tundlikkus: 50, mrg: true, mrgHeli: 'kell', mrgTekst: '', sees: true, stseen: 'puu', eesmark: 20, edu: 0, paev: PAEV, kogud: {}, ...s };
-  if (s.paev !== PAEV) { s.paev = PAEV; s.edu = 0; }
+  if (s.eesmark && !s.aeg) { s.aeg = s.eesmark; s.arv = 1; } // varem oli ainult üks aeg ühe asja kohta
+  delete s.eesmark;
+  s = { tundlikkus: 50, mrg: true, mrgHeli: 'kell', mrgTekst: '', sees: true, stseen: 'puu', aeg: 20, arv: 4, tana: 0, edu: 0, paev: PAEV, kogud: {}, ...s };
+  if (s.paev !== PAEV) { s.paev = PAEV; s.edu = 0; s.tana = 0; }
+  // Õpetaja valib kogu aja ja mitu asja selle ajaga kasvab: üks asi kasvab aeg / arv minutiga.
+  const ees = () => s.aeg * 60 / s.arv;
+  const kestus = (sek) => { const m = Math.floor(sek / 60), sk = Math.round(sek % 60); return sk ? `${m} min ${sk} s` : `${m} minuti`; };
+  const mmss = (sek) => `${Math.floor(sek / 60)}:${String(Math.floor(sek % 60)).padStart(2, '0')}`;
   const hoia = () => { try { localStorage.setItem(VOTI, JSON.stringify(s)); } catch (e) { /* */ } };
   const $ = (id) => document.getElementById(id);
   const r1 = (v) => Math.round(v * 10) / 10;
@@ -303,7 +309,11 @@
   const STSEENID = { puu: PUU, muna: MUNA, kyynal: KYYNAL, lill: LILL, liblikas: LIBLIKAS, lumi: LUMI, taevas: TAEVAS, kalad: KALAD, mesi: MESI, kyla: KYLA };
   const sc = () => STSEENID[s.stseen] || PUU;
   const kogu = (id = s.stseen) => (s.kogud[id] = s.kogud[id] || { n: 0, korvid: 0 });
-  const MIN = [5, 10, 15, 20, 30, 45, 60];
+  const AJAD = [5, 10, 15, 20, 30, 45, 60], ARVUD = [1, 2, 3, 4, 5, 6, 8, 10];
+  // ühe asja nimi: [nimetav, osastav] – „1 õun“, „5 õuna“
+  const SONAD = { puu: ['õun', 'õuna'], muna: ['tibu', 'tibu'], kyynal: ['küünal', 'küünalt'], lill: ['lill', 'lille'], liblikas: ['liblikas', 'liblikat'], lumi: ['lumememm', 'lumememme'], taevas: ['täht', 'tähte'], kalad: ['kala', 'kala'], mesi: ['meepott', 'meepotti'], kyla: ['maja', 'maja'] };
+  const sona = () => SONAD[s.stseen] || SONAD.puu;
+  const arvSona = (n) => `${n} ${n === 1 ? sona()[0] : sona()[1]}`;
 
   // --- Helid ---
   let heli;
@@ -367,7 +377,7 @@
 
   // --- Pilt ---
   function pilt400() {
-    const S = sc(), g = kogu(), osa = Math.min(1, s.edu / (s.eesmark * 60));
+    const S = sc(), g = kogu(), osa = Math.min(1, s.edu / ees());
     let kog = ''; for (let i = 0; i < g.n && i < S.max; i++) kog += S.ese(i, g.korvid * S.max + i);
     const medal = g.korvid && S.korv ? S.korv(g.korvid) : '';
     return `<svg viewBox="0 0 400 330" class="puu ${F.olek || 'g'}" id="mfPilt" stroke="${INKC}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
@@ -376,10 +386,12 @@
   function valmis() {
     const S = sc(), g = kogu(), nr = g.korvid * S.max + g.n;
     let tekst = S.teade(nr);
-    g.n++; s.edu = 0;
+    g.n++; s.edu = 0; s.tana++;
+    if (s.tana === s.arv) tekst += s.arv === 1 ? ' Tubli, rühm!' : ` Kõik ${s.arv} on valmis. Tubli, rühm!`;
     if (g.n >= S.max) { g.korvid++; g.n = 0; tekst += ' ' + S.tais; }
     hoia();
     const k = juur && juur.querySelector('.puu-kast'); if (k) k.innerHTML = pilt400();
+    const t = $('pTana'); if (t) t.textContent = tanaTekst();
     naita('pidu', 'pidu', S.pidu(nr), tekst, 6500);
     kell(); F.vaikiKuni = performance.now() + 2600;
   }
@@ -410,7 +422,7 @@
     let r = 0; for (const v of a) r += v * v; r = Math.sqrt(r / a.length);
     const db = 20 * Math.log10(Math.max(r, 1e-5)) + 100;
     F.tase = F.tase * 0.85 + db * 0.15;
-    const piir = 40 + (90 - s.tundlikkus) * 0.45, nyyd = performance.now();
+    const piir = piiriTase(), nyyd = performance.now();
     const oma = nyyd < F.vaikiKuni, liigVali = !oma && F.tase > piir + 10;
     let olek = liigVali ? 'r' : F.tase > piir ? 'k' : 'g';
     if (liigVali) { if (nyyd - F.punane > 400) F.punaseAlgus = nyyd; F.punane = nyyd; }
@@ -421,12 +433,12 @@
     const dt = Math.min(1000, nyyd - (F.eelm || nyyd)); F.eelm = nyyd;
     if (s.sees) {
       s.edu += dt / 1000 * (olek === 'g' ? 1 : olek === 'k' ? 0.5 : 0);
-      if (s.edu >= s.eesmark * 60) valmis();
+      if (s.edu >= ees()) valmis();
       if (nyyd - F.hoitud > 5000) { F.hoitud = nyyd; hoia(); }
     }
     if (juur && $('fR')) {
       for (const k of ['r', 'k', 'g']) $('f' + k.toUpperCase()).classList.toggle('on', olek === k);
-      $('fTase').style.width = Math.max(0, Math.min(100, (F.tase - 20) * 1.4)) + '%';
+      $('fTase').style.width = ribaKoht(F.tase) + '%';
       $('fTase').style.background = olek === 'r' ? '#E53935' : olek === 'k' ? '#F9A825' : '#47766F';
       const S = sc();
       $('fTeade').textContent = s.sees
@@ -437,15 +449,19 @@
         const pe = $('mfPilt');
         if (pe) {
           pe.setAttribute('class', 'puu ' + olek);
-          const g = kogu(), osa = Math.min(1, s.edu / (s.eesmark * 60));
+          const g = kogu(), osa = Math.min(1, s.edu / ees());
           if (g.n < S.max) $('mfUus').innerHTML = S.kasvav(osa, g.n, g.korvid * S.max + g.n);
           $('pRiba').style.width = (osa * 100).toFixed(1) + '%';
-          $('pTekst').textContent = `${Math.floor(s.edu / 60)} / ${s.eesmark} min`;
+          $('pTekst').textContent = `${mmss(s.edu)} / ${mmss(ees())}`;
         }
       }
     }
     F.id = requestAnimationFrame(samm);
   }
+  // Tundlikkus 10 (vaikne ruum) … 90 (lärmakas ruum): mida vaiksem ruum, seda madalamalt läheb tuli kollaseks ja punaseks.
+  const piiriTase = () => 40 + (s.tundlikkus - 10) * 0.45;
+  const ribaKoht = (db) => Math.max(0, Math.min(100, (db - 20) * 1.4));
+  function margid() { const k = juur && juur.querySelector('.tase .mk.k'), r = juur && juur.querySelector('.tase .mk.r'); if (k) k.style.left = ribaKoht(piiriTase()) + '%'; if (r) r.style.left = ribaKoht(piiriTase() + 10) + '%'; }
   // Ekraan ei lähe mürafoori ajal tumedaks ega lukustu (kui brauser seda lubab).
   async function arkvel(jah) {
     try {
@@ -461,14 +477,15 @@
   }
 
   // --- Vaade ---
+  const tanaTekst = () => `Täna ${s.tana} / ${s.arv}`;
   function vaade() {
-    const osa = Math.min(1, s.edu / (s.eesmark * 60)), S = sc(), g = kogu();
+    const osa = Math.min(1, s.edu / ees()), S = sc(), g = kogu();
     return `<div class="foor"><div class="post"><i class="r" id="fR"></i><i class="k" id="fK"></i><i class="g" id="fG"></i></div>
       <div class="puuala">
         <div class="teade" id="fTeade">${F.voog ? '' : (s.sees ? 'Kui rühm on vaikne, ' + S.kasvab.charAt(0).toLowerCase() + S.kasvab.slice(1) : 'Mürafoor kuulab, kui vali on rühmas.')}</div>
-        <div class="tase"><b id="fTase"></b></div>
+        <div class="tase" title="Helitugevus. Kriipsud näitavad, kust algab kollane ja kust punane."><b id="fTase"></b><i class="mk k" style="left:${ribaKoht(piiriTase())}%"></i><i class="mk r" style="left:${ribaKoht(piiriTase() + 10)}%"></i></div>
         ${s.sees ? `<div class="puu-kast">${pilt400()}</div>
-        <div class="puu-edu">${g.korvid ? `<span class="mf-tahed" title="Mitu korda on pilt täis saanud">★ ${g.korvid}</span>` : ''}<span class="vaike">Järgmine kord</span><div class="riba"><b id="pRiba" style="width:${(osa * 100).toFixed(1)}%"></b></div><b id="pTekst">${Math.floor(s.edu / 60)} / ${s.eesmark} min</b></div>` : ''}
+        <div class="puu-edu">${g.korvid ? `<span class="mf-tahed" title="Mitu korda on pilt täis saanud">★ ${g.korvid}</span>` : ''}<span class="mf-tana" id="pTana" title="Mitu on täna valmis ja mitu on eesmärk">${tanaTekst()}</span><span class="vaike">Järgmine ${sona()[0]}</span><div class="riba"><b id="pRiba" style="width:${(osa * 100).toFixed(1)}%"></b></div><b id="pTekst">${mmss(s.edu)} / ${mmss(ees())}</b></div>` : ''}
         <div class="rida"><button type="button" class="nupp tais suur" data-mf="mik">${F.voog ? 'Lülita välja' : '🎤 Lülita sisse'}</button><button type="button" class="nupp suur mf-suur" data-mf="suur">⛶ Suur vaade</button><button type="button" class="nupp mf-sulge" data-mf="sulge">✕ Sulge suur vaade</button></div>
       </div></div>
       <div class="foor-all">
@@ -476,12 +493,15 @@
           <label class="mrg-lyliti"><input type="checkbox" data-mf="sees" ${s.sees ? 'checked' : ''}> <b>Pilt kasvab, kui rühm on vaikne</b></label>
           <div class="mrg-osa"${s.sees ? '' : ' hidden'}>
             <div class="stseenid">${Object.entries(STSEENID).map(([id, t]) => `<button type="button" data-mfstseen="${id}" class="${s.stseen === id ? 'on' : ''}"><svg viewBox="0 0 100 100" aria-hidden="true" stroke="${INKC}" stroke-linejoin="round" stroke-linecap="round">${t.pidu(0)}</svg>${t.nimi}${s.kogud[id] && (s.kogud[id].n || s.kogud[id].korvid) ? `<small>${s.kogud[id].n}/${t.max}${s.kogud[id].korvid ? ` · ★${s.kogud[id].korvid}` : ''}</small>` : ''}</button>`).join('')}</div>
-            <div class="rida"><span class="vaike">Uus asi tuleb, kui kokku saab</span>${MIN.map(m => `<button type="button" class="nupp vaikenupp${s.eesmark === m ? ' tais' : ''}" data-mfmin="${m}">${m} min</button>`).join('')}</div>
+            <div class="rida"><span class="vaike mf-silt">Aeg kokku</span>${AJAD.map(m => `<button type="button" class="nupp vaikenupp${s.aeg === m ? ' tais' : ''}" data-mfaeg="${m}">${m} min</button>`).join('')}</div>
+            <div class="rida"><span class="vaike mf-silt">Mitu ${sona()[1]} selle ajaga</span>${ARVUD.map(m => `<button type="button" class="nupp vaikenupp${s.arv === m ? ' tais' : ''}" data-mfarv="${m}">${m}</button>`).join('')}</div>
+            <div class="rida"><b class="mf-kokku">${s.aeg} minutiga ${arvSona(s.arv)}: ${s.arv === 1 ? 'kogu aja peale üks' : `üks iga ${kestus(ees())} järel`}.</b><button type="button" class="nupp vaikenupp" data-mf="uuskord">Alusta uut korda</button><span class="vaike">(täna valmis ${s.tana})</span></div>
             <span class="vaike">Roheline aeg loeb täies ulatuses, kollane pooleldi, punane ei loe. Valmis asjad jäävad pildile ka järgmisteks päevadeks. Kui pilt saab täis, saab rühm tähe ★ ja pilt hakkab uuesti täituma. Igal pildil on oma kogu.</span>
             <div class="rida"><button type="button" class="nupp vaikenupp" data-mf="otsast">Alusta „${S.nimi}“ otsast</button><span class="vaike">${S.nimi}: ${g.n} / ${S.max}${g.korvid ? `, täis ${g.korvid} korda` : ''}</span></div>
           </div>
         </div>
-        <label class="vaike">Tundlikkus: vaiksem ruum ← <input type="range" data-mf="tundl" min="10" max="90" value="${s.tundlikkus}"> → lärmakam ruum</label>
+        <div class="tundl"><label class="vaike">Tundlikkus: vaikne ruum ← <input type="range" data-mf="tundl" min="10" max="90" value="${s.tundlikkus}"> → lärmakas ruum</label>
+          <span class="vaike">Vasakul on mikrofon tundlikum: tuli läheb punaseks juba vaiksema hääle peale. Paremal lubab tuli rohkem häält. Kollane ja punane kriips helitugevuse ribal näitavad piire.</span></div>
         <div class="mrg-seaded">
           <label class="mrg-lyliti"><input type="checkbox" data-mf="mrg" ${s.mrg ? 'checked' : ''}> <b>Märguanne punase tule korral</b></label>
           <div class="mrg-osa"${s.mrg ? '' : ' hidden'}>
@@ -504,7 +524,9 @@
     else if (d.mf === 'proovi') { naitaMrg(); return; }
     else if (d.mf === 'otsast') { if (!confirm(`Kas alustada „${sc().nimi}“ otsast? Kõik selle pildi valmis asjad kaovad.`)) return; s.kogud[s.stseen] = { n: 0, korvid: 0 }; s.edu = 0; }
     else if (d.mfstseen) s.stseen = d.mfstseen;
-    else if (d.mfmin) s.eesmark = +d.mfmin;
+    else if (d.mfaeg) s.aeg = +d.mfaeg;
+    else if (d.mfarv) s.arv = +d.mfarv;
+    else if (d.mf === 'uuskord') { s.tana = 0; s.edu = 0; }
     else if (d.mfheli) { s.mrgHeli = d.mfheli; mrgHeli(); }
     else return;
     joonista();
@@ -516,7 +538,7 @@
   }
   function sisend(e) {
     const d = e.target.dataset; if (!d) return;
-    if (d.mf === 'tundl') { s.tundlikkus = +e.target.value; hoia(); }
+    if (d.mf === 'tundl') { s.tundlikkus = +e.target.value; margid(); hoia(); }
     if (d.mf === 'mrgtekst') { s.mrgTekst = e.target.value.slice(0, 80); hoia(); }
   }
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && suur) suurVaade(false); });
@@ -533,7 +555,7 @@
     },
     unmount() { if (suur) suurVaade(false); if (F.voog) valja(); peida('mrg'); juur = null; },
     // testimiseks: pilt antud stseeni, valmis asjade arvu ja kasvu osaga
-    proov(id, n, osa) { const v = { st: s.stseen, edu: s.edu, k: s.kogud[id] }; s.stseen = id; s.kogud[id] = { n, korvid: 1 }; s.edu = osa * s.eesmark * 60; const r = pilt400(); Object.assign(s, { stseen: v.st, edu: v.edu }); s.kogud[id] = v.k; if (!v.k) delete s.kogud[id]; return r; },
+    proov(id, n, osa) { const v = { st: s.stseen, edu: s.edu, k: s.kogud[id] }; s.stseen = id; s.kogud[id] = { n, korvid: 1 }; s.edu = osa * ees(); const r = pilt400(); Object.assign(s, { stseen: v.st, edu: v.edu }); s.kogud[id] = v.k; if (!v.k) delete s.kogud[id]; return r; },
     STSEENID,
   };
 })();

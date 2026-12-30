@@ -104,3 +104,12 @@ body.foor-suur .mf .puu-edu, body.foor-suur .mf .puuala .rida { justify-content:
 .mf-all a { color: var(--green-d); font-weight: 700; }
 .vaade .mf .puu-kast svg { max-height: 38vh; }
 @media (max-width: 760px) { .mf .foor .post { flex-direction: row; padding: 12px; border-radius: 30px; } .mf .foor .post i { width: 60px; height: 60px; } }
+.mf .tase { position: relative; height: 18px; border-radius: 9px; }
+.mf .tase .mk { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 2px; transition: left .2s; }
+.mf .tase .mk.k { background: #F9A825; }
+.mf .tase .mk.r { background: #E53935; }
+.mf .tundl { display: flex; flex-direction: column; gap: 4px; max-width: 880px; }
+.mf .tase .mk { box-shadow: 0 0 0 2px #fff; z-index: 1; }
+.mf .mf-tana { font-weight: 700; font-size: 18px; color: var(--green-d); background: var(--soft); border-radius: 10px; padding: 3px 10px; white-space: nowrap; }
+.mf .mf-silt { min-width: 150px; }
+.mf .mf-kokku { font-size: 17px; }
