@@ -8,7 +8,7 @@
   const PAEV = `${tana.getFullYear()}-${tana.getMonth() + 1}-${tana.getDate()}`;
   let s;
   try { s = JSON.parse(localStorage.getItem(VOTI) || '{}'); } catch (e) { s = {}; }
-  s = { nimed: [], kava: PAEVA_ALG, eemalda: true, tundlikkus: 50, ...s };
+  s = { nimed: [], kava: PAEVA_ALG, eemalda: true, tundlikkus: 50, mrg: true, mrgHeli: 'kell', mrgTekst: '', ...s };
   // Päevased asjad (kohalolek, ilm, tuju, tehtud) algavad iga päev otsast.
   if (s.paev !== PAEV) Object.assign(s, { paev: PAEV, kohal: null, ilm: [], kraad: null, tujud: {}, tehtud: [], loendur: 0, valitud: [] });
   const hoia = () => { try { localStorage.setItem(VOTI, JSON.stringify(s)); } catch (e) { /* */ } };
@@ -197,7 +197,59 @@
   }
 
   // --- Mürafoor -------------------------------------------------------------------------------
-  const F = { voog: null, ctx: null, an: null, id: 0, tase: 0, punane: 0 };
+  const F = { voog: null, ctx: null, an: null, id: 0, tase: 0, punane: 0, punaseAlgus: 0, viimaneMrg: -1e9, vaikiKuni: 0 };
+  // Märguanne: kui tuli on üle 1,5 s punane, näitab Krapsik viisakat palvet (ja soovi korral kõlab pehme heli).
+  // Uus märguanne tuleb kõige varem 12 s pärast. Oma heli ajal mikrofoni ei arvestata, et heli ise tuld ei süütaks.
+  const MRG_VAIKE = 'Palun räägime natuke vaiksemalt.';
+  const MRG_HELID = [['kell', 'Pehme kell'], ['ss', 'Tasane „šššš“'], ['pole', 'Ilma helita']];
+  const mrgTekst = () => (s.mrgTekst || '').trim() || MRG_VAIKE;
+  function mrgHeli() {
+    if (s.mrgHeli === 'pole') return 0;
+    try {
+      heli = heli || new (window.AudioContext || window.webkitAudioContext)();
+      if (heli.state === 'suspended') heli.resume();
+      const t0 = heli.currentTime + 0.05;
+      if (s.mrgHeli === 'ss') {
+        const n = Math.floor(heli.sampleRate * 1.8), buf = heli.createBuffer(1, n, heli.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        const src = heli.createBufferSource(), f = heli.createBiquadFilter(), g = heli.createGain();
+        src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 2800; f.Q.value = 0.9;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.35); g.gain.setValueAtTime(0.16, t0 + 1.1); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.75);
+        src.connect(f).connect(g).connect(heli.destination); src.start(t0); src.stop(t0 + 1.8);
+        return 2000;
+      }
+      [[988, 0], [784, 0.38]].forEach(([hz, t]) => {
+        const o = heli.createOscillator(), g = heli.createGain(), a = t0 + t;
+        o.type = 'sine'; o.frequency.value = hz;
+        g.gain.setValueAtTime(0.0001, a); g.gain.exponentialRampToValueAtTime(0.16, a + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, a + 1.3);
+        o.connect(g).connect(heli.destination); o.start(a); o.stop(a + 1.4);
+      });
+      return 1900;
+    } catch (e) { return 0; }
+  }
+  function mrgKiht() {
+    let k = $('mrg');
+    if (!k) {
+      k = document.createElement('div'); k.id = 'mrg'; k.className = 'mrg'; k.hidden = true; k.setAttribute('role', 'status');
+      k.innerHTML = `<div class="mrg-k"><svg viewBox="0 0 100 100" aria-hidden="true">${tegelane('krapsik', 'ilma', 10, 10, 80)}</svg><p id="mrgT"></p></div>`;
+      k.addEventListener('click', peidaMrg);
+      document.body.appendChild(k);
+    }
+    return k;
+  }
+  function naitaMrg() {
+    const k = mrgKiht();
+    $('mrgT').textContent = mrgTekst();
+    k.hidden = false; k.classList.remove('ara');
+    const kestus = mrgHeli(), nyyd = performance.now();
+    F.viimaneMrg = nyyd; F.vaikiKuni = nyyd + kestus + 600;
+    clearTimeout(naitaMrg.t); naitaMrg.t = setTimeout(peidaMrg, 5000);
+  }
+  function peidaMrg() {
+    const k = $('mrg'); if (!k || k.hidden) return;
+    clearTimeout(naitaMrg.t); k.classList.add('ara');
+    setTimeout(() => { k.hidden = true; k.classList.remove('ara'); }, 350);
+  }
   function joonistaFoor() {
     return `<div class="foor"><div class="post"><i class="r" id="fR"></i><i class="k" id="fK"></i><i class="g" id="fG"></i></div>
       <div style="display:flex;flex-direction:column;gap:14px">
@@ -205,6 +257,14 @@
         <div class="tase"><b id="fTase"></b></div>
         <div class="rida"><button type="button" class="nupp tais suur" id="fNupp">${F.voog ? 'Lülita välja' : '🎤 Lülita sisse'}</button></div>
         <label class="vaike">Tundlikkus: vaiksem ruum ← <input type="range" id="fTundl" min="10" max="90" value="${s.tundlikkus}"> → lärmakam ruum</label>
+        <div class="mrg-seaded">
+          <label class="mrg-lyliti"><input type="checkbox" id="mrgSees" ${s.mrg ? 'checked' : ''}> <b>Märguanne punase tule korral</b></label>
+          <div class="mrg-osa"${s.mrg ? '' : ' hidden'}>
+            <div class="rida"><span class="vaike">Heli:</span>${MRG_HELID.map(([k, t]) => `<button type="button" class="nupp vaikenupp${s.mrgHeli === k ? ' tais' : ''}" data-mrgheli="${k}">${t}</button>`).join('')}</div>
+            <label class="vaike mrg-tekst">Mida Krapsik ütleb (võid muuta)<input type="text" id="mrgTekst" maxlength="80" value="${esc(s.mrgTekst || '')}" placeholder="${MRG_VAIKE}"></label>
+            <div class="rida"><button type="button" class="nupp vaikenupp" data-mrgproovi="1">Proovi märguannet</button><span class="vaike">Märguanne tuleb, kui tuli on üle poolteise sekundi punane. Uuesti tuleb see kõige varem 12 sekundi pärast.</span></div>
+          </div>
+        </div>
         <p class="privaatne">🔒 Mikrofoni heli mõõdetakse ainult selles seadmes. Midagi ei salvestata ega saadeta kuhugi. Brauser küsib alguses luba.</p>
       </div></div>`;
   }
@@ -212,6 +272,8 @@
     try {
       F.voog = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
       F.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      heli = heli || new (window.AudioContext || window.webkitAudioContext)();
+      if (heli.state === 'suspended') heli.resume();
       F.an = F.ctx.createAnalyser(); F.an.fftSize = 1024;
       F.ctx.createMediaStreamSource(F.voog).connect(F.an);
       joonista(); foorSamm();
@@ -231,8 +293,12 @@
     F.tase = F.tase * 0.85 + db * 0.15;
     const piir = 40 + (90 - s.tundlikkus) * 0.45; // kollane alates sellest
     const nyyd = performance.now();
-    let olek = F.tase > piir + 10 ? 'r' : F.tase > piir ? 'k' : 'g';
-    if (olek === 'r') F.punane = nyyd; else if (nyyd - F.punane < 1500) olek = 'r';
+    const oma = nyyd < F.vaikiKuni; // märguande enda heli ajal mikrofoni ei usu
+    const liigVali = !oma && F.tase > piir + 10;
+    let olek = liigVali ? 'r' : F.tase > piir ? 'k' : 'g';
+    if (liigVali) { if (nyyd - F.punane > 400) F.punaseAlgus = nyyd; F.punane = nyyd; }
+    if (oma || nyyd - F.punane < 1500) olek = 'r';
+    if (s.mrg && liigVali && nyyd - F.punaseAlgus > 1500 && nyyd - F.viimaneMrg > 12000) naitaMrg();
     if (vaade === 'foor' && $('fR')) {
       for (const k of ['r', 'k', 'g']) $('f' + k.toUpperCase()).classList.toggle('on', olek === k);
       $('fTase').style.width = Math.max(0, Math.min(100, (F.tase - 20) * 1.4)) + '%';
@@ -288,6 +354,8 @@
     else if (b.id === 'keeruta') return keeruta();
     else if (d.rtyhi) { s.valitud = []; R_.viimane = ''; }
     else if (b.id === 'fNupp') { if (F.voog) { foorValja(); } else { foorSisse(); return; } }
+    else if (d.mrgheli) { s.mrgHeli = d.mrgheli; mrgHeli(); }
+    else if (d.mrgproovi) { naitaMrg(); return; }
     else if (d.uus) { const n = { ky: KYSIMUSED.length, li: LIISUSALMID.length, so: SORMEMANGUD.length }[d.uus]; s[d.uus] = (s[d.uus] + 1) % n; }
     else if (b.id === 'taisekraan') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); return; }
     else return;
@@ -295,8 +363,12 @@
   });
   document.addEventListener('change', (e) => {
     if (e.target.id === 'eemalda') { s.eemalda = e.target.checked; hoia(); }
+    if (e.target.id === 'mrgSees') { s.mrg = e.target.checked; hoia(); const o = document.querySelector('.mrg-osa'); if (o) o.hidden = !s.mrg; if (!s.mrg) peidaMrg(); }
   });
-  document.addEventListener('input', (e) => { if (e.target.id === 'fTundl') { s.tundlikkus = +e.target.value; hoia(); } });
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'fTundl') { s.tundlikkus = +e.target.value; hoia(); }
+    if (e.target.id === 'mrgTekst') { s.mrgTekst = e.target.value.slice(0, 80); hoia(); }
+  });
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (JOONISTA[h]) { vaade = h; joonista(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden && F.voog) { foorValja(); if (vaade === 'foor') joonista(); } });
   if (!document.documentElement.requestFullscreen) $('taisekraan').hidden = true;

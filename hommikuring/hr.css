@@ -130,3 +130,22 @@ textarea.nimekiri { width: 100%; min-height: 160px; font: inherit; font-size: 17
 .kysimus { font-size: clamp(30px, 3.6vw, 54px); font-weight: 700; line-height: 1.2; }
 .privaatne { font-size: 14px; color: var(--grey); }
 .peida[hidden] { display: none !important; }
+/* Mürafoori märguanne */
+.mrg-seaded { border-top: 2px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+.mrg-lyliti { display: flex; align-items: center; gap: 10px; font-size: 18px; cursor: pointer; }
+.mrg-lyliti input { width: 22px; height: 22px; accent-color: var(--green); }
+.mrg-osa { display: flex; flex-direction: column; gap: 10px; }
+.mrg-osa[hidden] { display: none; }
+.nupp.vaikenupp { font-size: 15px; padding: 6px 12px; border-radius: 11px; }
+.mrg-tekst { display: flex; flex-direction: column; gap: 4px; }
+.mrg-tekst input { font: inherit; font-size: 18px; color: var(--ink); padding: 9px 12px; border: 2px solid var(--line); border-radius: 12px; max-width: 520px; }
+.mrg-tekst input:focus { outline: none; border-color: var(--green); }
+.mrg { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(247, 245, 239, .82); backdrop-filter: blur(3px); cursor: pointer; animation: mrgSisse .35s ease-out; }
+.mrg[hidden] { display: none; }
+.mrg.ara { opacity: 0; transition: opacity .35s; }
+.mrg-k { background: #fff; border: 5px solid #E08A4F; border-radius: 36px; padding: clamp(20px, 3vw, 40px) clamp(24px, 4vw, 60px); display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: min(90vw, 900px); box-shadow: 0 12px 40px rgba(38, 54, 51, .18); animation: mrgPop .5s cubic-bezier(.3, 1.5, .5, 1); }
+.mrg-k svg { width: min(34vh, 280px); height: auto; }
+.mrg-k p { margin: 0; font-size: clamp(30px, 4.6vw, 68px); font-weight: 700; color: var(--ink); text-align: center; line-height: 1.15; }
+@keyframes mrgSisse { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mrgPop { from { transform: scale(.85); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .mrg, .mrg-k { animation: none; } }
