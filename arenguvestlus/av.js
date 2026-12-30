@@ -363,6 +363,8 @@
   const ALG = { vanus: 4, mv: 0, logo: true, ruum: 'tava', lasteaed: '', opetaja: '', koht: '', kestus: '30 minutit', kontakt: '', nimed: '', koopiad: 1, oma: { vanem: [], laps: [] } };
   let s = eel('aasta', ALG);
   try { const m = JSON.parse(localStorage.getItem(VOTI) || 'null'); if (m) s = { ...s, ...m, nimed: '', oma: { vanem: [], laps: [], ...(m.oma || {}) } }; } catch (e) { /* */ }
+  if (location.hash === '#kool' && !kool(s)) s = eel('kaasta', { ...s, vanus: 7 });
+  else if (location.hash === '#lasteaed' && kool(s)) s = eel('aasta', { ...s, vanus: 4 });
   const avatud = new Set();
   const hoia = () => { try { const { nimed, ...m } = s; localStorage.setItem(VOTI, JSON.stringify(m)); } catch (e) { /* */ } };
 
