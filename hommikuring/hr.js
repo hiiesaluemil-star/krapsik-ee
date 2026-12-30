@@ -8,9 +8,10 @@
   const PAEV = `${tana.getFullYear()}-${tana.getMonth() + 1}-${tana.getDate()}`;
   let s;
   try { s = JSON.parse(localStorage.getItem(VOTI) || '{}'); } catch (e) { s = {}; }
-  s = { nimed: [], kava: PAEVA_ALG, eemalda: true, tundlikkus: 50, mrg: true, mrgHeli: 'kell', mrgTekst: '', ...s };
+  s = { nimed: [], kava: PAEVA_ALG, eemalda: true, tundlikkus: 50, mrg: true, mrgHeli: 'kell', mrgTekst: '', puuSees: true, puuEesmark: 20, puuEdu: 0, ...s };
+  s.puu = { viljad: [], korvid: 0, kokku: 0, ...(s.puu || {}) };
   // Päevased asjad (kohalolek, ilm, tuju, tehtud) algavad iga päev otsast.
-  if (s.paev !== PAEV) Object.assign(s, { paev: PAEV, kohal: null, ilm: [], kraad: null, tujud: {}, tehtud: [], loendur: 0, valitud: [] });
+  if (s.paev !== PAEV) Object.assign(s, { paev: PAEV, kohal: null, ilm: [], kraad: null, tujud: {}, tehtud: [], loendur: 0, valitud: [], puuEdu: 0 });
   const hoia = () => { try { localStorage.setItem(VOTI, JSON.stringify(s)); } catch (e) { /* */ } };
   const svg = (inner, vb = '0 0 100 100') => `<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
   const P = (k) => PILDID[k] ? svg(pilt(k, 4, 4, 92)) : '';
@@ -250,13 +251,108 @@
     clearTimeout(naitaMrg.t); k.classList.add('ara');
     setTimeout(() => { k.hidden = true; k.classList.remove('ara'); }, 350);
   }
+  // --- Vaikne puu: kui rühm on vaikne, kasvab puule vili. Iga täis eesmärk jätab puule ühe vilja (ka järgmisteks päevadeks).
+  const PUU_ERI = ['liblikas', 'lind', 'lepatriinu', 'mesilane', 'lill'].filter(k => PILDID[k]);
+  const PUU_TEATED = { oun: 'Puule kasvas õun!', liblikas: 'Puule lendas liblikas!', lind: 'Puule lendas lind!', lepatriinu: 'Puule ronis lepatriinu!', mesilane: 'Puule lendas mesilane!', lill: 'Puule puhkes lill!' };
+  const PUU_MIN = [5, 10, 15, 20, 30, 45, 60];
+  const VOOV = [[200, 118, 92], [122, 150, 62], [278, 150, 62], [152, 88, 58], [248, 88, 58], [200, 178, 62]];
+  const PESAD = (() => {
+    const out = [];
+    for (let r = 0, y = 54; y <= 226; y += 38, r++) for (let x = 86 + (r % 2) * 21; x <= 316; x += 42) if (VOOV.some(([cx, cy, rr]) => Math.hypot(x - cx, y - cy) < rr - 20)) out.push([x, y]);
+    return out.map((p, i) => [p, (i * 37 + 11) % 97]).sort((a, b) => a[1] - b[1]).map(a => a[0]).slice(0, 30);
+  })();
+  const viliTyyp = (n) => (n % 6 === 5 && PUU_ERI.length) ? PUU_ERI[Math.floor(n / 6) % PUU_ERI.length] : 'oun';
+  const segaVarv = (a, b, q) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.substr(1 + i, 2), 16) * (1 - q) + parseInt(b.substr(1 + i, 2), 16) * q).toString(16).padStart(2, '0')).join('');
+  const oun = (x, y, r, c = '#e53935') => `<circle fill="${c}" stroke-width="3" cx="${x}" cy="${y}" r="${r.toFixed(1)}"/><path fill="none" stroke-width="3" d="M${x} ${(y - r + 2).toFixed(1)}q1 -6 4 -8"/><path fill="#66bb6a" stroke-width="2.2" d="M${x + 3} ${(y - r - 4).toFixed(1)}q7 -7 13 -2q-7 6 -13 2z"/><path fill="none" stroke="#fff" stroke-width="2.6" d="M${(x - r * 0.55).toFixed(1)} ${(y - r * 0.1).toFixed(1)}q1 -5 5 -6"/>`;
+  const vili = (t, x, y, k = 1) => t === 'oun' ? oun(x, y, 13 * k) : pilt(t, x - 18 * k, y - 18 * k, 36 * k, { joon: 3.5 });
+  function kasvav(t, p, x, y) {
+    if (t !== 'oun') return p < 0.5 ? `<circle fill="#fff59d" stroke-width="2" cx="${x}" cy="${y}" r="${(3 + p * 12).toFixed(1)}"/>` : `<g opacity="${(0.4 + 0.6 * (p - 0.5) * 2).toFixed(2)}">${vili(t, x, y, 0.4 + 0.6 * (p - 0.5) * 2)}</g>`;
+    if (p < 0.25) return `<circle fill="#7cb342" stroke-width="2.4" cx="${x}" cy="${y}" r="${(3 + p * 24).toFixed(1)}"/>`;
+    if (p < 0.55) { const q = (p - 0.25) / 0.3, d = 4 + 4 * q, r = 3.5 + 3.5 * q; return [0, 72, 144, 216, 288].map(a => `<circle fill="#f8bbd0" stroke-width="2" cx="${(x + d * Math.sin(a * Math.PI / 180)).toFixed(1)}" cy="${(y - d * Math.cos(a * Math.PI / 180)).toFixed(1)}" r="${r.toFixed(1)}"/>`).join('') + `<circle fill="#fdd835" stroke-width="2" cx="${x}" cy="${y}" r="${(2.5 + q).toFixed(1)}"/>`; }
+    if (p < 0.85) return oun(x, y, 7 + 5 * (p - 0.55) / 0.3, '#9ccc65');
+    const q = (p - 0.85) / 0.15; return oun(x, y, 12 + q, segaVarv('#9ccc65', '#e53935', q));
+  }
+  function puuSvg() {
+    const v = s.puu.viljad, korv = s.puu.korvid;
+    return `<svg viewBox="0 0 400 330" class="puu" id="puuSvg" stroke="#263633" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <g class="paike" stroke-width="4">${kiired(56, 52, 31, 44, 10)}<circle fill="#ffd54f" cx="56" cy="52" r="24"/></g>
+      <g class="pilv" stroke-width="4"><path fill="#cfd8dc" d="M314 76c-16 0-18-22-2-24c2-18 28-22 36-6c14-6 30 6 24 20c14 2 13 22-2 22z"/><path fill="none" stroke="#1e88e5" d="M322 92l-4 9M340 92l-4 9M358 92l-4 9"/></g>
+      <path fill="#9ccc65" stroke-width="4" d="M6 302Q200 284 394 302V328H6Z"/>
+      <path fill="#8d6e63" stroke-width="4" d="M184 306C190 272 190 238 186 204L168 182L178 175L196 194L199 164L211 164L213 194L231 175L241 183L222 205C218 240 216 274 222 306Z"/>
+      <g id="puuVoov">${VOOV.map(([x, y, r]) => `<circle fill="#5cae4f" stroke-width="8" cx="${x}" cy="${y}" r="${r}"/>`).join('')}${VOOV.map(([x, y, r]) => `<circle fill="#5cae4f" stroke="none" cx="${x}" cy="${y}" r="${r}"/>`).join('')}
+        <path fill="none" stroke="#3e8e41" stroke-width="4" d="M150 70q12 -8 24 0M238 64q12 -8 24 0M104 150q10 -8 20 0M280 140q10 -8 20 0M196 200q12 -8 24 0"/>
+        <g id="puuViljad">${v.map((t, i) => PESAD[i] ? vili(t, ...PESAD[i]) : '').join('')}</g><g id="puuUus"></g></g>
+      ${tegelane('krapsik', 'ilma', 262, 216, 80)}
+      ${korv ? `<g stroke-width="4"><circle fill="#e53935" cx="44" cy="270" r="9"/><circle fill="#e53935" cx="62" cy="266" r="9"/><circle fill="#e53935" cx="80" cy="270" r="9"/><path fill="none" d="M34 276q28 -36 56 0"/><path fill="#c58b4b" d="M26 276h72l-9 28h-54z"/><text x="62" y="297" stroke="none" fill="#fff" font-size="17" font-weight="700" text-anchor="middle" font-family="KK, sans-serif">${korv}</text></g>` : ''}
+    </svg>`;
+  }
+  const puuVilju = () => s.puu.viljad.length + s.puu.korvid * PESAD.length;
+  function puuValmis() {
+    const t = viliTyyp(s.puu.kokku);
+    s.puu.kokku++; s.puu.viljad.push(t); s.puuEdu = 0;
+    let tekst = PUU_TEATED[t] || PUU_TEATED.oun;
+    if (s.puu.viljad.length >= PESAD.length) { s.puu.korvid++; s.puu.viljad = []; tekst += ' Puu on täis, korjame saagi korvi!'; }
+    hoia();
+    if (vaade === 'foor') { const k = document.querySelector('.puu-kast'); if (k) k.innerHTML = puuSvg(); }
+    pidu(t, tekst);
+  }
+  function pidu(t, tekst) {
+    let k = $('pidu');
+    if (!k) { k = document.createElement('div'); k.id = 'pidu'; k.className = 'mrg pidu'; k.setAttribute('role', 'status'); k.addEventListener('click', () => { k.hidden = true; }); document.body.appendChild(k); }
+    k.innerHTML = `<div class="mrg-k"><svg viewBox="0 0 100 100" aria-hidden="true" stroke="#263633" stroke-linejoin="round" stroke-linecap="round">${t === 'oun' ? oun(50, 54, 34) : vili(t, 50, 50, 2.4)}</svg><p>${esc(tekst)}</p></div>`;
+    k.hidden = false;
+    kell(); F.vaikiKuni = performance.now() + 2600;
+    clearTimeout(pidu.t); pidu.t = setTimeout(() => { k.hidden = true; }, 6500);
+  }
+  function puuSamm(olek, nyyd) {
+    const dt = Math.min(1000, nyyd - (F.eelm || nyyd)); F.eelm = nyyd;
+    if (!s.puuSees) return;
+    s.puuEdu += dt / 1000 * (olek === 'g' ? 1 : olek === 'k' ? 0.5 : 0);
+    if (s.puuEdu >= s.puuEesmark * 60) { puuValmis(); return; }
+    if (nyyd - (F.hoitud || 0) > 5000) { F.hoitud = nyyd; hoia(); }
+    if (vaade !== 'foor' || nyyd - (F.joon || 0) < 250) return;
+    F.joon = nyyd;
+    const svgEl = $('puuSvg'); if (!svgEl) return;
+    svgEl.setAttribute('class', 'puu ' + olek);
+    const p = Math.min(1, s.puuEdu / (s.puuEesmark * 60)), pesa = PESAD[s.puu.viljad.length];
+    if (pesa) $('puuUus').innerHTML = kasvav(viliTyyp(s.puu.kokku), p, ...pesa);
+    $('pRiba').style.width = (p * 100).toFixed(1) + '%';
+    $('pTekst').textContent = `${Math.floor(s.puuEdu / 60)} / ${s.puuEesmark} min`;
+  }
+  // Ekraan ei lähe mürafoori ajal tumedaks ega lukustu (kui brauser seda lubab).
+  async function arkvel(jah) {
+    try {
+      if (jah && !F.lukk && 'wakeLock' in navigator && document.visibilityState === 'visible') { F.lukk = await navigator.wakeLock.request('screen'); F.lukk.addEventListener('release', () => { F.lukk = null; }); }
+      if (!jah && F.lukk) { await F.lukk.release(); F.lukk = null; }
+    } catch (e) { /* brauser ei luba */ }
+  }
+  let suur = false;
+  function suurVaade(jah) {
+    suur = jah; document.body.classList.toggle('foor-suur', jah);
+    if (jah) { if (document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); }
+    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    arkvel(jah || !!F.voog);
+  }
   function joonistaFoor() {
+    const p = Math.min(1, s.puuEdu / (s.puuEesmark * 60));
     return `<div class="foor"><div class="post"><i class="r" id="fR"></i><i class="k" id="fK"></i><i class="g" id="fG"></i></div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="teade" id="fTeade">${F.voog ? '' : 'Mürafoor kuulab, kui vali on rühmas.'}</div>
+      <div class="puuala">
+        <div class="teade" id="fTeade">${F.voog ? '' : (s.puuSees ? 'Kui rühm on vaikne, kasvab puule vili.' : 'Mürafoor kuulab, kui vali on rühmas.')}</div>
         <div class="tase"><b id="fTase"></b></div>
-        <div class="rida"><button type="button" class="nupp tais suur" id="fNupp">${F.voog ? 'Lülita välja' : '🎤 Lülita sisse'}</button></div>
+        ${s.puuSees ? `<div class="puu-kast">${puuSvg()}</div>
+        <div class="puu-edu"><span class="vaike">Järgmine vili</span><div class="riba"><b id="pRiba" style="width:${(p * 100).toFixed(1)}%"></b></div><b id="pTekst">${Math.floor(s.puuEdu / 60)} / ${s.puuEesmark} min</b></div>` : ''}
+        <div class="rida"><button type="button" class="nupp tais suur" id="fNupp">${F.voog ? 'Lülita välja' : '🎤 Lülita sisse'}</button><button type="button" class="nupp suur" id="fSuur">⛶ Suur vaade</button><button type="button" class="nupp" id="fSuurValja">✕ Sulge suur vaade</button></div>
+      </div></div>
+      <div class="foor-all">
         <label class="vaike">Tundlikkus: vaiksem ruum ← <input type="range" id="fTundl" min="10" max="90" value="${s.tundlikkus}"> → lärmakam ruum</label>
+        <div class="mrg-seaded">
+          <label class="mrg-lyliti"><input type="checkbox" id="puuSees" ${s.puuSees ? 'checked' : ''}> <b>Vaikne puu</b></label>
+          <div class="mrg-osa"${s.puuSees ? '' : ' hidden'}>
+            <div class="rida"><span class="vaike">Uus vili kasvab, kui kokku saab</span>${PUU_MIN.map(m => `<button type="button" class="nupp vaikenupp${s.puuEesmark === m ? ' tais' : ''}" data-puumin="${m}">${m} min</button>`).join('')}</div>
+            <span class="vaike">Roheline aeg loeb täies ulatuses, kollane pooleldi, punane ei loe. Vili jääb puule ka järgmisteks päevadeks, iga kuues on üllatus. Puul on praegu ${s.puu.viljad.length} ${s.puu.viljad.length === 1 ? 'vili' : 'vilja'}${s.puu.korvid ? `, korvis ${s.puu.korvid} täis puu saaki` : ''}.</span>
+            <div class="rida"><button type="button" class="nupp vaikenupp" data-puuotsast="1">Alusta puud otsast</button></div>
+          </div>
+        </div>
         <div class="mrg-seaded">
           <label class="mrg-lyliti"><input type="checkbox" id="mrgSees" ${s.mrg ? 'checked' : ''}> <b>Märguanne punase tule korral</b></label>
           <div class="mrg-osa"${s.mrg ? '' : ' hidden'}>
@@ -265,8 +361,8 @@
             <div class="rida"><button type="button" class="nupp vaikenupp" data-mrgproovi="1">Proovi märguannet</button><span class="vaike">Märguanne tuleb, kui tuli on üle poolteise sekundi punane. Uuesti tuleb see kõige varem 12 sekundi pärast.</span></div>
           </div>
         </div>
-        <p class="privaatne">🔒 Mikrofoni heli mõõdetakse ainult selles seadmes. Midagi ei salvestata ega saadeta kuhugi. Brauser küsib alguses luba.</p>
-      </div></div>`;
+        <p class="privaatne">🔒 Mikrofoni heli mõõdetakse ainult selles seadmes. Midagi ei salvestata ega saadeta kuhugi. Brauser küsib alguses luba. Kui mürafoor töötab, ei lähe ekraan tumedaks.</p>
+      </div>`;
   }
   async function foorSisse() {
     try {
@@ -276,14 +372,15 @@
       if (heli.state === 'suspended') heli.resume();
       F.an = F.ctx.createAnalyser(); F.an.fftSize = 1024;
       F.ctx.createMediaStreamSource(F.voog).connect(F.an);
-      joonista(); foorSamm();
+      F.eelm = 0; joonista(); foorSamm(); arkvel(true);
     } catch (e) { F.voog = null; joonista(); $('fTeade').textContent = 'Mikrofoni ei saanud kasutada. Luba mikrofon brauseri aadressiriba juures ja proovi uuesti.'; }
   }
   function foorValja() {
     cancelAnimationFrame(F.id);
     if (F.voog) F.voog.getTracks().forEach(t => t.stop());
     if (F.ctx) F.ctx.close();
-    Object.assign(F, { voog: null, ctx: null, an: null, tase: 0 });
+    Object.assign(F, { voog: null, ctx: null, an: null, tase: 0, eelm: 0 });
+    hoia(); arkvel(suur);
   }
   function foorSamm() {
     if (!F.an) return;
@@ -297,13 +394,17 @@
     const liigVali = !oma && F.tase > piir + 10;
     let olek = liigVali ? 'r' : F.tase > piir ? 'k' : 'g';
     if (liigVali) { if (nyyd - F.punane > 400) F.punaseAlgus = nyyd; F.punane = nyyd; }
-    if (oma || nyyd - F.punane < 1500) olek = 'r';
+    if (oma) olek = F.olek || 'g'; else if (nyyd - F.punane < 1500) olek = 'r';
+    if (!oma) F.olek = olek;
     if (s.mrg && liigVali && nyyd - F.punaseAlgus > 1500 && nyyd - F.viimaneMrg > 12000) naitaMrg();
+    puuSamm(olek, nyyd);
     if (vaade === 'foor' && $('fR')) {
       for (const k of ['r', 'k', 'g']) $('f' + k.toUpperCase()).classList.toggle('on', olek === k);
       $('fTase').style.width = Math.max(0, Math.min(100, (F.tase - 20) * 1.4)) + '%';
       $('fTase').style.background = olek === 'r' ? '#E53935' : olek === 'k' ? '#F9A825' : '#47766F';
-      $('fTeade').textContent = olek === 'r' ? 'Liiga vali! Hingame sügavalt sisse ja välja.' : olek === 'k' ? 'Natuke vaiksemalt, palun.' : 'Hästi! Selline hääl sobib.';
+      $('fTeade').textContent = s.puuSees
+        ? (olek === 'r' ? 'Liiga vali! Puu ootab vaikust.' : olek === 'k' ? 'Natuke vaiksemalt, siis kasvab puu kiiremini.' : 'Hästi! Puu kasvab.')
+        : (olek === 'r' ? 'Liiga vali! Hingame sügavalt sisse ja välja.' : olek === 'k' ? 'Natuke vaiksemalt, palun.' : 'Hästi! Selline hääl sobib.');
     }
     F.id = requestAnimationFrame(foorSamm);
   }
@@ -322,8 +423,12 @@
 
   // --- Üldine ---------------------------------------------------------------------------------
   const JOONISTA = { tana: joonistaTana, ilm: joonistaIlm, kes: joonistaKes, tuju: joonistaTuju, kava: joonistaKava, taimer: joonistaTaimer, ratas: joonistaRatas, foor: joonistaFoor, salm: joonistaSalm };
-  function joonista() { sakid(); $('vaade').innerHTML = JOONISTA[vaade](); hoia(); }
-  function vali(v) { if (v === vaade) return; if (vaade === 'foor' && F.voog) foorValja(); vaade = v; history.replaceState(null, '', '#' + v); joonista(); window.scrollTo(0, 0); }
+  function joonista() {
+    sakid(); $('vaade').innerHTML = JOONISTA[vaade]();
+    if (vaade === 'foor' && $('puuUus')) { const pesa = PESAD[s.puu.viljad.length]; if (pesa) $('puuUus').innerHTML = kasvav(viliTyyp(s.puu.kokku), Math.min(1, s.puuEdu / (s.puuEesmark * 60)), ...pesa); }
+    hoia();
+  }
+  function vali(v) { if (v === vaade) return; if (suur) suurVaade(false); if (vaade === 'foor' && F.voog) foorValja(); vaade = v; history.replaceState(null, '', '#' + v); joonista(); window.scrollTo(0, 0); }
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
@@ -354,6 +459,10 @@
     else if (b.id === 'keeruta') return keeruta();
     else if (d.rtyhi) { s.valitud = []; R_.viimane = ''; }
     else if (b.id === 'fNupp') { if (F.voog) { foorValja(); } else { foorSisse(); return; } }
+    else if (b.id === 'fSuur') { suurVaade(true); return; }
+    else if (b.id === 'fSuurValja') { suurVaade(false); return; }
+    else if (d.puumin) s.puuEesmark = +d.puumin;
+    else if (d.puuotsast) { if (!confirm('Kas alustada puud otsast? Kõik kasvanud viljad kaovad puult.')) return; s.puu = { viljad: [], korvid: 0, kokku: 0 }; s.puuEdu = 0; }
     else if (d.mrgheli) { s.mrgHeli = d.mrgheli; mrgHeli(); }
     else if (d.mrgproovi) { naitaMrg(); return; }
     else if (d.uus) { const n = { ky: KYSIMUSED.length, li: LIISUSALMID.length, so: SORMEMANGUD.length }[d.uus]; s[d.uus] = (s[d.uus] + 1) % n; }
@@ -363,13 +472,16 @@
   });
   document.addEventListener('change', (e) => {
     if (e.target.id === 'eemalda') { s.eemalda = e.target.checked; hoia(); }
-    if (e.target.id === 'mrgSees') { s.mrg = e.target.checked; hoia(); const o = document.querySelector('.mrg-osa'); if (o) o.hidden = !s.mrg; if (!s.mrg) peidaMrg(); }
+    if (e.target.id === 'puuSees') { s.puuSees = e.target.checked; joonista(); return; }
+    if (e.target.id === 'mrgSees') { s.mrg = e.target.checked; if (!s.mrg) peidaMrg(); joonista(); }
   });
   document.addEventListener('input', (e) => {
     if (e.target.id === 'fTundl') { s.tundlikkus = +e.target.value; hoia(); }
     if (e.target.id === 'mrgTekst') { s.mrgTekst = e.target.value.slice(0, 80); hoia(); }
   });
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (JOONISTA[h]) { vaade = h; joonista(); } });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && suur) suurVaade(false); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && suur) arkvel(true); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && F.voog) { foorValja(); if (vaade === 'foor') joonista(); } });
   if (!document.documentElement.requestFullscreen) $('taisekraan').hidden = true;
   Promise.all([document.fonts.load('400 10px KK'), document.fonts.load('700 10px KK')]).finally(joonista);

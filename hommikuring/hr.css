@@ -149,3 +149,32 @@ textarea.nimekiri { width: 100%; min-height: 160px; font: inherit; font-size: 17
 @keyframes mrgSisse { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mrgPop { from { transform: scale(.85); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .mrg, .mrg-k { animation: none; } }
+/* Vaikne puu ja suur vaade */
+.foor { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.puuala { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.puu-kast svg { display: block; width: 100%; height: auto; max-height: 40vh; }
+.puu .paike, .puu .pilv { opacity: 0; transition: opacity .8s; }
+.puu.g .paike, .puu.r .pilv { opacity: 1; }
+.puu.k .paike { opacity: .45; }
+.puu #puuVoov { transform-box: fill-box; transform-origin: 50% 100%; }
+.puu.g #puuVoov { animation: puuKiik 3.2s ease-in-out infinite alternate; }
+@keyframes puuKiik { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+.puu-edu { display: flex; align-items: center; gap: 12px; }
+.puu-edu .riba { flex: 1; height: 18px; background: #EEF1F0; border-radius: 9px; overflow: hidden; max-width: 520px; }
+.puu-edu .riba b { display: block; height: 100%; background: linear-gradient(90deg, #9ccc65, #43a047); border-radius: 9px; transition: width .3s; }
+.puu-edu > b { font-size: 20px; white-space: nowrap; }
+.foor-all { display: flex; flex-direction: column; gap: 12px; }
+#fSuurValja { display: none; }
+.pidu .mrg-k { border-color: #43A047; }
+body.foor-suur .top, body.foor-suur nav.tabs, body.foor-suur .foor-all, body.foor-suur #fSuur, body.foor-suur .tase { display: none; }
+body.foor-suur main { padding: 0; }
+body.foor-suur .vaade { border-radius: 0; box-shadow: none; padding: 2vh 3vw; }
+body.foor-suur #fSuurValja { display: inline-block; position: fixed; top: 12px; right: 12px; opacity: .55; }
+body.foor-suur #fSuurValja:hover { opacity: 1; }
+body.foor-suur .foor { flex: 1; }
+body.foor-suur .foor .post i { width: min(22vh, 170px); height: min(22vh, 170px); }
+body.foor-suur .puu-kast svg { max-height: 60vh; }
+body.foor-suur .teade { font-size: clamp(28px, 3.6vw, 54px); text-align: center; }
+body.foor-suur .puu-edu { justify-content: center; }
+body.foor-suur .puuala .rida { justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .puu.g #puuVoov { animation: none; } }
