@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Krapsik lasteaias – tasuta töölehed ja materjalid õpetajale</title>
-<meta name="description" content="Krapsik lasteaias: rühmamäng mitme tahvliga, oma ülesanded, Õue! ja unejutud. Tasuta töölehtede tegija, juhend õpetajale ja flaier lapsevanematele.">
+<title>Krapsik lasteaias ja koolis – tasuta töölehed ja arenguvestluse lehed õpetajale</title>
+<meta name="description" content="Lasteaiale ja koolile: tasuta töölehed, arenguvestluse koostaja (ka 1.–9. klass). Lasteaias: rühmamäng mitme tahvliga, oma ülesanded, Õue! ja unejutud. Tasuta töölehtede tegija, juhend õpetajale ja flaier lapsevanematele.">
 <meta property="og:title" content="Krapsik – eestikeelne õpirakendus lastele">
 <meta property="og:description" content="Tähed, numbrid, kujundid, emotsioonid ja palju muud. Ühekordne ost Google Plays.">
 <meta property="og:type" content="website">
@@ -191,6 +191,32 @@
   .lh .badge{display:inline-block;background:var(--roheline);color:#fff;font-weight:800;border-radius:999px;padding:5px 14px;font-size:14px;margin-bottom:14px}
   .lh h1 em{color:var(--roheline)}
   .lh-pic{max-width:340px;width:100%;margin:0 auto;display:block}
+  .lh h1 em.kool{color:#2F6FA8}
+  .valik{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  @media(max-width:560px){.valik{grid-template-columns:1fr}}
+  .vk{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border-radius:22px;text-decoration:none;color:#fff;transition:transform .15s}
+  .vk:hover{transform:translateY(-3px)}
+  .vk.aed{background:var(--roheline);box-shadow:0 6px 0 #2a8a57}
+  .vk.kool{background:#2F6FA8;box-shadow:0 6px 0 #1F4F7C}
+  .vk .vi{font-size:34px;line-height:1}
+  .vk b{font-size:24px;font-weight:900}
+  .vk span{font-size:15px;opacity:.95;line-height:1.35}
+  .vk i{font-style:normal;font-weight:800;margin-top:6px}
+  .osa{color:#fff;padding:22px 0;scroll-margin-top:64px}
+  .osa.aed{background:var(--roheline)}
+  .osa.kool{background:#2F6FA8}
+  .osa .wrap{display:flex;align-items:center;gap:16px}
+  .osa .vi{font-size:38px}
+  .osa b{display:block;font-size:28px;font-weight:900;line-height:1.1}
+  .osa span{font-size:16px;opacity:.92}
+  .osa a{margin-left:auto;color:#fff;font-weight:800;text-decoration:none;background:rgba(255,255,255,.18);padding:8px 16px;border-radius:999px;white-space:nowrap}
+  @media(max-width:560px){.osa a{display:none}}
+  .koolosa{background:#EEF4FA;border-bottom:2px solid #D6E4F1}
+  .koolosa h2{color:#1F4F7C}
+  .koolosa .tl-list li::marker{color:#2F6FA8}
+  .btn-kool{background:#2F6FA8;color:#fff;box-shadow:0 6px 0 #1F4F7C}
+  .btn-kool small{display:block;font-size:11px;font-weight:600;opacity:.9;line-height:1}
+  .btn-kool b{display:block;line-height:1.1}
   .gives{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   @media(max-width:900px){.gives{grid-template-columns:1fr}}
 </style>
@@ -217,20 +243,19 @@
   <section class="hero lh">
     <div class="wrap hero-grid">
       <div>
-        <span class="badge">Lasteaiaõpetajale</span>
-        <h1>Krapsik <em>lasteaias</em></h1>
-        <p class="lead">Eestikeelne õppemäng, millega rühm saab koos mängida, tähti ja numbreid harjutada ning õue minna. Siit leiad tasuta töölehed, juhendi õpetajale ja materjalid lapsevanematele.</p>
-        <div class="cta">
-          <a class="btn btn-try" href="/toolehed/"><span><small>Tasuta · igale lapsele oma nimega</small><b>Töölehtede tegija</b></span></a>
-          <a class="btn btn-sec" href="/arenguvestlus/">🗣️ Arenguvestluse koostaja</a>
-          <a class="btn btn-sec" href="/arenguvestlus/#kool">🎒 Arenguvestlus koolis</a>
-          <a class="btn btn-sec" href="juhend.html">📘 Juhend õpetajale</a>
-          <a class="btn btn-sec" href="/proovi/">▶ Proovi brauseris</a>
+        <span class="badge">Õpetajale</span>
+        <h1>Krapsik <em>lasteaias</em> ja <em class="kool">koolis</em></h1>
+        <p class="lead">Tasuta töölehed, arenguvestluse lehed ja materjalid õpetajale. Kõik töötab brauseris, kontot pole vaja. Vali, kellele:</p>
+        <div class="valik">
+          <a class="vk aed" href="#lasteaed"><span class="vi">🏫</span><b>Lasteaiale</b><span>Töölehed 2–7 a, rühmamäng, arenguvestlus, juhend ja flaier</span><i>Vaata →</i></a>
+          <a class="vk kool" href="#kool"><span class="vi">🎒</span><b>Koolile</b><span>Arenguvestluse lehed klassijuhatajale, 1.–9. klass</span><i>Vaata →</i></a>
         </div>
       </div>
       <img class="lh-pic" src="krapsik.png" alt="Krapsik">
     </div>
   </section>
+
+  <div class="osa aed" id="lasteaed"><div class="wrap"><span class="vi">🏫</span><div><b>Lasteaiale</b><span>Krapsik rühmas, töölehed ja materjalid lasteaiaõpetajale</span></div><a href="#kool">Koolile →</a></div></div>
 
   <section class="band">
     <div class="wrap">
@@ -301,17 +326,9 @@
         <div class="m">
           <div class="ico">🗣️</div>
           <h4>Arenguvestluse koostaja</h4>
-          <p>Lasteaiale ja koolile (1.–9. klass). Vali linnukestega teemad ja küsimused ning prindi: kutse, vanema eelküsimused, lapse või õpilase leht, vestluse kava ning kokkulepete või eesmärkide leht. Saab ka ilma Krapsiku logota. Hindamisvorme pole.</p>
+          <p>Vali linnukestega teemad ja küsimused ning prindi: kutse, vanema eelküsimused, lapse leht piltidega, vestluse kava ja kokkulepete leht koos mänguideedega koju. Saab ka ilma Krapsiku logota. Hindamisvorme pole, kokkuvõte jääb ELIIS-i.</p>
           <div class="btns">
-            <a class="btn btn-sm btn-g" href="/arenguvestlus/">Ava koostaja</a>
-          </div>
-        </div>
-        <div class="m">
-          <div class="ico">🎒</div>
-          <h4>Arenguvestlus koolis, 1.–9. klass</h4>
-          <p>Klassijuhatajale: vali klass ja teemad (heaolu, õppimine, suhted, vaba aeg, tugevused ja tulevik). Õpilase leht väidetega, vanema eelküsimused, vestluse kava ja eesmärkide leht. 1.–3. klassile näod ja pildid. Saab ka ilma Krapsiku logota.</p>
-          <div class="btns">
-            <a class="btn btn-sm btn-g" href="/arenguvestlus/#kool">Ava koolile</a>
+            <a class="btn btn-sm btn-g" href="/arenguvestlus/#lasteaed">Ava koostaja</a>
           </div>
         </div>
       </div>
@@ -334,11 +351,33 @@ Lisainfo: https://krapsik.ee</textarea>
   
   </section>
 
+  <div class="osa kool" id="kool"><div class="wrap"><span class="vi">🎒</span><div><b>Koolile · 1.–9. klass</b><span>Arenguvestluse lehed klassijuhatajale</span></div><a href="#lasteaed">Lasteaiale →</a></div></div>
+
+  <section class="koolosa">
+    <div class="wrap tl">
+      <div>
+        <h2>Arenguvestluse koostaja</h2>
+        <p class="sub" style="margin-bottom:16px">Vali klass, teemad ja küsimused – prindi või salvesta PDF-ina. Tasuta, ilma kontota.</p>
+        <ul class="tl-list">
+          <li><b>Lehed:</b> kutse vestlusele, vanema eelküsimused, õpilase leht, vestluse kava klassijuhatajale ja eesmärkide leht</li>
+          <li><b>Teemad:</b> heaolu ja enesetunne, õppimine, suhted ja koostöö, vaba aeg ja huvid, tugevused ja tulevik, soovid. Lisa ka oma küsimusi.</li>
+          <li><b>Klassi järgi:</b> 1.–3. klassile näod ja pildid, vanematele väited („ei / pigem ei / pigem jah / jah“) ja oma sõnad</li>
+          <li><b>Valmis valikud:</b> aastavestlus, kooli algus, edasiõppimine (8.–9. klass), lühike vestlus</li>
+          <li><b>Diskreetne kujundus:</b> logo ega pilte pole, all on ainult väike hall kiri</li>
+          <li>🔒 Õpilaste nimed jäävad sinu arvutisse. Hindamisvorme pole, kokkuvõte jääb eKooli või Stuudiumisse.</li>
+        </ul>
+        <a class="btn btn-kool" href="/arenguvestlus/#kool"><span><small>Tasuta, ilma kontota</small><b>Ava koostaja koolile</b></span></a>
+        <p class="loendur" hidden style="margin:12px 0 0;font-weight:700">🖨️ Arenguvestluse lehti on prinditud ja alla laetud <span data-loendur="arenguvestlus">0</span> korda</p>
+      </div>
+      <a href="/arenguvestlus/#kool"><img class="tl-img" src="kool_lehed.jpg" alt="Arenguvestluse lehed koolile" loading="lazy"></a>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <div class="feature lasteaed">
         <h3>Küsimused? Kirjuta meile</h3>
-        <p>Vastame hea meelega küsimustele Krapsiku kasutamise kohta rühmas.</p>
+        <p>Vastame hea meelega küsimustele Krapsiku, töölehtede ja arenguvestluse lehtede kohta.</p>
         <div id="kontakt" class="kontakt">
           <p>Meie e-posti aadress:<br><b>krapsik.eesti@gmail.com</b></p>
           <div class="kbtns">
@@ -383,6 +422,6 @@ Lisainfo: https://krapsik.ee</textarea>
   </div>
 </footer>
 <!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/loendur.js?v=1"></script><script>krapsikLoendur('toolehed');</script>
+<script src="/loendur.js?v=1"></script><script>krapsikLoendur('toolehed');krapsikLoendur('arenguvestlus');</script>
 </body>
 </html>
