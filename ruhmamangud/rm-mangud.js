@@ -73,7 +73,7 @@ function mLeht(o, { pealkiri, alam = '', nimi = null, juhend = '', loika = false
   } else {
     p += `<rect class="hdr p" x="10" y="9" width="190" height="27" rx="5" fill="${bg}"/>`;
     p += `<circle cx="24" cy="22.5" r="11.2" fill="#fff" stroke="${c}" stroke-width="0.6" class="cs"/>` + tegelane(o.teg, o.ri, 13.2, 11.4, 21.6);
-    p += tekst('KRAPSIKU RÜHMAMÄNG', 39, 18, 3.1, { bold: true, color: c, cls: 'c', spacing: 0.5 });
+    p += tekst(o.silt || 'KRAPSIKU RÜHMAMÄNG', 39, 18, 3.1, { bold: true, color: c, cls: 'c', spacing: 0.5 });
     const pk = pealkiri.toLocaleUpperCase('et') + (alam ? ' · ' + alam.toLocaleUpperCase('et') : '');
     const maxW = nimi !== null ? 84 : 150;
     p += tekst(pk, 39, 30.4, Math.min(8, 8 * maxW / Math.max(1, laius(pk, 8, true))), { bold: true });
@@ -404,10 +404,21 @@ function taring(o) {
 }
 
 // --- Mängude kirjeldus menüü jaoks ---------------------------------------------------------------
+// Mängu nupu väike pilt (oma joonis, mitte emoji), 40 × 40.
+const ruut = (x, y, w, h, f, st = '#47766F', rx = 2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${st}" stroke-width="1.1"/>`;
+const MIK = {
+  loto: () => ruut(2, 2, 36, 36, '#E6F1EA', '#47766F', 4) + [[5, 5, 'oun'], [21, 5, 'kass'], [5, 21, 'auto'], [21, 21, 'lill']].map(([x, y, k]) => ruut(x, y, 14, 14, '#fff') + pilt(k, x + 1.5, y + 1.5, 11, { joon: 5 })).join(''),
+  memo: () => `<g transform="rotate(-12 14 21)">${ruut(4, 8, 19, 25, '#47766F', '#35605A', 3)}<circle cx="13.5" cy="20.5" r="5" fill="#fff"/></g><g transform="rotate(10 26 20)">${ruut(17, 7, 19, 25, '#fff', '#47766F', 3)}${pilt('kass', 18.5, 11, 16, { joon: 5 })}</g>`,
+  bingo: () => { let s = ruut(2, 2, 36, 36, '#FFF5DC', '#B8891F', 4); for (let i = 0; i < 9; i++) { const x = 5 + (i % 3) * 10.3, y = 5 + Math.floor(i / 3) * 10.3; s += ruut(x, y, 9.4, 9.4, '#fff', '#B8891F', 1.5); if ([0, 4, 8].includes(i)) s += i === 4 ? `<polygon points="${tahtKuju(x + 4.7, y + 4.9, 4.2, 1.8)}" fill="#ffd54f" stroke="#B8891F" stroke-width=".7"/>` : `<circle cx="${x + 4.7}" cy="${y + 4.7}" r="3.1" fill="#E08A4F"/>`; } return s; },
+  doomino: () => `<g transform="rotate(-14 20 20)">${ruut(2, 11, 36, 18, '#fff', '#E08A4F', 3.5)}<line x1="20" y1="13" x2="20" y2="27" stroke="#E08A4F" stroke-width="1" stroke-dasharray="1.6 1.2"/>${pilt('oun', 4.5, 12.5, 14, { joon: 5 })}<circle cx="25" cy="16" r="1.8" fill="#263633"/><circle cx="29" cy="20" r="1.8" fill="#263633"/><circle cx="33" cy="24" r="1.8" fill="#263633"/></g>`,
+  taring: () => `<path d="M7 13L19 7L35 11L23 17Z" fill="#E6F1EA" stroke="#47766F" stroke-width="1.1" stroke-linejoin="round"/><path d="M23 17L35 11V29L23 35Z" fill="#D2E6DA" stroke="#47766F" stroke-width="1.1" stroke-linejoin="round"/>${ruut(7, 13, 16, 22, '#fff', '#47766F', 1)}${pilt('janes', 7.5, 15, 15, { joon: 5 })}<circle cx="21" cy="11.5" r="1.3" fill="#263633"/><circle cx="29" cy="20" r="1.3" fill="#263633"/><circle cx="29" cy="26" r="1.3" fill="#263633"/>`,
+};
+const lauseks = (t) => t.charAt(0) + t.slice(1).toLocaleLowerCase('et');
+const ARV_NOTE = (sd) => SOBIVUSED[sd.sobivus] && SOBIVUSED[sd.sobivus].arv ? 'Pildid on loendamiseks: kaardil on mitu sama pilti.' : '';
 const SOB_V = (ilmaArvuta) => Object.entries(SOBIVUSED).filter(([k, v]) => !ilmaArvuta || !v.arv).map(([k, v]) => [k, v.nimi]);
 const KUNI_V = { k: 'kuni', silt: 'Arvud', v: [[5, '1–5'], [10, '1–10']], nah: (sd) => SOBIVUSED[sd.sobivus] && SOBIVUSED[sd.sobivus].arv };
 const MANGUD = {
-  loto: { nimi: 'Loto', ik: '🟩', kirj: 'Igaühel oma tahvel, kaardid katavad ruudud', tee: loto, mangijad: true,
+  loto: { nimi: 'Loto', kirj: 'Igaühel oma tahvel, kaardid katavad ruudud', ik: MIK.loto, pildidNote: ARV_NOTE, tee: loto, mangijad: true,
     alg: { sobivus: 'sama', ruudud: 6, kaardid: 'iga', tagus: false, kuni: 10 },
     valikud: [
       { k: 'sobivus', silt: 'Mis kokku sobib', v: SOB_V() }, KUNI_V,
@@ -415,7 +426,7 @@ const MANGUD = {
       { k: 'kaardid', silt: 'Kaardid', v: [['iga', 'Iga tahvli kaardid'], ['yks', 'Igast pildist üks']] },
       { k: 'tagus', silt: 'Kaartide tagakülg', v: [[false, 'Ei'], [true, 'Jah, tegelasega']] },
     ] },
-  memo: { nimi: 'Memoriin', ik: '🃏', kirj: 'Leia paarid: sama pilt, vari, sõna või häälik', tee: memoriin,
+  memo: { nimi: 'Memoriin', kirj: 'Leia paarid: sama pilt, vari, sõna või häälik', ik: MIK.memo, pildidNote: ARV_NOTE, tee: memoriin,
     alg: { sobivus: 'sama', paare: 8, suurus: 'kesk', tagus: true, kuni: 10 },
     valikud: [
       { k: 'sobivus', silt: 'Mis on paar', v: SOB_V() }, KUNI_V,
@@ -423,7 +434,7 @@ const MANGUD = {
       { k: 'suurus', silt: 'Kaardi suurus', v: [['suur', 'Suur 6 cm'], ['kesk', 'Keskmine 4,5 cm'], ['vaike', 'Väike 3,5 cm']] },
       { k: 'tagus', silt: 'Tagakülg', v: [[true, 'Jah, tegelasega'], [false, 'Ei']] },
     ] },
-  bingo: { nimi: 'Bingo', ik: '🎯', kirj: 'Õpetaja hõikab, lapsed katavad ruudud', tee: bingo, mangijad: true,
+  bingo: { nimi: 'Bingo', kirj: 'Õpetaja hõikab, lapsed katavad ruudud', ik: MIK.bingo, pildid: (sd) => ['pildid', 'sonad'].includes(sd.sisu), tee: bingo, mangijad: true,
     alg: { sisu: 'pildid', ruudud: 9, vaba: true, kaardid: true, kuni: 10 },
     valikud: [
       { k: 'sisu', silt: 'Tahvlil on', v: Object.entries(BINGO_SISU).map(([k, v]) => [k, v.nimi]) },
@@ -432,13 +443,15 @@ const MANGUD = {
       { k: 'vaba', silt: 'Keskel tegelane (vaba ruut)', v: [[true, 'Jah'], [false, 'Ei']], nah: (sd) => sd.ruudud !== 16 },
       { k: 'kaardid', silt: 'Hõikamise kaardid', v: [[true, 'Lisa'], [false, 'Ei, piisab õpetaja lehest']] },
     ] },
-  doomino: { nimi: 'Doomino', ik: '🁫', kirj: 'Pane doominod ritta, ring läheb kinni', tee: doomino,
+  doomino: { nimi: 'Doomino', kirj: 'Pane doominod ritta, ring läheb kinni', ik: MIK.doomino, pildidNote: ARV_NOTE, tee: doomino,
     alg: { sobivus: 'sama', arv: 12, kuni: 10 },
     valikud: [
       { k: 'sobivus', silt: 'Mis kokku sobib', v: SOB_V() }, KUNI_V,
       { k: 'arv', silt: 'Doominoid', v: [[10, '10'], [12, '12'], [16, '16'], [20, '20']] },
     ] },
-  taring: { nimi: 'Liikumistäring', ik: '🎲', kirj: 'Hüppa nagu jänes! Täring, arvutäring, kaardid', tee: taring,
+  taring: { nimi: 'Liikumistäring', kirj: 'Hüppa nagu jänes! Täring, arvutäring, kaardid', ik: MIK.taring, pildid: false, tee: taring,
+    korjaja: { k: 'tegevused', silt: 'Täringu tegevused', max: 6, kirjed: () => Object.entries(TEGEVUSED).map(([k, t]) => [k, pilt(t.pilt, 4, 4, 92), lauseks(t.t)]),
+      info: (n) => n < 6 ? `Valitud ${n} / 6. Puuduvad täidan ise.` : 'Valitud 6 / 6. Uue valimiseks eemalda enne üks.' },
     alg: { tegevused: TEGEVUS_ALG, osad: ['taring', 'arvud'], arvud: 'tapid6' },
     valikud: [
       { k: 'osad', silt: 'Mida teha', multi: true, v: [['taring', 'Liikumistäring'], ['arvud', 'Arvutäring'], ['kaardid', 'Liikumiskaardid']] },

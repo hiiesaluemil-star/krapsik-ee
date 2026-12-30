@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rühmamängude tegija – loto, memoriin, bingo, doomino, liikumistäring | Krapsik</title>
-<meta name="description" content="Tasuta prinditavad rühmamängud lasteaiale: loto, memoriin, bingo, doomino ja liikumistäring. Vali pildid, mängu stiil, kaardi kujundus ja tegelane. Prindi või salvesta PDF.">
+<title>Rühmamängude tegija – loto, memoriin, bingo, doomino, liikumistäring, jutukaardid, õue avastusjaht | Krapsik</title>
+<meta name="description" content="Tasuta prinditavad rühmamängud lasteaiale: loto, memoriin, bingo, doomino, liikumistäring, jutukaardid ja õue avastusjaht. Vali pildid, stiil, kaardi kujundus ja tegelane. Prindi või salvesta PDF.">
 <meta property="og:title" content="Rühmamängude tegija – tasuta lasteaiale">
-<meta property="og:description" content="Loto, memoriin, bingo, doomino ja liikumistäring: vali pildid, stiil ja tegelane, prindi ja lõika välja.">
+<meta property="og:description" content="Loto, memoriin, bingo, doomino, liikumistäring, jutukaardid ja õue avastusjaht: vali pildid, stiil ja tegelane, prindi ja lõika välja.">
 <meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
 <link rel="icon" href="/toolehed/tegija/ikoon.png">
-<link rel="stylesheet" href="/toolehed/tegija/stiil.css?v=1798666730">
-<link rel="stylesheet" href="rm.css?v=1798666730">
+<link rel="stylesheet" href="/toolehed/tegija/stiil.css?v=1798670842">
+<link rel="stylesheet" href="rm.css?v=1798670842">
 </head>
 <body>
 <svg id="rmDefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"></svg>
@@ -42,7 +42,7 @@
       <div class="kpeal">Pildipakid</div>
       <div class="seg seg-s" id="pakid"></div>
       <select id="teema" class="teema" aria-label="Lisa teema pildid"></select>
-      <div class="kpeal">Mängus on need pildid <small>(vajuta pildile, et see ära võtta)</small></div>
+      <div class="kpeal">Valitud pildid <small>(vajuta pildile, et see ära võtta)</small></div>
       <div class="pisi" id="pool"></div>
       <button type="button" class="mini" id="koikPildid">＋ Vali pilte ise kogu pildikogust</button>
       <button type="button" class="mini" id="tyhjendaPildid">Eemalda kõik pildid</button>
@@ -50,38 +50,35 @@
     </div>
 
     <div class="step" id="tegevusedSamm" hidden>
-      <h2><span class="n">3</span>Täringu tegevused</h2>
+      <h2><span class="n">3</span><span id="korjajaPealkiri">Valik</span></h2>
       <p class="hint" style="margin-top:0" id="tegevusedInfo"></p>
       <div class="tegevused" id="tegevused"></div>
+      <div id="korjajaNupud" hidden><button type="button" class="mini" id="korjajaAlg">↺ Tavaline päev</button></div>
     </div>
 
-    <div class="step">
+    <div class="step" id="kujundusSamm">
       <h2><span class="n">4</span>Kujundus</h2>
-      <div class="kpeal">Piltide stiil</div>
-      <div class="swatchid" id="stiil"></div>
-      <div class="kpeal">Kaardi kujundus</div>
-      <div class="swatchid" id="kuj"></div>
-      <div class="kpeal">Tegelane <small>(lehe päises ja kaartide tagaküljel)</small></div>
-      <div class="swatchid" id="teg"></div>
-      <div class="kpeal">Tegelase riietus</div>
-      <div class="swatchid" id="ri"></div>
+      <div id="stiilOsa"><div class="kpeal">Piltide stiil</div><div class="swatchid" id="stiil"></div></div>
+      <div id="kujOsa"><div class="kpeal">Kaardi kujundus</div><div class="swatchid" id="kuj"></div></div>
+      <div id="tegOsa"><div class="kpeal">Tegelane <small id="tegSilt"></small></div><div class="swatchid" id="teg"></div></div>
+      <div id="riOsa"><div class="kpeal">Tegelase riietus</div><div class="swatchid" id="ri"></div></div>
     </div>
 
     <div class="step" id="mangijadSamm">
       <h2><span class="n">👥</span><span class="t">Mängijad</span></h2>
       <div id="nimedRida">
-        <textarea id="nimed" placeholder="Laste nimed tahvlitele, üks nimi reale (ei pea)&#10;Mia&#10;Karl&#10;Sofia"></textarea>
-        <p class="hint">Igaüks saab oma tahvli. 🔒 Nimed jäävad sinu arvutisse, neid ei saadeta kuhugi.</p>
+        <textarea id="nimed"></textarea>
+        <p class="hint" id="nimedHint"></p>
       </div>
-      <div class="inline" id="mangijadRida">Nimedeta: <input type="number" id="mangijad" min="1" max="40" value="4"> tahvlit</div>
-      <div class="inline" id="komplekteRida">Mitu komplekti: <input type="number" id="komplekte" min="1" max="10" value="1"> <span class="hint" style="margin:0">(nt igale lauale oma)</span></div>
+      <div class="inline" id="mangijadRida"><span id="mangijadEes">Nimedeta:</span> <input type="number" id="mangijad" min="1" max="40" value="4"> <span id="mangijadSilt">tahvlit</span></div>
+      <div class="inline" id="komplekteRida"><span id="komplekteSilt">Mitu komplekti:</span> <input type="number" id="komplekte" min="1" max="10" value="1"></div>
       <button type="button" class="mini" id="uued">🔀 Sega uuesti</button>
     </div>
 
     <div class="step">
       <h2><span class="n">🖨</span>Printimine</h2>
       <div class="seg seg-s" id="varv"><button type="button" data-v="0">🎨 Värviline</button><button type="button" data-v="1">⚪ Mustvalge</button></div>
-      <p class="hint">Kaardid ja täringud peavad kauem vastu paksemal paberil (160–200 g) või kilega kaetult. Paber: A4, suurus 100 %.</p>
+      <p class="hint" id="paberHint"></p>
     </div>
   </aside>
 
@@ -95,23 +92,24 @@
     <div id="lehed"></div>
     <div class="promo">
       <img src="/toolehed/tegija/krapsik.png" alt="">
-      <p><b>Samas kohas ka töölehed ja arenguvestluse lehed.</b> Igale lapsele oma nimega.</p>
-      <a class="btn" href="/toolehed/">Töölehed</a>
-      <a class="btn" href="/arenguvestlus/#lasteaed">Arenguvestlus</a>
+      <p><b>Samas kohas ka meisterdamine, päevakava ja töölehed.</b> Kõik tasuta, igale lapsele oma nimega.</p><a class="btn" href="/meisterdamine/">Meisterdamine</a><a class="btn" href="/paevakava/">Päevakava</a><a class="btn" href="/toolehed/">Töölehed</a>
     </div>
   </section>
 </div>
-<a class="mobiil" id="mobiil" href="#lehed">Vali mäng ja pildid</a>
+<a class="mobiil" id="mobiil" href="#lehed">Tee valikud</a>
 
-<script src="/toolehed/tegija/pildid.js?v=1798666730"></script>
-<script src="/toolehed/tegija/pildid2.js?v=1798666730"></script>
-<script src="/toolehed/tegija/pildid3.js?v=1798666730"></script>
-<script src="/toolehed/tegija/teemad.js?v=1798666730"></script>
-<script src="rm-joonis.js?v=1798666730"></script>
-<script src="rm-mangud.js?v=1798666730"></script>
-<script src="/loendur.js?v=1798666730"></script>
+<script src="/toolehed/tegija/pildid.js?v=1798670842"></script>
+<script src="/toolehed/tegija/pildid2.js?v=1798670842"></script>
+<script src="/toolehed/tegija/pildid3.js?v=1798670842"></script>
+<script src="/toolehed/tegija/teemad.js?v=1798670842"></script>
+<script src="rm-joonis.js?v=1798670842"></script>
+<script src="rm-pildid.js?v=1798670842"></script>
+<script src="rm-mangud.js?v=1798670842"></script>
+<script src="rm-lisa.js?v=1798670842"></script>
+<script>const RM = { voti: 'krapsik-ruhmamangud', mangud: MANGUD, alg: 'loto', silt: 'KRAPSIKU RÜHMAMÄNG' };</script>
+<script src="/loendur.js?v=1798670842"></script>
 <script>krapsikLoendur('ruhmamangud', () => !!document.querySelector('#lehed svg'));</script>
-<script src="rm.js?v=1798666730"></script>
+<script src="rm.js?v=1798670842"></script>
 <!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

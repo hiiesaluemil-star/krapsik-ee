@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Päevakava ja hommikuring – pildikaardid, nimesildid, tahvel ja salmid | Krapsik</title>
+<meta name="description" content="Tasuta prinditav päevakava pildikaartidega, nimesildid, hommikuringi tahvel (nädalapäevad, kuud, kuupäevad, ilm, tuju), liisusalmid, sõrmemängud ja päeva küsimused lasteaiale.">
+<meta property="og:title" content="Päevakava ja hommikuring – tasuta lasteaiale">
+<meta property="og:description" content="Päevakava pildikaardid, nimesildid, hommikuringi tahvel, liisusalmid ja sõrmemängud. Prindi ja kinnita seinale.">
+<meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
+<link rel="icon" href="/toolehed/tegija/ikoon.png">
+<link rel="stylesheet" href="/toolehed/tegija/stiil.css?v=1798670842">
+<link rel="stylesheet" href="/ruhmamangud/rm.css?v=1798670842">
+</head>
+<body>
+<svg id="rmDefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"></svg>
+<header class="top"><div class="in">
+  <img src="/toolehed/tegija/ikoon.png" alt="">
+  <div>
+    <h1>Päevakava ja hommikuring</h1>
+    <p>Päevakava pildikaardid, nimesildid, hommikuringi tahvel, liisusalmid ja sõrmemängud. Ekraani jaoks on <a href="/hommikuring/">hommikuringi ekraan</a>.</p>
+  </div>
+  <span class="loendur" hidden title="Kõik korrad, kui päevakava lehti on prinditud või PDF-ina salvestatud">🖨️ Prinditud ja alla laetud <b data-loendur="paevakava">0</b> korda</span>
+  <a class="back" href="/opetajale/">← Tagasi</a>
+</div></header>
+
+<div class="wrap">
+  <aside class="panel" aria-label="Valikud">
+    <div class="step">
+      <h2><span class="n">1</span>Mida teeme<button type="button" id="lahtesta" class="lahtesta" title="Kustuta valikud ja alusta otsast">↺ Alusta otsast</button></h2>
+      <div class="mangud" id="mang"></div>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">2</span><span id="seadedPealkiri">Seaded</span></h2>
+      <div id="seaded"></div>
+    </div>
+
+    <div class="step" id="pildidSamm">
+      <h2><span class="n">3</span>Pildid <span class="arv" id="poolArv"></span></h2>
+      <p class="hint" id="pildidNote" style="margin-top:0"></p>
+      <div class="kpeal">Pildipakid</div>
+      <div class="seg seg-s" id="pakid"></div>
+      <select id="teema" class="teema" aria-label="Lisa teema pildid"></select>
+      <div class="kpeal">Valitud pildid <small>(vajuta pildile, et see ära võtta)</small></div>
+      <div class="pisi" id="pool"></div>
+      <button type="button" class="mini" id="koikPildid">＋ Vali pilte ise kogu pildikogust</button>
+      <button type="button" class="mini" id="tyhjendaPildid">Eemalda kõik pildid</button>
+      <div class="pisi koik" id="koik" hidden></div>
+    </div>
+
+    <div class="step" id="tegevusedSamm" hidden>
+      <h2><span class="n">3</span><span id="korjajaPealkiri">Valik</span></h2>
+      <p class="hint" style="margin-top:0" id="tegevusedInfo"></p>
+      <div class="tegevused" id="tegevused"></div>
+      <div id="korjajaNupud" hidden><button type="button" class="mini" id="korjajaAlg">↺ Tavaline päev</button></div>
+    </div>
+
+    <div class="step" id="kujundusSamm">
+      <h2><span class="n">4</span>Kujundus</h2>
+      <div id="stiilOsa"><div class="kpeal">Piltide stiil</div><div class="swatchid" id="stiil"></div></div>
+      <div id="kujOsa"><div class="kpeal">Kaardi kujundus</div><div class="swatchid" id="kuj"></div></div>
+      <div id="tegOsa"><div class="kpeal">Tegelane <small id="tegSilt"></small></div><div class="swatchid" id="teg"></div></div>
+      <div id="riOsa"><div class="kpeal">Tegelase riietus</div><div class="swatchid" id="ri"></div></div>
+    </div>
+
+    <div class="step" id="mangijadSamm">
+      <h2><span class="n">👥</span><span class="t">Mängijad</span></h2>
+      <div id="nimedRida">
+        <textarea id="nimed"></textarea>
+        <p class="hint" id="nimedHint"></p>
+      </div>
+      <div class="inline" id="mangijadRida"><span id="mangijadEes">Nimedeta:</span> <input type="number" id="mangijad" min="1" max="40" value="4"> <span id="mangijadSilt">tahvlit</span></div>
+      <div class="inline" id="komplekteRida"><span id="komplekteSilt">Mitu komplekti:</span> <input type="number" id="komplekte" min="1" max="10" value="1"></div>
+      <button type="button" class="mini" id="uued">🔀 Sega uuesti</button>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">🖨</span>Printimine</h2>
+      <div class="seg seg-s" id="varv"><button type="button" data-v="0">🎨 Värviline</button><button type="button" data-v="1">⚪ Mustvalge</button></div>
+      <p class="hint" id="paberHint"></p>
+    </div>
+  </aside>
+
+  <section class="preview">
+    <div class="bar">
+      <span class="count" id="count">0 lehte</span>
+      <span class="note">Printimise aknas vali printer. PDF-faili jaoks vali „Salvesta PDF-ina“.</span>
+      <button class="print" id="prindi">🖨️ Prindi või salvesta PDF</button>
+    </div>
+    <div class="teade" id="teade" hidden></div>
+    <div id="lehed"></div>
+    <div class="promo">
+      <img src="/toolehed/tegija/krapsik.png" alt="">
+      <p><b>Hommikuringi ekraan:</b> kuupäev, ilm, kes on siin, taimer, nimeratas ja mürafoor tahvlile või arvutisse.</p><a class="btn" href="/hommikuring/">Hommikuringi ekraan</a><a class="btn" href="/ruhmamangud/">Rühmamängud</a><a class="btn" href="/meisterdamine/">Meisterdamine</a>
+    </div>
+  </section>
+</div>
+<a class="mobiil" id="mobiil" href="#lehed">Tee valikud</a>
+
+<script src="/toolehed/tegija/pildid.js?v=1798670842"></script>
+<script src="/toolehed/tegija/pildid2.js?v=1798670842"></script>
+<script src="/toolehed/tegija/pildid3.js?v=1798670842"></script>
+<script src="/toolehed/tegija/teemad.js?v=1798670842"></script>
+<script src="/ruhmamangud/rm-joonis.js?v=1798670842"></script>
+<script src="/ruhmamangud/rm-pildid.js?v=1798670842"></script>
+<script src="/ruhmamangud/rm-mangud.js?v=1798670842"></script>
+<script src="/ruhmamangud/rm-kava.js?v=1798670842"></script>
+<script>const RM = { voti: 'krapsik-paevakava', mangud: KAVA, alg: 'kava', silt: 'KRAPSIKU RÜHM', kuj: 'mets', pakid: ['metsloomad', 'pisi', 'puuviljad', 'soidukid'] };</script>
+<script src="/loendur.js?v=1798670842"></script>
+<script>krapsikLoendur('paevakava', () => !!document.querySelector('#lehed svg'));</script>
+<script src="/ruhmamangud/rm.js?v=1798670842"></script>
+<!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

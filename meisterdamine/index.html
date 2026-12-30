@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meisterdamine – maskid, peavõrud, sünnipäevakroon ja nukud | Krapsik</title>
+<meta name="description" content="Tasuta prinditavad maskid, peavõrud, sünnipäevakroonid, sõrme- ja pulganukud lasteaiale ja koju. Vali tegelane, riietus ja kujundus, prindi ja lõika välja.">
+<meta property="og:title" content="Meisterdamine – maskid, peavõrud ja kroonid">
+<meta property="og:description" content="Krapsiku maskid, peavõrud, sünnipäevakroonid ja nukud: vali tegelane ja riietus, prindi ja lõika välja.">
+<meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
+<link rel="icon" href="/toolehed/tegija/ikoon.png">
+<link rel="stylesheet" href="/toolehed/tegija/stiil.css?v=1798670842">
+<link rel="stylesheet" href="/ruhmamangud/rm.css?v=1798670842">
+</head>
+<body>
+<svg id="rmDefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"></svg>
+<header class="top"><div class="in">
+  <img src="/toolehed/tegija/ikoon.png" alt="">
+  <div>
+    <h1>Meisterdamine</h1>
+    <p>Maskid, peavõrud, sünnipäevakroonid ja nukud. Vali tegelane ja riietus, prindi ja lõika välja.</p>
+  </div>
+  <span class="loendur" hidden title="Kõik korrad, kui meisterdamise lehti on prinditud või PDF-ina salvestatud">🖨️ Prinditud ja alla laetud <b data-loendur="meisterdamine">0</b> korda</span>
+  <a class="back" href="/opetajale/">← Tagasi</a>
+</div></header>
+
+<div class="wrap">
+  <aside class="panel" aria-label="Valikud">
+    <div class="step">
+      <h2><span class="n">1</span>Mida meisterdame<button type="button" id="lahtesta" class="lahtesta" title="Kustuta valikud ja alusta otsast">↺ Alusta otsast</button></h2>
+      <div class="mangud" id="mang"></div>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">2</span><span id="seadedPealkiri">Seaded</span></h2>
+      <div id="seaded"></div>
+    </div>
+
+    <div class="step" id="pildidSamm">
+      <h2><span class="n">3</span>Pildid <span class="arv" id="poolArv"></span></h2>
+      <p class="hint" id="pildidNote" style="margin-top:0"></p>
+      <div class="kpeal">Pildipakid</div>
+      <div class="seg seg-s" id="pakid"></div>
+      <select id="teema" class="teema" aria-label="Lisa teema pildid"></select>
+      <div class="kpeal">Valitud pildid <small>(vajuta pildile, et see ära võtta)</small></div>
+      <div class="pisi" id="pool"></div>
+      <button type="button" class="mini" id="koikPildid">＋ Vali pilte ise kogu pildikogust</button>
+      <button type="button" class="mini" id="tyhjendaPildid">Eemalda kõik pildid</button>
+      <div class="pisi koik" id="koik" hidden></div>
+    </div>
+
+    <div class="step" id="tegevusedSamm" hidden>
+      <h2><span class="n">3</span><span id="korjajaPealkiri">Valik</span></h2>
+      <p class="hint" style="margin-top:0" id="tegevusedInfo"></p>
+      <div class="tegevused" id="tegevused"></div>
+      <div id="korjajaNupud" hidden><button type="button" class="mini" id="korjajaAlg">↺ Tavaline päev</button></div>
+    </div>
+
+    <div class="step" id="kujundusSamm">
+      <h2><span class="n">4</span>Kujundus</h2>
+      <div id="stiilOsa"><div class="kpeal">Piltide stiil</div><div class="swatchid" id="stiil"></div></div>
+      <div id="kujOsa"><div class="kpeal">Kaardi kujundus</div><div class="swatchid" id="kuj"></div></div>
+      <div id="tegOsa"><div class="kpeal">Tegelane <small id="tegSilt"></small></div><div class="swatchid" id="teg"></div></div>
+      <div id="riOsa"><div class="kpeal">Tegelase riietus</div><div class="swatchid" id="ri"></div></div>
+    </div>
+
+    <div class="step" id="mangijadSamm">
+      <h2><span class="n">👥</span><span class="t">Mängijad</span></h2>
+      <div id="nimedRida">
+        <textarea id="nimed"></textarea>
+        <p class="hint" id="nimedHint"></p>
+      </div>
+      <div class="inline" id="mangijadRida"><span id="mangijadEes">Nimedeta:</span> <input type="number" id="mangijad" min="1" max="40" value="4"> <span id="mangijadSilt">tahvlit</span></div>
+      <div class="inline" id="komplekteRida"><span id="komplekteSilt">Mitu komplekti:</span> <input type="number" id="komplekte" min="1" max="10" value="1"></div>
+      <button type="button" class="mini" id="uued">🔀 Sega uuesti</button>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">🖨</span>Printimine</h2>
+      <div class="seg seg-s" id="varv"><button type="button" data-v="0">🎨 Värviline</button><button type="button" data-v="1">⚪ Mustvalge</button></div>
+      <p class="hint" id="paberHint"></p>
+    </div>
+  </aside>
+
+  <section class="preview">
+    <div class="bar">
+      <span class="count" id="count">0 lehte</span>
+      <span class="note">Printimise aknas vali printer. PDF-faili jaoks vali „Salvesta PDF-ina“.</span>
+      <button class="print" id="prindi">🖨️ Prindi või salvesta PDF</button>
+    </div>
+    <div class="teade" id="teade" hidden></div>
+    <div id="lehed"></div>
+    <div class="promo">
+      <img src="/toolehed/tegija/krapsik.png" alt="">
+      <p><b>Samas kohas ka rühmamängud, päevakava ja töölehed.</b> Kõik tasuta.</p><a class="btn" href="/ruhmamangud/">Rühmamängud</a><a class="btn" href="/paevakava/">Päevakava</a><a class="btn" href="/toolehed/">Töölehed</a>
+    </div>
+  </section>
+</div>
+<a class="mobiil" id="mobiil" href="#lehed">Tee valikud</a>
+
+<script src="/toolehed/tegija/pildid.js?v=1798670842"></script>
+<script src="/toolehed/tegija/pildid2.js?v=1798670842"></script>
+<script src="/toolehed/tegija/pildid3.js?v=1798670842"></script>
+<script src="/toolehed/tegija/teemad.js?v=1798670842"></script>
+<script src="/ruhmamangud/rm-joonis.js?v=1798670842"></script>
+<script src="/ruhmamangud/rm-pildid.js?v=1798670842"></script>
+<script src="/ruhmamangud/rm-mangud.js?v=1798670842"></script>
+<script src="/ruhmamangud/rm-meister.js?v=1798670842"></script>
+<script>const RM = { voti: 'krapsik-meisterdamine', mangud: MEISTER, alg: 'mask', silt: 'KRAPSIKU MEISTERDAMINE', kuj: 'vikerkaar' };</script>
+<script src="/loendur.js?v=1798670842"></script>
+<script>krapsikLoendur('meisterdamine', () => !!document.querySelector('#lehed svg'));</script>
+<script src="/ruhmamangud/rm.js?v=1798670842"></script>
+<!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

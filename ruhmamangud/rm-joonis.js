@@ -53,7 +53,7 @@ const joon = (x1, y1, x2, y2, c = LINE, w = 0.4, extra = '') => `<line x1="${f2(
 // --- Tegelased ------------------------------------------------------------------
 // 100 × 100 kast nagu pildikogus. a: pea ülaserv (top), silmade kõrgus (eye), silmade vahe (dx),
 // prilliklaasi raadius (gr), lõug (chin). Nende järgi pannakse peale müts, prillid või lips.
-const silmad = (y, dx = 10, r = 4.3) => [-1, 1].map(sg => `<circle class="k" fill="${INK}" cx="${50 + sg * dx}" cy="${y}" r="${r}" stroke="none"/><circle fill="#fff" cx="${f2(50 + sg * dx + r * 0.3)}" cy="${f2(y - r * 0.33)}" r="${f2(r * 0.34)}" stroke="none"/>`).join('');
+const silmad = (y, dx = 10, r = 4.3) => [-1, 1].map(sg => `<circle class="k silm" fill="${INK}" cx="${50 + sg * dx}" cy="${y}" r="${r}" stroke="none"/><circle class="silm" fill="#fff" cx="${f2(50 + sg * dx + r * 0.3)}" cy="${f2(y - r * 0.33)}" r="${f2(r * 0.34)}" stroke="none"/>`).join('');
 const posed = (y, dx = 17) => [-1, 1].map(sg => `<ellipse class="p" fill="#f6a5a0" opacity=".8" cx="${50 + sg * dx}" cy="${y}" rx="4.4" ry="2.7" stroke="none"/>`).join('');
 const peegel = (d) => d; // tee loetavuse jaoks
 
@@ -180,6 +180,17 @@ const RIIETUS = {
 function tegelane(k, ri, x, y, s) {
   const t = TEGELASED[k] || TEGELASED.krapsik, r = RIIETUS[ri] || RIIETUS.ilma;
   return `<g transform="translate(${f2(x)} ${f2(y)}) scale(${(s / 100).toFixed(4)})" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">${t.svg}${r.tee(t.a)}</g>`;
+}
+
+/** Tegelane pildistiilis: "varvi" teeb pinnad valgeks (lapsed värvivad), "pastell" heledamaks. */
+function tegelaneStiil(k, ri, x, y, s, stiil = 'varviline', { ilmaSilmadeta = false, joon = 0 } = {}) {
+  let g = tegelane(k, ri, x, y, s);
+  // Suurel tegelasel (mask, nukk) peenem joon: [joon] = välisjoone paksus mm.
+  if (joon && s > 40) { const f = Math.min(1, joon / (s / 100) / 3.2); g = g.replace(/stroke-width="([\d.]+)"/g, (m, v) => `stroke-width="${f2(v * f)}"`); }
+  if (ilmaSilmadeta) g = g.replace(/<circle class="(k )?silm"[^>]*\/>/g, '');
+  if (stiil === 'varvi') g = g.replace(/class="p" fill="[^"]*"/g, 'class="p" fill="#fff"').replace(/fill="#f6a5a0"/g, 'fill="none"').replace(/class="k" fill="#5d4037"/g, 'class="k" fill="#fff"');
+  if (stiil === 'pastell') g = g.replace(/class="p" fill="(#[0-9a-fA-F]{3,6})"/g, (m, c) => `class="p" fill="${hele(c, 0.42)}"`);
+  return g;
 }
 
 // --- Pildistiilid ----------------------------------------------------------------------
