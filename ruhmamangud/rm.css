@@ -1,0 +1,66 @@
+/* Rühmamängude tegija: töölehtede stiili peal */
+.seg-s button { font-size: 13.5px; padding: 5px 10px; }
+.kpeal { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green-d); margin: 14px 0 6px; }
+.kpeal small { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--grey); font-size: 12px; }
+.step h2 .arv { color: var(--grey); font-weight: 400; font-size: 15px; }
+.step[hidden], #nimedRida[hidden], .inline[hidden] { display: none; }
+
+/* Mängu valik */
+.mangud { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.mangud button { font: inherit; text-align: left; border: 2px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 10px; cursor: pointer; display: grid; grid-template-columns: 28px 1fr; column-gap: 6px; align-items: center; }
+.mangud button i { font-style: normal; font-size: 22px; grid-row: span 2; }
+.mangud button b { font-size: 15px; }
+.mangud button small { font-size: 11.5px; color: var(--grey); line-height: 1.25; }
+.mangud button:hover { border-color: var(--green); }
+.mangud button.on { border-color: var(--green); background: var(--soft); box-shadow: inset 0 0 0 1px var(--green); }
+.mangud button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.srida { margin-top: 9px; }
+.srida > span { display: block; font-size: 12.5px; color: var(--grey); margin-bottom: 4px; }
+.srida .seg { gap: 4px; }
+.srida .seg button { font-size: 13px; padding: 4px 9px; border-width: 1.5px; border-radius: 8px; }
+
+/* Pildid */
+.pisi { display: flex; flex-wrap: wrap; gap: 4px; }
+.pisi .pk { width: 42px; height: 42px; padding: 2px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; position: relative; }
+.pisi .pk svg { width: 100%; height: 100%; display: block; }
+.pisi .pk.on { border-color: var(--green); background: #F1F8F4; }
+.pisi .pk:hover { border-color: var(--green); }
+#pool .pk:hover::after { content: '×'; position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: #D8463B; color: #fff; font-size: 13px; line-height: 15px; text-align: center; }
+.pisi.koik { margin-top: 8px; max-height: 300px; overflow: auto; padding: 6px; background: #F7F8F7; border-radius: 10px; }
+.pisi.koik .pk:not(.on) { opacity: .55; }
+.pisi.koik .pk:not(.on):hover { opacity: 1; }
+.teema { width: 100%; margin-top: 8px; font: inherit; font-size: 14px; padding: 7px 9px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; }
+
+/* Tegevused */
+.tegevused { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+.tv { font: inherit; display: flex; align-items: center; gap: 6px; text-align: left; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; padding: 4px 6px; cursor: pointer; position: relative; font-size: 12.5px; line-height: 1.2; color: var(--ink); }
+.tv svg { width: 32px; height: 32px; flex: none; }
+.tv.on { border-color: var(--green); background: var(--soft); font-weight: 700; }
+.tv em { position: absolute; top: -6px; right: -6px; font-style: normal; background: var(--green); color: #fff; width: 18px; height: 18px; border-radius: 50%; font-size: 11.5px; line-height: 18px; text-align: center; font-weight: 700; }
+
+/* Kujunduse näidised */
+.swatchid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sw { font: inherit; border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 5px 3px 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink); }
+.sw svg { width: 54px; height: 54px; display: block; }
+.sw span { font-size: 11.5px; font-weight: 700; line-height: 1.15; text-align: center; }
+.sw:hover { border-color: var(--green); }
+.sw.on { border-color: var(--green); background: var(--soft); box-shadow: inset 0 0 0 1px var(--green); }
+#stiil.swatchid { grid-template-columns: repeat(5, 1fr); }
+#stiil .sw svg { width: 46px; height: 46px; }
+#ri.swatchid { grid-template-columns: repeat(5, 1fr); }
+#ri .sw svg { width: 46px; height: 46px; }
+
+.teade { background: #FFF4E0; color: #7A4E1F; border-radius: 12px; padding: 10px 14px; margin-top: 14px; font-size: 14.5px; }
+.teade[hidden] { display: none; }
+@media print { .teade { display: none !important; } }
+@media (max-width: 420px) { .swatchid { grid-template-columns: repeat(3, 1fr); } #stiil.swatchid, #ri.swatchid { grid-template-columns: repeat(4, 1fr); } }
+.pisi[hidden] { display: none; }
+#ri.swatchid { grid-template-columns: repeat(3, 1fr); }
+.sw { min-width: 0; }
+.sw span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mangud button { grid-template-rows: auto auto; }
+.mangud button i { grid-row: 1 / span 2; grid-column: 1; }
+.mangud button b, .mangud button small { grid-column: 2; }
+.mangud button { grid-template-columns: 42px 1fr; }
+.mangud button i svg { width: 40px; height: 40px; display: block; }
