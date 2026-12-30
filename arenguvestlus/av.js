@@ -53,10 +53,11 @@
 
   // --- Leht ------------------------------------------------------------------
   const kool = (o) => o.vanus >= 7;
+  const HALL2 = '#B3BDB9'; // diskreetne jalus ilma logota
   const klass = (o) => o.vanus - 6;
   const Y0 = 56, YMAX = 270;
   function avLeht(o, { pealkiri, kellele, alam, kastSilt = kool(o) ? 'ÕPILANE' : 'LAPS', kastTekst = '', lk = 1, kokku = 1 }, keha) {
-    const L = o.logo !== false, tx = L ? 38 : 15, tw = L ? 86 : 109;
+    const L = o.logo !== false && !kool(o), tx = L ? 38 : 15, tw = L ? 86 : 109;
     const asutus = ['LAPS', 'ÕPILANE'].includes(kastSilt) ? (o.lasteaed || (kool(o) ? `${klass(o)}. klass` : '')) : '';
     const yla = ['ARENGUVESTLUS', kellele, asutus].filter(Boolean).join(' · ').toLocaleUpperCase('et');
     const ylaS = Math.min(3.4, (tw - 2 - 0.3 * yla.length) / Math.max(1, laius(yla, 1, true)));
@@ -65,7 +66,7 @@
     return `<svg class="leht${o.mv ? ' bw' : ''}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">
   <rect width="210" height="297" fill="#fff"/>
   <rect class="hdr" x="10" y="10" width="190" height="26" rx="5" fill="${CREAM}"/>
-  ${L ? `<image href="${IK}ikoon.png" x="14" y="13" width="20" height="20"/>` : `<image class="wm" href="${IK}krapsik.png" x="152" y="214" width="46" height="46" opacity="0.07"/>`}
+  ${L ? `<image href="${IK}ikoon.png" x="14" y="13" width="20" height="20"/>` : kool(o) ? '' : `<image class="wm" href="${IK}krapsik.png" x="152" y="214" width="46" height="46" opacity="0.07"/>`}
   ${tekst(yla, tx, 19.5, ylaS.toFixed(2), { bold: true, color: GREEN, cls: 'c', spacing: 0.3 })}
   ${tekst(p, tx, 30, pS.toFixed(2), { bold: true })}
   ${tekst(kastSilt, 129, 17.2, 2.8, { bold: true, color: GREEN, cls: 'c', spacing: 0.4 })}
@@ -76,8 +77,8 @@
   ${keha}
   <line x1="10" y1="276" x2="200" y2="276" stroke="${LIGHT}" stroke-width="0.3"/>
   ${L ? `<image href="${IK}ikoon.png" x="10" y="279" width="9" height="9"/>` + tekst('Krapsik', 21, 285.4, 4.2, { bold: true, color: GREEN, cls: 'c' }) + tekst('Arenguvestluse koostaja · krapsik.ee/arenguvestlus', 39, 285.2, 3, { color: GREY })
-    : tekst('Krapsik – mängi ja õpi', 10, 285.2, 3, { color: GREY }) + tekst('krapsik.ee', 200, 285.2, 3, { color: GREY, anchor: 'end' })}
-  ${kokku > 1 ? tekst(`${lk}/${kokku}`, L ? 200 : 105, 285.2, 3.2, { bold: true, color: GREY, anchor: L ? 'end' : 'middle' }) : ''}
+    : tekst('Krapsik – mängi ja õpi', 10, 285.2, 2.6, { color: HALL2 }) + tekst('krapsik.ee', 200, 285.2, 2.6, { color: HALL2, anchor: 'end' })}
+  ${kokku > 1 ? tekst(`${lk}/${kokku}`, L ? 200 : 105, 285.2, L ? 3.2 : 2.8, { bold: L, color: L ? GREY : HALL2, anchor: L ? 'end' : 'middle' }) : ''}
 </svg>`;
   }
   /** Osad lehtedele: [{ h, svg(y), koos }]. koos = ära jäta üksi lehe lõppu. */
@@ -302,11 +303,11 @@
   function kutsePool(o, nimi, oy) {
     let k = `<rect x="10" y="${oy + 9}" width="190" height="130" rx="6" fill="#fff" stroke="${LIGHT}" stroke-width="0.5"/>`;
     k += `<rect class="hdr" x="10" y="${oy + 9}" width="190" height="26" rx="6" fill="${CREAM}"/>`;
-    const L = o.logo !== false, kx = L ? 39 : 16, K = kool(o);
+    const K = kool(o), L = o.logo !== false && !K, kx = L ? 39 : 16;
     if (L) k += `<image href="${IK}ikoon.png" x="15" y="${oy + 12}" width="20" height="20"/>`;
     k += tekst('KUTSE', kx, oy + 19, 3.4, { bold: true, color: GREEN, cls: 'c', spacing: 0.8 });
     k += tekst('ARENGUVESTLUSELE', kx, oy + 29.5, 7.4, { bold: true });
-    k += L ? `<image href="${IK}krapsik.png" x="166" y="${oy + 98}" width="30" height="30"/>` : `<image class="wm" href="${IK}krapsik.png" x="162" y="${oy + 92}" width="34" height="34" opacity="0.07"/>` + tekst('krapsik.ee', 196, oy + 135, 2.8, { color: GREY, anchor: 'end' });
+    k += L ? `<image href="${IK}krapsik.png" x="166" y="${oy + 98}" width="30" height="30"/>` : (K ? '' : `<image class="wm" href="${IK}krapsik.png" x="162" y="${oy + 92}" width="34" height="34" opacity="0.07"/>`) + tekst('Krapsik – mängi ja õpi · krapsik.ee', 196, oy + 135, 2.4, { color: HALL2, anchor: 'end' });
     let y = oy + 44;
     k += tekst('Hea lapsevanem!', 16, y, 4.6, { bold: true }); y += 3;
     const t = K ? 'Kutsume teid koos lapsega arenguvestlusele, et rääkida, kuidas tal koolis läheb: mis hästi välja tuleb, mis vajab tuge ja milliseid eesmärke koos seame.' : 'Kutsume teid vestlusele, et rääkida koos, kuidas teie lapsel lasteaias läheb: mis talle rõõmu teeb, mis hästi välja tuleb ja kuidas teda koos toetada.';
@@ -387,6 +388,7 @@
     $('omaList').innerHTML = ['vanem', 'laps'].flatMap(kes => s.oma[kes].map((t, i) => `<button type="button" data-oma="${kes}|${i}" title="Eemalda">${kes === 'vanem' ? 'Vanemale' : kool(s) ? 'Õpilasele' : 'Lapsele'}: ${esc(t)} <i>✕</i></button>`)).join('');
     $('varv').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === s.mv));
     $('ruum').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === s.ruum));
+    $('logoValik').hidden = kool(s); $('koolHint').hidden = !kool(s);
     $('logo').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === (s.logo !== false)));
     $('lasteaed').placeholder = kool(s) ? 'Kool ja klass, nt Tamme Kool, 5.b' : 'Lasteaed ja rühm, nt Mesimummu rühm';
     $('opetaja').placeholder = kool(s) ? 'Klassijuhataja nimi' : 'Õpetaja(d) nimi';
