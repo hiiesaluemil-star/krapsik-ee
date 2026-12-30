@@ -1138,7 +1138,7 @@ const SORDID = [
   { a: 'RIIDED', b: 'TOIT', pa: ['sokk', 'myts', 'lips', 'kindas', 'saabas', 'kiiver'], pb: ['muna', 'kukkel', 'tort', 'leib', 'piparkook', 'oun', 'banaan'] },
   { a: 'TALV', b: 'SUVI', pa: ['lumehelves', 'lumememm', 'kelk', 'kindas', 'myts'], pb: ['jaatis', 'tulp', 'paike', 'rukkilill', 'maasikas', 'lill'] },
   { a: 'LENDAB', b: 'EI LENDA', pa: ['lind', 'lennuk', 'rakett', 'liblikas', 'ohupall', 'mesilane', 'lepatriinu'], pb: ['koer', 'kass', 'auto', 'buss', 'siil', 'lehm', 'maja'] },
-  { a: 'SAAB SÜÜA', b: 'EI SAA SÜÜA', pa: ['oun', 'leib', 'banaan', 'porgand', 'muna', 'tort', 'kukkel'], pb: ['pall', 'auto', 'tool', 'sokk', 'pliiats', 'raamat', 'kell'] },
+  { a: 'SAAB SÜÜA', b: 'EI SAA SÜÜA', pa: ['oun', 'leib', 'banaan', 'porgand', 'muna', 'tort', 'kukkel', 'juust', 'meepott'], pb: ['pall', 'auto', 'tool', 'sokk', 'pliiats', 'raamat', 'kell'] },
 ];
 
 function sortLeht(o, r) {
@@ -1189,6 +1189,115 @@ function sortLeht(o, r) {
   return [leht(o, 'Sorteeri', 'Lõika pildid välja ja kleebi õigesse kasti.', k)];
 }
 
+// --- Kes kus elab? / Kes mida sööb? -------------------------------------------
+const SEOSED = {
+  kuselab: { nimi: 'Kes kus elab?', ul: 'Ühenda loom joonega tema koduga.', paarid: [['karu', 'koobas'], ['rebane', 'urg'], ['lind', 'pesa'], ['kala', 'vesi'], ['koer', 'kuut'], ['lehm', 'laut'], ['mesilane', 'taru'], ['amblik', 'vork']] },
+  midasoob: { nimi: 'Kes mida sööb?', ul: 'Ühenda loom joonega toiduga, mida ta sööb.', paarid: [['janes', 'porgand'], ['koer', 'kont'], ['hiir', 'juust'], ['lehm', 'hein'], ['karu', 'meepott'], ['kass', 'kala'], ['lind', 'uss'], ['mesilane', 'lill']] },
+};
+function seosLeht(liik) {
+  return (o, r) => {
+    const S = SEOSED[liik];
+    const m = { 2: 3, 3: 3, 4: 4, 5: 5, 6: 6 }[o.vanus];
+    const paarid = shuffle(r, S.paarid.filter(([a, b]) => PILDID[a] && PILDID[b])).slice(0, m);
+    // Paariline ei satu kunagi samale reale.
+    let parem;
+    for (let i = 0; i < 30; i++) { parem = shuffle(r, paarid.map(p => p[1])); if (parem.every((b, j) => b !== paarid[j][1])) break; }
+    const sona = o.vanus >= 5, h = 210 / m;
+    let k = '';
+    const kaart = (p, x, y, s, varv) => {
+      let t = `<rect x="${x}" y="${y}" width="62" height="${h - 5}" rx="5" fill="#fff" stroke="${varv}" stroke-width="0.7" class="cs"/>`;
+      t += pilt(p, x + 31 - s / 2, sona ? y + 2.5 : y + (h - 5 - s) / 2, s);
+      if (sona) t += tekst(PILDID[p].sona, x + 31, y + h - 8.5, Math.min(4.4, 54 / (PILDID[p].sona.length * 0.62)), { anchor: 'middle', bold: true });
+      return t;
+    };
+    paarid.forEach(([a], i) => {
+      const y = 56 + i * h, s = Math.min(sona ? 40 : 50, h - (sona ? 15 : 10));
+      k += kaart(a, 14, y, s, GREEN);
+      k += `<circle cx="82" cy="${y + (h - 5) / 2}" r="2.2" fill="${INK}"/>`;
+    });
+    parem.forEach((b, i) => {
+      const y = 56 + i * h, s = Math.min(sona ? 40 : 50, h - (sona ? 15 : 10));
+      k += `<circle cx="128" cy="${y + (h - 5) / 2}" r="2.2" fill="${INK}"/>`;
+      k += kaart(b, 134, y, s, ORANGE);
+    });
+    return [leht(o, S.nimi, S.ul, k)];
+  };
+}
+
+// --- Tere, maailm! – lipud ja tervitused ---------------------------------------
+const V = { sinine: '#1565c0', tumesinine: '#002f6c', must: '#1d1d1b', valge: '#ffffff', punane: '#d52b1e', tumepunane: '#9e3039', kollane: '#fecb00', roheline: '#009246', oranz: '#ff883e' };
+const RIIGID = {
+  eesti: { nimi: 'EESTI', tere: 'TERE!', h: [['sinine', '#0072ce'], ['must'], ['valge']] },
+  soome: { nimi: 'SOOME', tere: 'HEI!', rist: ['valge', ['sinine', '#002f6c']] },
+  rootsi: { nimi: 'ROOTSI', tere: 'HEJ!', rist: [['sinine', '#006aa7'], 'kollane'] },
+  taani: { nimi: 'TAANI', tere: 'HEJ!', rist: [['punane', '#c8102e'], 'valge'] },
+  lati: { nimi: 'LÄTI', tere: 'SVEIKI!', h: [['punane', '#9e3039', 2], ['valge', null, 1], ['punane', '#9e3039', 2]] },
+  leedu: { nimi: 'LEEDU', tere: 'LABAS!', h: [['kollane', '#fdb913'], ['roheline', '#006a44'], ['punane', '#c1272d']] },
+  ukraina: { nimi: 'UKRAINA', tere: 'PRÕVIT!', h: [['sinine', '#0057b7'], ['kollane', '#ffd700']] },
+  saksamaa: { nimi: 'SAKSAMAA', tere: 'HALLO!', h: [['must'], ['punane', '#dd0000'], ['kollane', '#ffce00']] },
+  prantsusmaa: { nimi: 'PRANTSUSMAA', tere: 'BONJOUR!', v: [['sinine', '#0055a4'], ['valge'], ['punane', '#ef4135']] },
+  itaalia: { nimi: 'ITAALIA', tere: 'CIAO!', v: [['roheline', '#009246'], ['valge'], ['punane', '#ce2b37']] },
+  hispaania: { nimi: 'HISPAANIA', tere: 'HOLA!', h: [['punane', '#c60b1e', 1], ['kollane', '#ffc400', 2], ['punane', '#c60b1e', 1]] },
+  inglismaa: { nimi: 'INGLISMAA', tere: 'HELLO!', kesk: ['valge', ['punane', '#ce1124']] },
+  jaapan: { nimi: 'JAAPAN', tere: 'KONNICHIWA!', ring: ['valge', ['punane', '#bc002d']] },
+};
+const vv = (x) => Array.isArray(x) ? { s: x[0], c: x[1] || V[x[0]], w: x[2] || 1 } : { s: x, c: V[x], w: 1 };
+/** Lipp; [varv] = näidis värvides, muidu tühi lipp värvinimedega. */
+function lipuPilt(id, x, y, w, h, varv) {
+  const L = RIIGID[id];
+  const tk = (sona, cx, cy, ruum) => varv ? '' : tekst(sona, cx, cy + 1.2, Math.min(3.4, ruum / (sona.length * 0.6)), { anchor: 'middle', color: GREY });
+  const ala = (d, v) => `<path d="${d}" fill="${varv ? v.c : '#fff'}" stroke="${INK}" stroke-width="0.5" stroke-linejoin="round"/>`;
+  let k = '';
+  if (L.h || L.v) {
+    const osad = (L.h || L.v).map(vv), kokku = osad.reduce((a, b) => a + b.w, 0);
+    let pos = 0;
+    for (const o of osad) {
+      const a = pos / kokku, b = (pos + o.w) / kokku; pos += o.w;
+      if (L.h) { k += ala(`M${x} ${y + a * h}H${x + w}V${y + b * h}H${x}Z`, o); k += tk(o.s, x + w / 2, y + (a + b) / 2 * h, w - 4); }
+      else { k += ala(`M${x + a * w} ${y}H${x + b * w}V${y + h}H${x + a * w}Z`, o); k += tk(o.s, x + (a + b) / 2 * w, y + h / 2, (b - a) * w - 2); }
+    }
+  } else if (L.rist || L.kesk) {
+    const [taust, rist] = (L.rist || L.kesk).map(vv), t = h * 0.2, cx = L.rist ? x + w * 0.36 : x + w / 2, cy = y + h / 2;
+    k += ala(`M${x} ${y}H${x + w}V${y + h}H${x}Z`, taust);
+    k += ala(`M${cx - t / 2} ${y}H${cx + t / 2}V${cy - t / 2}H${x + w}V${cy + t / 2}H${cx + t / 2}V${y + h}H${cx - t / 2}V${cy + t / 2}H${x}V${cy - t / 2}H${cx - t / 2}Z`, rist);
+    k += tk(taust.s, x + w * (L.rist ? 0.72 : 0.78), y + h * 0.22, w * 0.36) + tk(rist.s, x + w * (L.rist ? 0.72 : 0.78), cy, w * 0.4);
+  } else if (L.ring) {
+    const [taust, ring] = L.ring.map(vv);
+    k += ala(`M${x} ${y}H${x + w}V${y + h}H${x}Z`, taust);
+    k += `<circle cx="${x + w / 2}" cy="${y + h / 2}" r="${h * 0.3}" fill="${varv ? ring.c : '#fff'}" stroke="${INK}" stroke-width="0.5"/>`;
+    k += tk(ring.s, x + w / 2, y + h / 2, h * 0.55) + tk(taust.s, x + w * 0.86, y + h * 0.16, w * 0.24);
+  }
+  return k;
+}
+function riigiLeht(o, r) {
+  const n = { 2: 4, 3: 4, 4: 4, 5: 5, 6: 6 }[o.vanus];
+  const lahedal = ['soome', 'lati', 'rootsi', 'leedu', 'ukraina'];
+  const muud = Object.keys(RIIGID).filter(x => x !== 'eesti' && !lahedal.includes(x));
+  const riigid = ['eesti', ...(o.vanus <= 4 ? shuffle(r, lahedal) : shuffle(r, [...lahedal, ...muud]))].slice(0, n);
+  const h = 212 / n, mv = o.mv;
+  let k = '';
+  riigid.forEach((id, i) => {
+    const L = RIIGID[id], y = 55 + i * h, fh = Math.min(34, h - 10), fw = fh * 1.5;
+    k += `<rect x="12" y="${y}" width="186" height="${h - 4}" rx="5" fill="none" stroke="${LIGHT}" stroke-width="0.4"/>`;
+    let x = 18;
+    const fy = y + (h - 4 - fh) / 2;
+    if (!mv) {
+      k += lipuPilt(id, x, fy + fh * 0.2, fw * 0.6, fh * 0.6, true);
+      x += fw * 0.6 + 3;
+      k += `<path d="M${x} ${fy + fh / 2}h6m-2.2 -2.2l2.2 2.2l-2.2 2.2" fill="none" stroke="${GREY}" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+      x += 10;
+    }
+    k += lipuPilt(id, x, fy, fw, fh, false);
+    x += fw + 8;
+    const cy = y + (h - 4) / 2;
+    k += tekst(L.nimi, x, cy - 5, 4.2, { bold: true, color: GREEN, cls: 'c', spacing: 0.4 });
+    const bw = 196 - x - 4, ts = Math.min(10, bw / (L.tere.length * 0.68), h * 0.3);
+    k += `<rect x="${x}" y="${cy - 2}" width="${bw}" height="${ts * 1.5}" rx="${ts * 0.5}" fill="${CREAM}" stroke="${ORANGE}" stroke-width="0.6" class="hdr"/>`;
+    k += tekst(L.tere, x + bw / 2, cy - 2 + ts * 1.12, ts, { anchor: 'middle', bold: true });
+  });
+  return [leht(o, 'Tere, maailm!', mv ? 'Värvi lipp. Ütle tere selle maa keeles.' : 'Värvi lipp nagu näidisel. Ütle tere selle maa keeles.', k)];
+}
+
 // --- Kataloog ----------------------------------------------------------------
 
 // vanus: [noorim, vanim]; 2 = sõim (2–3 a), 3 = 3–4 a, 4 = 4–5 a, 5 = 5–6 a, 6 = eelkool (6–7 a)
@@ -1202,6 +1311,8 @@ const TOOLEHED = [
   { id: 'paarid', nimi: 'Leia paarid', ryhm: 'Vaatlemine ja mõtlemine', kirjeldus: 'Ühenda ühesugused pildid', vanus: [2, 6], teha: paarideLeht },
   { id: 'suurvaike', nimi: 'Suur ja väike', ryhm: 'Vaatlemine ja mõtlemine', kirjeldus: 'Leia suurim ja väikseim', vanus: [2, 5], teha: suurVaikeLeht },
   { id: 'erinev', nimi: 'Leia erinev', ryhm: 'Vaatlemine ja mõtlemine', kirjeldus: 'Üks pilt on teistsugune', vanus: [3, 6], teha: erinevLeht },
+  { id: 'kuselab', nimi: 'Kes kus elab?', ryhm: 'Vaatlemine ja mõtlemine', kirjeldus: 'Ühenda loom ja tema kodu', vanus: [3, 6], teha: seosLeht('kuselab') },
+  { id: 'midasoob', nimi: 'Kes mida sööb?', ryhm: 'Vaatlemine ja mõtlemine', kirjeldus: 'Ühenda loom ja tema toit', vanus: [3, 6], teha: seosLeht('midasoob') },
   { id: 'vari', nimi: 'Leia vari', ryhm: 'Vaatlemine ja mõtlemine', kirjeldus: 'Milline vari kuulub pildile?', vanus: [3, 6], teha: variLeht },
   { id: 'muster', nimi: 'Jätka mustrit', ryhm: 'Vaatlemine ja mõtlemine', kirjeldus: 'Mis tuleb edasi?', vanus: [3, 6], teha: mustriLeht },
   { id: 'labyrint', nimi: 'Labürint', ryhm: 'Vaatlemine ja mõtlemine', kirjeldus: 'Aita Krapsikul tõruni jõuda', vanus: [3, 6], teha: labyrindiLeht },
@@ -1223,6 +1334,7 @@ const TOOLEHED = [
   { id: 'varvisona', nimi: 'Värvi ja kirjuta', ryhm: 'Tähed ja keel', kirjeldus: 'Suured pildid ja sõnad', vanus: [5, 6], teha: varviJaKirjutaLeht },
   { id: 'sonad', nimi: 'Kirjuta sõnu', ryhm: 'Tähed ja keel', kirjeldus: 'Pilt ja sõna kirjutamiseks', vanus: [6, 6], teha: sonadeLeht },
   { id: 'lugemine', nimi: 'Loe ja ühenda', ryhm: 'Tähed ja keel', kirjeldus: 'Sõna ja õige pilt', vanus: [6, 6], teha: lugemiseLeht },
+  { id: 'riigid', nimi: 'Tere, maailm!', ryhm: 'Tähed ja keel', kirjeldus: 'Värvi lipud, ütle tere eri keeltes', vanus: [3, 6], teha: riigiLeht },
 
   { id: 'joonista', nimi: 'Joonista ise', ryhm: 'Käeosavus ja värvimine', kirjeldus: 'Suur raam ja teema ülesanne', vanus: [2, 6], teha: joonistaLeht },
   { id: 'malu', nimi: 'Mälumäng', ryhm: 'Mängud (lõika välja)', kirjeldus: 'Paarikaardid väljalõikamiseks', vanus: [3, 6], teha: maluLeht },

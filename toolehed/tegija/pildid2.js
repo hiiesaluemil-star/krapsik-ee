@@ -1,5 +1,80 @@
 // Teemade ja tähtpäevade pildid (samas stiilis nagu pildid.js).
 Object.assign(PILDID, {
+  pesa: { sona: 'PESA', svg: `
+    <ellipse class="p" fill="#81d4fa" cx="37" cy="48" rx="8" ry="10"/>
+    <ellipse class="p" fill="#81d4fa" cx="63" cy="48" rx="8" ry="10"/>
+    <ellipse class="p" fill="#b3e5fc" cx="50" cy="44" rx="8.5" ry="10.5"/>
+    <path class="p" fill="#a1887f" d="M8 52Q10 82 50 84Q90 82 92 52Q72 60 50 60Q28 60 8 52Z"/>
+    <path fill="none" stroke-width="2" d="M16 62Q40 72 72 64M22 73Q50 80 80 67M12 55L28 65M88 55L74 66"/>` },
+  koobas: { sona: 'KOOBAS', svg: `
+    <path class="p" fill="#a8a8a8" d="M4 90Q6 42 38 24Q64 12 84 34Q98 56 96 90Z"/>
+    <path class="k" fill="#3e3a36" d="M30 90Q30 56 52 54Q72 56 72 90Z"/>
+    <path fill="none" stroke-width="2" d="M16 52L26 47M68 28L76 37M84 62L91 66M20 72L14 78"/>
+    <path fill="none" d="M2 90H98"/>` },
+  urg: { sona: 'URG', svg: `
+    <path class="p" fill="#a1887f" d="M4 88Q18 50 50 48Q82 50 96 88Z"/>
+    <path class="p" fill="#7cb342" d="M12 74Q26 50 50 48Q74 50 88 74Q70 58 50 58Q30 58 12 74Z"/>
+    <path class="k" fill="#3e2f25" d="M33 88Q33 68 50 68Q67 68 67 88Z"/>
+    <path fill="none" stroke-width="2" d="M30 52L27 43M35 50L37 42M64 50L62 42M69 52L72 44"/>
+    <path fill="none" d="M2 88H98"/>` },
+  kuut: { sona: 'KUUT', svg: `
+    <rect class="p" fill="#e57373" x="20" y="44" width="60" height="46"/>
+    <path class="p" fill="#8d6e63" d="M10 50L50 16L90 50Z"/>
+    <path class="k" fill="#3e2f25" d="M37 90V68A13 13 0 0 1 63 68V90Z"/>
+    <path fill="none" d="M8 90H92"/>` },
+  laut: { sona: 'LAUT', svg: `
+    <path class="p" fill="#c62828" d="M14 90V46L50 22L86 46V90Z"/>
+    <path class="p" fill="#6d4c41" d="M6 50L50 16L94 50L88 55L50 26L12 55Z"/>
+    <rect class="p" fill="#ffffff" x="34" y="56" width="32" height="34"/>
+    <path fill="none" stroke-width="2.6" d="M34 56L66 90M66 56L34 90"/>
+    <rect class="p" fill="#ffffff" x="44" y="34" width="12" height="10"/>
+    <path fill="none" d="M4 90H96"/>` },
+  taru: { sona: 'TARU', svg: `
+    <path class="p" fill="#ffca28" d="M18 86Q12 40 50 20Q88 40 82 86Z"/>
+    <path fill="none" stroke-width="2.2" d="M20 72Q50 79 80 72M18 58Q50 65 82 58M23 44Q50 51 77 44M34 31Q50 36 66 31"/>
+    <path class="k" fill="#3e2f25" d="M41 86Q41 75 50 75Q59 75 59 86Z"/>
+    <rect class="p" fill="#8d6e63" x="8" y="86" width="84" height="7" rx="2"/>` },
+  vork: { sona: 'VÕRK', svg: `<path fill="none" stroke-width="2.4" d="M50 50L90.7 33.2M50 50L90.7 66.8M50 50L66.8 90.7M50 50L33.2 90.7M50 50L9.3 66.8M50 50L9.3 33.2M50 50L33.2 9.3M50 50L66.8 9.3M61.1 45.4Q60.3 50.0 61.1 54.6Q57.3 57.3 54.6 61.1Q50.0 60.3 45.4 61.1Q42.7 57.3 38.9 54.6Q39.7 50.0 38.9 45.4Q42.7 42.7 45.4 38.9Q50.0 39.7 54.6 38.9Q57.3 42.7 61.1 45.4M72.2 40.8Q70.6 50.0 72.2 59.2Q64.6 64.6 59.2 72.2Q50.0 70.6 40.8 72.2Q35.4 64.6 27.8 59.2Q29.4 50.0 27.8 40.8Q35.4 35.4 40.8 27.8Q50.0 29.4 59.2 27.8Q64.6 35.4 72.2 40.8M83.3 36.2Q81.0 50.0 83.3 63.8Q71.9 71.9 63.8 83.3Q50.0 81.0 36.2 83.3Q28.1 71.9 16.7 63.8Q19.0 50.0 16.7 36.2Q28.1 28.1 36.2 16.7Q50.0 19.0 63.8 16.7Q71.9 28.1 83.3 36.2"/>` },
+  vesi: { sona: 'VESI', svg: `
+    <path class="p" fill="#4fc3f7" d="M6 46Q17 38 28 46T50 46T72 46T94 46V88H6Z"/>
+    <path fill="none" stroke-width="2.2" d="M14 62Q22 57 30 62T46 62M56 62Q64 57 72 62T88 62M24 76Q32 71 40 76T56 76M62 78Q70 73 78 78"/>
+    <path fill="none" stroke-width="2.6" d="M82 46L80 24M86 46L90 28M78 46L72 30"/>
+    <ellipse class="p" fill="#795548" cx="80" cy="22" rx="2.6" ry="6"/>` },
+  kont: { sona: 'KONT', svg: `
+    <path class="p" fill="#fff8e1" transform="rotate(-25 50 50)" d="M32.5 45H67.5A9 9 0 1 1 80.1 50A9 9 0 1 1 67.5 55H32.5A9 9 0 1 1 19.9 50A9 9 0 1 1 32.5 45Z"/>` },
+  juust: { sona: 'JUUST', svg: `
+    <path class="p" fill="#ffe082" d="M90 36L10 80L4 73L84 29Z"/>
+    <path class="p" fill="#ffd54f" d="M10 80L90 80L90 36Z"/>
+    <circle class="p" fill="#ffb300" cx="66" cy="66" r="6"/>
+    <circle class="p" fill="#ffb300" cx="81" cy="53" r="4"/>
+    <circle class="p" fill="#ffb300" cx="47" cy="74" r="3"/>
+    <circle class="p" fill="#ffb300" cx="82" cy="71" r="3"/>` },
+  hein: { sona: 'HEIN', svg: `
+    <path class="p" fill="#e6c15a" d="M8 88Q12 42 50 26Q88 42 92 88Z"/>
+    <path fill="none" stroke-width="2" d="M30 50L26 70M44 38L42 60M58 40L62 62M72 54L76 74M36 76L34 86M62 76L64 86M50 66L50 80M20 70L18 82M82 72L84 82"/>
+    <path fill="none" stroke-width="2.2" d="M47 27L42 17M50 26L50 15M53 27L58 17"/>
+    <path fill="none" d="M4 88H96"/>` },
+  meepott: { sona: 'MESI', svg: `
+    <path fill="none" stroke-width="4" d="M60 36L76 12"/>
+    <ellipse class="p" fill="#d7a86e" cx="78" cy="10" rx="7" ry="4.5" transform="rotate(-55 78 10)"/>
+    <path class="p" fill="#f6a623" d="M24 40Q12 62 24 82Q30 90 50 90Q70 90 76 82Q88 62 76 40Z"/>
+    <path class="p" fill="#ffd54f" d="M24 40H76V48Q72 57 68 48Q64 62 58 48Q52 55 46 48Q40 63 34 48Q30 55 24 48Z"/>
+    <rect class="p" fill="#e08a1e" x="20" y="32" width="60" height="10" rx="4"/>` },
+  gloobus: { sona: 'GLOOBUS', svg: `
+    <path fill="none" stroke-width="3.5" d="M50 78L50 88"/>
+    <rect class="p" fill="#8d6e63" x="32" y="87" width="36" height="7" rx="3"/>
+    <circle class="p" fill="#4fc3f7" cx="50" cy="44" r="30"/>
+    <path class="p" fill="#81c784" d="M28 30Q38 20 48 28Q44 38 50 46Q42 54 35 47Q26 40 28 30Z"/>
+    <path class="p" fill="#81c784" d="M56 50Q67 45 73 54Q71 65 62 70Q55 63 56 50Z"/>
+    <path class="p" fill="#81c784" d="M57 21Q66 18 71 27Q63 30 57 21Z"/>
+    <path fill="none" stroke-width="3" d="M50 6A38 38 0 0 1 50 82"/>` },
+  kohver: { sona: 'KOHVER', svg: `
+    <path fill="none" stroke-width="4" d="M38 30V22Q38 17 43 17H57Q62 17 62 22V30"/>
+    <rect class="p" fill="#d7863b" x="10" y="30" width="80" height="56" rx="7"/>
+    <rect class="p" fill="#8d5a2b" x="26" y="30" width="7" height="56"/>
+    <rect class="p" fill="#8d5a2b" x="67" y="30" width="7" height="56"/>
+    <circle class="p" fill="#4fc3f7" cx="50" cy="56" r="9"/>
+    <path class="p" fill="#ffd54f" d="M40 72L60 72L56 80L44 80Z"/>` },
   torn: { sona: 'TORN', svg: `
     <path fill="none" stroke-width="2.6" d="M50 2L50 21"/>
     <g stroke-width="2"><path class="p" fill="#0072ce" d="M51 3C59 1 67 6 78 4L78 9.5C67 11.5 59 6.5 51 8.5Z"/>
@@ -366,6 +441,8 @@ Object.assign(PILDID, {
 
 // Silbid ja liigid igale pildile (vanad ja uued).
 const PILDI_INFO = {
+  pesa: [2, 'lind'], koobas: [2, 'mets'], urg: [1, 'mets'], kuut: [1, 'kodu'], laut: [1, 'kodu'], taru: [2, 'putukas'], vork: [1, 'putukas'], vesi: [2, 'vesi'],
+  kont: [1, 'muu'], juust: [1, 'toit'], hein: [1, 'muu'], meepott: [2, 'toit'], gloobus: [2, 'muu'], kohver: [2, 'muu'],
   torn: [1, 'muu'], tamm: [1, 'mets'], kannel: [2, 'muusika'], eesti: [2, 'muu'],
   oun: [1, 'puuvili'], pirn: [1, 'puuvili'], seen: [1, 'mets'], lill: [1, 'suvi'], leht: [1, 'sugis'], kabi: [2, 'mets'], toru: [2, 'mets'],
   paike: [2, 'ilm'], pilv: [1, 'ilm'], taht: [1, 'oo'], kala: [2, 'vesi'], kass: [1, 'koduloom'], maja: [2, 'kodu'], auto: [2, 'soiduk'],
@@ -391,5 +468,5 @@ const PILDI_INFO = {
 // Sorteerimiseks: kaks rühma, mis on lapsele selged.
 // Loendamise ja teemade jaoks sobivad kõik pildid peale mõne erandi.
 for (const k of Object.keys(PILDI_INFO)) {
-  if (!LOENDA.includes(k) && !['lumehelves', 'vikerkaar', 'redel', 'nool', 'uks', 'hammas', 'vihmavari', 'eesti'].includes(k)) LOENDA.push(k);
+  if (!LOENDA.includes(k) && !['lumehelves', 'vikerkaar', 'redel', 'nool', 'uks', 'hammas', 'vihmavari', 'eesti', 'vesi', 'koobas', 'urg', 'vork', 'hein'].includes(k)) LOENDA.push(k);
 }
