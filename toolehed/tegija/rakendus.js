@@ -170,6 +170,13 @@
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.eemalda !== undefined) { valiTeema(''); return; }
+    if (b.dataset.komplekt !== undefined) {
+      s.lehed = komplekt(s.teema, s.vanus);
+      TOOLEHED.filter(t => s.lehed.includes(t.id)).forEach(t => avatud.add(t.ryhm)); hoiaRyhmad();
+      uuenda();
+      if (window.innerWidth <= 900) $('lehed').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     const id = b.dataset.leht;
     s.lehed = s.lehed.includes(id) ? s.lehed.filter(x => x !== id) : [...s.lehed, id];
     uuenda();
@@ -177,33 +184,74 @@
   function teemaValitud() {
     const t = teemaById(s.teema), el = $('teemaValitud');
     if (!t) { el.innerHTML = ''; return; }
-    const soov = [...new Set([...(t.lehed || []), 'kaart', 'joonista', 'bingo', 'malu', 'sort', 'varvipilt', 'tapid', 'loenda', 'sonakaardid'])]
+    const soov = [...new Set([...(t.lehed || []), 'kaart', 'joonista', 'bingo', 'malu', 'sort', 'pusle', 'varvipilt', 'tapid', 'loenda', 'sonakaardid'])]
       .map(id => TOOLEHED.find(x => x.id === id)).filter(x => x && sobib(x) && (x.id !== 'kaart' || t.tervitus));
+    const kompl = komplekt(t.id, s.vanus), olemas = kompl.length && kompl.every(id => s.lehed.includes(id)) && s.lehed.length === kompl.length;
     el.innerHTML = `<div class="tchip"><i>${t.ikoon}</i><b>${esc(t.nimi)}</b><button type="button" data-eemalda aria-label="Eemalda teema">✕</button></div>` +
-      `<div class="tsoov">Sobivad lehed (vajuta, et lisada):</div><div class="tsoovid">${soov.map(x => `<button type="button" class="${s.lehed.includes(x.id) ? 'on' : ''}" data-leht="${x.id}">${s.lehed.includes(x.id) ? '✓ ' : '+ '}${esc(x.nimi)}</button>`).join('')}</div>`;
+      `<button type="button" class="kompl${olemas ? ' on' : ''}" data-komplekt>${olemas ? '✓ Komplekt on valitud' : `⭐ Võta valmis komplekt: ${kompl.length} lehte`}<span>${esc(kompl.map(id => TOOLEHED.find(x => x.id === id).nimi).join(' · '))}</span></button>` +
+      `<div class="tsoov">Või lisa üksikuid lehti:</div><div class="tsoovid">${soov.map(x => `<button type="button" class="${s.lehed.includes(x.id) ? 'on' : ''}" data-leht="${x.id}">${s.lehed.includes(x.id) ? '✓ ' : '+ '}${esc(x.nimi)}</button>`).join('')}</div>`;
   }
 
+  // Avatud rühmad: alguses need, kus on valitud lehti (ja esimene).
+  let avatud = null;
+  try { avatud = new Set(JSON.parse(sessionStorage.getItem(VOTI + '-ryhmad') || 'null')); } catch (e) { /* */ }
+  if (!avatud || !avatud.size) avatud = new Set([RYHMAD[0], ...TOOLEHED.filter(t => s.lehed.includes(t.id)).map(t => t.ryhm)]);
+  const hoiaRyhmad = () => { try { sessionStorage.setItem(VOTI + '-ryhmad', JSON.stringify([...avatud])); } catch (e) { /* */ } };
+  const lisaEemalda = (id) => { s.lehed = s.lehed.includes(id) ? s.lehed.filter(x => x !== id) : [...s.lehed, id]; uuenda(); };
+
+  function valitudRida() {
+    const el = $('valitudLehed');
+    const v = s.lehed.map(id => TOOLEHED.find(t => t.id === id)).filter(Boolean);
+    el.innerHTML = v.length
+      ? `<div class="vrida"><span class="vpealkiri">Valitud ${v.length}:</span>${v.map(t => `<button type="button" data-eemalda-leht="${t.id}" title="Eemalda">${t.ikoon} ${esc(t.nimi)} <i>✕</i></button>`).join('')}<button type="button" class="tyhjenda" data-tyhjenda>Tühjenda</button></div>`
+      : '<p class="hint">Vali allpool lehti või võta teema juurest valmis komplekt.</p>';
+  }
+  $('valitudLehed').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.tyhjenda !== undefined) { s.lehed = []; uuenda(); return; }
+    if (b.dataset.eemaldaLeht) lisaEemalda(b.dataset.eemaldaLeht);
+  });
+  $('leheOtsi').addEventListener('input', () => lehtedeMenuu());
+
+  function leheNupp(t) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sheet' + (s.lehed.includes(t.id) ? ' on' : '') + (sobib(t) ? '' : ' muu');
+    const vahemik = t.vanus[0] === t.vanus[1] ? VANUSED[t.vanus[0]] : `${t.vanus[0]}–${t.vanus[1] + 1} a`;
+    b.innerHTML = `<b><i class="ik">${t.ikoon}</i>${esc(t.nimi)}${t.uus ? '<em class="uus">UUS</em>' : ''}</b><span>${esc(t.kirjeldus)}${sobib(t) ? '' : ' · ' + vahemik}</span>`;
+    b.onclick = () => lisaEemalda(t.id);
+    return b;
+  }
   function lehtedeMenuu() {
     const el = $('lehtedeValik');
     el.innerHTML = '';
-    const ryhmad = [...new Set(TOOLEHED.map(t => t.ryhm))];
-    for (const r of ryhmad) {
-      const lehed = TOOLEHED.filter(t => t.ryhm === r && (koik || sobib(t)));
-      if (!lehed.length) continue;
-      const g = document.createElement('div');
-      g.className = 'group'; g.textContent = r;
-      el.appendChild(g);
+    const q = norm($('leheOtsi').value.trim());
+    if (q) {
+      // Otsing käib üle kõigi vanuste; teise vanuse lehed on tuhmimad.
+      const leitud = TOOLEHED.filter(t => norm(t.nimi + ' ' + t.kirjeldus + ' ' + t.ryhm).includes(q)).sort((a, b) => sobib(b) - sobib(a));
       const box = document.createElement('div');
       box.className = 'sheets';
-      for (const t of lehed) {
-        const b = document.createElement('button');
-        b.className = 'sheet' + (s.lehed.includes(t.id) ? ' on' : '') + (sobib(t) ? '' : ' muu');
-        const vahemik = t.vanus[0] === t.vanus[1] ? VANUSED[t.vanus[0]] : `${t.vanus[0]}–${t.vanus[1] + 1} a`;
-        b.innerHTML = `<b>${t.nimi}</b><span>${t.kirjeldus}${sobib(t) ? '' : ' · ' + vahemik}</span>`;
-        b.onclick = () => { s.lehed = s.lehed.includes(t.id) ? s.lehed.filter(x => x !== t.id) : [...s.lehed, t.id]; uuenda(); };
-        box.appendChild(b);
+      leitud.forEach(t => box.appendChild(leheNupp(t)));
+      el.appendChild(leitud.length ? box : Object.assign(document.createElement('p'), { className: 'hint', textContent: 'Ei leidnud. Proovi mõnda muud sõna.' }));
+    } else {
+      for (const r of RYHMAD) {
+        const lehed = TOOLEHED.filter(t => t.ryhm === r && (koik || sobib(t)));
+        if (!lehed.length) continue;
+        const valitud = lehed.filter(t => s.lehed.includes(t.id)).length, lahti = avatud.has(r);
+        const g = document.createElement('button');
+        g.type = 'button';
+        g.className = 'group' + (lahti ? ' lahti' : '');
+        g.setAttribute('aria-expanded', lahti);
+        g.innerHTML = `<span class="nool">▸</span>${esc(r)}<span class="arv">${lehed.length} lehte${valitud ? ` · <b>${valitud} valitud</b>` : ''}</span>`;
+        g.onclick = () => { lahti ? avatud.delete(r) : avatud.add(r); hoiaRyhmad(); lehtedeMenuu(); };
+        el.appendChild(g);
+        if (!lahti) continue;
+        const box = document.createElement('div');
+        box.className = 'sheets';
+        lehed.forEach(t => box.appendChild(leheNupp(t)));
+        el.appendChild(box);
       }
-      el.appendChild(box);
     }
     $('koikVanused').textContent = koik ? 'Näita ainult selle vanuse töölehti' : 'Näita ka teiste vanuste töölehti';
   }
@@ -227,6 +275,7 @@
     $('numbridSamm').hidden = !has('numbrid');
     $('diplomSamm').hidden = !has('diplom');
     lehtedeMenuu();
+    valitudRida();
     if (s.teema && !teemaById(s.teema)) s.teema = '';
     teemaValitud();
 
@@ -253,6 +302,7 @@
     const paberid = pool ? Math.ceil(lehed.length / 2) : lehed.length;
     $('count').textContent = (lehed.length === 1 ? '1 leht' : `${lehed.length} lehte`) + (pool && lehed.length ? ` · ${paberid} A4 paberit` : '');
     $('prindi').disabled = !lehed.length;
+    $('mobiil').textContent = lehed.length ? `${lehed.length === 1 ? '1 leht' : lehed.length + ' lehte'} · vaata ja prindi ↓` : 'Vali vähemalt üks tööleht';
     salvesta();
   }
 

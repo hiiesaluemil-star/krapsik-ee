@@ -9,7 +9,7 @@
 <meta property="og:description" content="Vali vanus, lisa laste nimed ja prindi igale lapsele oma töölehed. Värviline või mustvalge. Tasuta.">
 <meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
 <link rel="icon" href="tegija/ikoon.png">
-<link rel="stylesheet" href="tegija/stiil.css?v=1798622917">
+<link rel="stylesheet" href="tegija/stiil.css?v=1798634726">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -41,7 +41,33 @@
     </div>
 
     <div class="step">
-      <h2><span class="n">3</span>Lapsed</h2>
+      <h2><span class="n">3</span>Töölehed</h2>
+      <div id="valitudLehed"></div>
+      <input type="search" id="leheOtsi" class="otsi" placeholder="🔍 Otsi lehte: labürint, sudoku, pusle …" autocomplete="off" aria-label="Otsi töölehte">
+      <div id="lehtedeValik"></div>
+      <button class="mini" id="koikVanused">Näita ka teiste vanuste töölehti</button>
+    </div>
+
+    <div class="step" id="tahedSamm" hidden>
+      <h2><span class="n">★</span>Tähed</h2>
+      <div class="chips" id="tahed"></div>
+      <button class="mini" data-t="AEIOU">Täishäälikud</button><button class="mini" data-t="AEIOUMSLTK">Esimesed 10</button><button class="mini" data-t="">Tühjenda</button>
+      <p class="hint">Valitud tähtedega pildid tulevad ka häälikute, sõnade ja värvimise lehtedele.</p>
+    </div>
+
+    <div class="step" id="numbridSamm" hidden>
+      <h2><span class="n">★</span>Numbrid</h2>
+      <div class="chips" id="numbrid"></div>
+    </div>
+
+    <div class="step" id="diplomSamm" hidden>
+      <h2><span class="n">★</span>Diplom</h2>
+      <input type="text" id="diplom" value="on tubli õppija!" maxlength="40">
+      <div class="inline">Kuupäev <input type="text" id="kuupaev" placeholder="nt 20.05.2027" style="width:150px"></div>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">4</span>Lapsed</h2>
       <textarea id="nimed" placeholder="Laste nimed, üks nimi reale&#10;Mia&#10;Karl&#10;Sofia"></textarea>
       <div class="inline" id="koopiadRida">Nimedeta: <input type="number" id="koopiad" min="1" max="40" value="1"> koopiat igast lehest</div>
       <label class="row"><input type="checkbox" id="nimiLehel" checked> Kirjuta lapse nimi iga lehe päisesse</label>
@@ -53,40 +79,12 @@
     </div>
 
     <div class="step">
-      <h2><span class="n">4</span>Värv</h2>
+      <h2><span class="n">5</span>Värv ja printimine</h2>
       <div class="seg" id="varv">
         <button data-v="0" class="on">🎨 Värviline</button>
         <button data-v="1">⚪ Mustvalge</button>
       </div>
       <p class="hint">Mustvalgel lehel on pildid värvimiseks valged ja tinti kulub vähem.</p>
-    </div>
-
-    <div class="step">
-      <h2><span class="n">5</span>Töölehed</h2>
-      <div id="lehtedeValik"></div>
-      <button class="mini" id="koikVanused">Näita ka teiste vanuste töölehti</button>
-    </div>
-
-    <div class="step" id="tahedSamm" hidden>
-      <h2><span class="n">6</span>Tähed</h2>
-      <div class="chips" id="tahed"></div>
-      <button class="mini" data-t="AEIOU">Täishäälikud</button><button class="mini" data-t="AEIOUMSLTK">Esimesed 10</button><button class="mini" data-t="">Tühjenda</button>
-      <p class="hint">Valitud tähtedega pildid tulevad ka häälikute, sõnade ja värvimise lehtedele.</p>
-    </div>
-
-    <div class="step" id="numbridSamm" hidden>
-      <h2><span class="n">7</span>Numbrid</h2>
-      <div class="chips" id="numbrid"></div>
-    </div>
-
-    <div class="step" id="diplomSamm" hidden>
-      <h2><span class="n">★</span>Diplom</h2>
-      <input type="text" id="diplom" value="on tubli õppija!" maxlength="40">
-      <div class="inline">Kuupäev <input type="text" id="kuupaev" placeholder="nt 20.05.2027" style="width:150px"></div>
-    </div>
-
-    <div class="step">
-      <h2><span class="n">⚙</span>Printimine</h2>
       <div class="seg" id="paber">
         <button data-v="a4" class="on">A4</button>
         <button data-v="pool">Pool A4</button>
@@ -116,13 +114,17 @@
     </div>
   </section>
 </div>
+<a class="mobiil" id="mobiil" href="#lehed">Vali vähemalt üks tööleht</a>
 
-<script src="tegija/jooned.js?v=1798622917"></script>
-<script src="tegija/pildid.js?v=1798622917"></script>
-<script src="tegija/pildid2.js?v=1798622917"></script>
-<script src="tegija/teemad.js?v=1798622917"></script>
-<script src="tegija/lehed.js?v=1798622917"></script>
-<script src="tegija/rakendus.js?v=1798622917"></script>
+<script src="tegija/jooned.js?v=1798634726"></script>
+<script src="tegija/pildid.js?v=1798634726"></script>
+<script src="tegija/pildid2.js?v=1798634726"></script>
+<script src="tegija/pildid3.js?v=1798634726"></script>
+<script src="tegija/teemad.js?v=1798634726"></script>
+<script src="tegija/lehed.js?v=1798634726"></script>
+<script src="tegija/lehed2.js?v=1798634726"></script>
+<script src="tegija/lehed3.js?v=1798634726"></script>
+<script src="tegija/rakendus.js?v=1798634726"></script>
 <!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
