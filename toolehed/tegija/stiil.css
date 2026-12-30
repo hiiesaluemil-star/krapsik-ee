@@ -127,7 +127,7 @@ label.row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(
   @page { size: A4; margin: 0; }
   body { background: #fff; }
   .top, .panel, .preview .bar, .promo, figcaption, .empty { display: none !important; }
-  .wrap { display: block; padding: 0; max-width: none; }
+  .wrap { display: block; padding: 0 !important; max-width: none; }
   #lehed { display: block; margin: 0; }
   #lehed figure { margin: 0; break-after: page; page-break-after: always; }
   #lehed figure:last-child { break-after: auto; page-break-after: auto; }
@@ -167,6 +167,6 @@ button.group .arv b { color: var(--green-d); }
 @media print { .mobiil { display: none !important; } }
 .top .loendur { margin-left: auto; font-size: 14px; background: rgba(255,255,255,.15); padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
 .top .loendur[hidden] { display: none; }
-.top .loendur + .back { margin-left: 0; }
+.top .loendur:not([hidden]) + .back { margin-left: 0; }
 .top .loendur b { font-size: 16px; }
 @media (max-width: 700px) { .top .in { flex-wrap: wrap; } .top .loendur { order: 3; margin-left: 0; font-size: 13px; } .top .loendur + .back { margin-left: auto; } }
