@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arenguvestluse koostaja – tasuta lasteaiale | Krapsik</title>
+<meta name="description" content="Tasuta arenguvestluse lehed lasteaiale: vali vanus, teemad ja küsimused. Kutse, vanema eelküsimused, lapse leht piltidega, vestluse kava ja kokkulepete leht. Prindi või salvesta PDF.">
+<meta property="og:title" content="Arenguvestluse koostaja – tasuta">
+<meta property="og:description" content="Vali teemad ja küsimused linnukestega ja prindi: kutse, vanema eelküsimused, lapse leht, vestluse kava ja kokkulepped.">
+<meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
+<link rel="icon" href="/toolehed/tegija/ikoon.png">
+<link rel="stylesheet" href="/toolehed/tegija/stiil.css?v=1798635583">
+<link rel="stylesheet" href="av.css?v=1798635583">
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="/toolehed/tegija/ikoon.png" alt="">
+  <div>
+    <h1>Arenguvestluse koostaja</h1>
+    <p>Tasuta lehed lasteaia arenguvestluseks. Vali linnukestega, prindi.</p>
+  </div>
+  <a class="back" href="/#lasteaiad">← krapsik.ee</a>
+</div></header>
+
+<div class="wrap">
+  <aside class="panel" aria-label="Valikud">
+    <div class="step">
+      <h2><span class="n">1</span>Lapse vanus<button type="button" id="lahtesta" class="lahtesta" title="Kustuta valikud ja alusta otsast">↺ Alusta otsast</button></h2>
+      <div class="seg" id="vanus"></div>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">2</span>Milline vestlus?</h2>
+      <div class="eel" id="eel"></div>
+      <p class="hint">Valib sobivad lehed ja teemad. Pärast saad kõike muuta.</p>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">3</span>Lehed</h2>
+      <div id="lehedValik"></div>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">4</span>Teemad ja küsimused</h2>
+      <p class="hint" style="margin-top:0">Pane linnuke teemale. Vajuta paremal, et valida küsimusi.</p>
+      <div id="plokid"></div>
+      <div class="oma">
+        <div class="kpeal">Oma küsimus</div>
+        <div class="seg seg-s" id="omaKes"><button type="button" data-k="vanem" class="on">Vanemale</button><button type="button" data-k="laps">Lapsele</button></div>
+        <div class="omaRida"><input type="text" id="omaT" maxlength="160" placeholder="nt Mida laps kõige meelsamini sööb?"><button type="button" id="omaLisa" class="lisa">Lisa</button></div>
+        <div class="vrida" id="omaList"></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">5</span>Lehtedele</h2>
+      <input type="text" id="lasteaed" maxlength="60" placeholder="Lasteaed ja rühm, nt Mesimummu rühm">
+      <input type="text" id="opetaja" maxlength="60" placeholder="Õpetaja(d) nimi" style="margin-top:8px">
+      <div id="kutseVali">
+        <div class="kpeal">Kutsele</div>
+        <input type="text" id="koht" maxlength="60" placeholder="Koht, nt rühmaruum">
+        <input type="text" id="kestus" maxlength="30" placeholder="Kestus, nt 30 minutit" style="margin-top:8px">
+        <input type="text" id="kontakt" maxlength="60" placeholder="Kontakt, nt telefon või ELIIS" style="margin-top:8px">
+        <p class="hint">Vestluse aja kirjutad kutsele käsitsi.</p>
+      </div>
+      <div class="kpeal">Lapsed</div>
+      <textarea id="nimed" placeholder="Laste nimed, üks nimi reale&#10;Mia&#10;Karl&#10;Sofia"></textarea>
+      <div class="inline" id="koopiadRida">Nimedeta: <input type="number" id="koopiad" min="1" max="40" value="1"> komplekti</div>
+      <p class="hint">🔒 Laste nimed jäävad sinu arvutisse. Neid ei saadeta kuhugi ega salvestata.</p>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">6</span>Väljanägemine</h2>
+      <div class="seg" id="varv"><button type="button" data-v="0" class="on">🎨 Värviline</button><button type="button" data-v="1">⚪ Mustvalge</button></div>
+      <div class="seg" id="ruum" style="margin-top:8px"><button type="button" data-v="tava" class="on">Tavaline ruum</button><button type="button" data-v="suur">Rohkem ruumi vastamiseks</button></div>
+      <p class="hint">Lehed tulevad liigi kaupa: kõik kutsed koos, kõik eelküsimused koos jne. Nii on neid lihtne jagada.</p>
+    </div>
+  </aside>
+
+  <section class="preview">
+    <div class="bar">
+      <span class="count" id="count">0 lehte</span>
+      <span class="note">Printimise aknas vali printer. PDF-faili jaoks vali „Salvesta PDF-ina“. Paber: A4.<br>Hindamisvorme siin pole: arengu kokkuvõte jääb ELIIS-i.</span>
+      <button class="print" id="prindi">🖨️ Prindi või salvesta PDF</button>
+    </div>
+    <div id="lehed"></div>
+    <div class="promo">
+      <img src="/toolehed/tegija/krapsik.png" alt="">
+      <p><b>Tasuta töölehed samas stiilis:</b> tähed, numbrid, labürindid ja mängud 2–7-aastastele. Lisa laste nimed ja prindi.</p>
+      <a class="btn" href="/toolehed/">Töölehtede tegija</a>
+      <a class="btn" href="/lasteaed/">Lasteaedadele</a>
+    </div>
+  </section>
+</div>
+<a class="mobiil" id="mobiil" href="#lehed">Vali vähemalt üks leht</a>
+
+<script src="/toolehed/tegija/jooned.js?v=1798635583"></script>
+<script src="/toolehed/tegija/pildid.js?v=1798635583"></script>
+<script src="/toolehed/tegija/pildid2.js?v=1798635583"></script>
+<script src="/toolehed/tegija/pildid3.js?v=1798635583"></script>
+<script src="/toolehed/tegija/teemad.js?v=1798635583"></script>
+<script src="/toolehed/tegija/lehed.js?v=1798635583"></script>
+<script src="sisu.js?v=1798635583"></script>
+<script src="av.js?v=1798635583"></script>
+<!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
