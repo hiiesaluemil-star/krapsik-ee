@@ -44,3 +44,4 @@ label.kq small { color: var(--grey); font-size: 12px; }
 .klassid { gap: 4px; flex-wrap: nowrap; }
 .klassid button { min-width: 0; flex: 1; padding: 7px 0; font-size: 14px; }
 
+body.koolis .lv-aed, body:not(.koolis) .lv-kool { display: none; }

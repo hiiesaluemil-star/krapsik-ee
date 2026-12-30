@@ -9,8 +9,8 @@
 <meta property="og:description" content="Vali teemad ja küsimused linnukestega ja prindi: kutse, vanema eelküsimused, lapse leht, vestluse kava ja kokkulepped.">
 <meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
 <link rel="icon" href="/toolehed/tegija/ikoon.png">
-<link rel="stylesheet" href="/toolehed/tegija/stiil.css?v=1798646949">
-<link rel="stylesheet" href="av.css?v=1798646949">
+<link rel="stylesheet" href="/toolehed/tegija/stiil.css?v=1798659122">
+<link rel="stylesheet" href="av.css?v=1798659122">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -19,7 +19,7 @@
     <h1>Arenguvestluse koostaja</h1>
     <p>Tasuta lehed arenguvestluseks: lasteaed ja kool 1.–9. klass. Koosta ise: vali teemad ja küsimused, lisa oma küsimusi, prindi.</p>
   </div>
-  <span class="loendur" hidden title="Kõik korrad, kui lehti on prinditud või PDF-ina salvestatud">🖨️ Prinditud ja alla laetud <b data-loendur="arenguvestlus">0</b> korda</span>
+  <span class="loendur" hidden title="Kõik korrad, kui lehti on prinditud või PDF-ina salvestatud">🖨️ <span class="lv-aed">Lasteaia lehti</span><span class="lv-kool">Kooli lehti</span> prinditud ja alla laetud <b class="lv-aed" data-loendur="arenguvestlus">0</b><b class="lv-kool" data-loendur="arenguvestluskool">0</b> korda</span>
   <a class="back" href="/opetajale/">← Tagasi</a>
 </div></header>
 
@@ -98,16 +98,16 @@
 </div>
 <a class="mobiil" id="mobiil" href="#lehed">Vali vähemalt üks leht</a>
 
-<script src="/toolehed/tegija/jooned.js?v=1798646949"></script>
-<script src="/toolehed/tegija/pildid.js?v=1798646949"></script>
-<script src="/toolehed/tegija/pildid2.js?v=1798646949"></script>
-<script src="/toolehed/tegija/pildid3.js?v=1798646949"></script>
-<script src="/toolehed/tegija/teemad.js?v=1798646949"></script>
-<script src="/toolehed/tegija/lehed.js?v=1798646949"></script>
-<script src="/loendur.js?v=1798646949"></script>
-<script>krapsikLoendur('arenguvestlus', () => !!document.querySelector('#lehed svg'));</script>
-<script src="sisu.js?v=1798646949"></script>
-<script src="av.js?v=1798646949"></script>
+<script src="/toolehed/tegija/jooned.js?v=1798659122"></script>
+<script src="/toolehed/tegija/pildid.js?v=1798659122"></script>
+<script src="/toolehed/tegija/pildid2.js?v=1798659122"></script>
+<script src="/toolehed/tegija/pildid3.js?v=1798659122"></script>
+<script src="/toolehed/tegija/teemad.js?v=1798659122"></script>
+<script src="/toolehed/tegija/lehed.js?v=1798659122"></script>
+<script src="/loendur.js?v=1798659122"></script>
+<script>krapsikLoendur('arenguvestlus', () => !document.body.classList.contains('koolis') && !!document.querySelector('#lehed svg')); krapsikLoendur('arenguvestluskool', () => document.body.classList.contains('koolis') && !!document.querySelector('#lehed svg'));</script>
+<script src="sisu.js?v=1798659122"></script>
+<script src="av.js?v=1798659122"></script>
 <!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

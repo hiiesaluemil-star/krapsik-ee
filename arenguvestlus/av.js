@@ -391,7 +391,7 @@
     $('omaList').innerHTML = ['vanem', 'laps'].flatMap(kes => s.oma[kes].map((t, i) => `<button type="button" data-oma="${kes}|${i}" title="Eemalda">${kes === 'vanem' ? 'Vanemale' : kool(s) ? 'Õpilasele' : 'Lapsele'}: ${esc(t)} <i>✕</i></button>`)).join('');
     $('varv').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === s.mv));
     $('ruum').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === s.ruum));
-    $('logoValik').hidden = kool(s); $('koolHint').hidden = !kool(s);
+    $('logoValik').hidden = kool(s); $('koolHint').hidden = !kool(s); document.body.classList.toggle('koolis', kool(s));
     $('logo').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === (s.logo !== false)));
     $('lasteaed').placeholder = kool(s) ? 'Kool ja klass, nt Tamme Kool, 5.b' : 'Lasteaed ja rühm, nt Mesimummu rühm';
     $('opetaja').placeholder = kool(s) ? 'Klassijuhataja nimi' : 'Õpetaja(d) nimi';
