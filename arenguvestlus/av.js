@@ -178,21 +178,24 @@
       return k;
     } });
     let nr = 0;
+    // Lasteaias loeb laps ise: lapse loetav tekst trükitähtedega (suured tähed).
+    const U = (t) => K ? t : String(t).toLocaleUpperCase('et');
+    const qs = K ? 5 : 4.7;
     const kys = (q, varv) => {
       nr += 1; const n = nr;
-      const pl = loik(q.t, 24, 0, 172, 5, { bold: true });
-      const algus = (y) => `<circle class="c" cx="17.5" cy="${(y + 3.4).toFixed(2)}" r="3.6" fill="${varv}"/>` + tekst(String(n), 17.5, (y + 5).toFixed(2), 4.4, { bold: true, color: '#fff', anchor: 'middle', cls: 'w' }) + loik(q.t, 24, y, 172, 5, { bold: true }).svg;
+      const pl = loik(U(q.t), 24, 0, 172, qs, { bold: true });
+      const algus = (y) => `<circle class="c" cx="17.5" cy="${(y + 3.4).toFixed(2)}" r="3.6" fill="${varv}"/>` + tekst(String(n), 17.5, (y + 5).toFixed(2), 4.4, { bold: true, color: '#fff', anchor: 'middle', cls: 'w' }) + loik(U(q.t), 24, y, 172, qs, { bold: true }).svg;
       let h = pl.h + 2, sisu;
       if (q.tyyp === 'pildid') {
         const p = q.pildid, n2 = p.length, rea = n2 <= 6 ? n2 : Math.ceil(n2 / 2), w = 182 / rea, s = Math.min(24, w - 8), ridu = Math.ceil(n2 / rea);
         sisu = (y) => tekst('Tee ring ümber, võib mitu.', 24, y + 1, 3, { color: GREY, cls: 'g' }) + p.map(([pp, silt], i) => {
           const cx = 14 + w * (i % rea) + w / 2, yy = y + 4 + Math.floor(i / rea) * (s + 11);
-          return (PILDID[pp] ? pilt(pp, cx - s / 2, yy, s) : '') + tekst(silt, cx, (yy + s + 5).toFixed(2), 3.4, { anchor: 'middle' });
+          return (PILDID[pp] ? pilt(pp, cx - s / 2, yy, s) : '') + tekst(U(silt), cx, (yy + s + 5).toFixed(2), K ? 3.4 : 3.2, { anchor: 'middle', bold: !K });
         }).join('');
         h += 4 + ridu * (s + 11) + 2;
       } else if (q.tyyp === 'naod') {
         const sildid = q.sildid || ['hästi', 'nii ja naa', 'kurvalt'];
-        sisu = (y) => [0, 1, 2].map(i => { const cx = 50 + i * 55; return nagu(i, cx - 12, y + 2, 24) + tekst(sildid[i], cx, y + 32, 3.6, { anchor: 'middle' }); }).join('');
+        sisu = (y) => [0, 1, 2].map(i => { const cx = 50 + i * 55; return nagu(i, cx - 12, y + 2, 24) + tekst(U(sildid[i]), cx, y + 32, 3.6, { anchor: 'middle', bold: !K }); }).join('');
         h += 37;
       } else if (q.tyyp === 'joonista') {
         const bh = suur ? 80 : 60;
@@ -381,7 +384,7 @@
       const kb = (q, kes) => `<label class="kq"><input type="checkbox" data-k="${p.id}.${q.id}" ${s.kys.includes(`${p.id}.${q.id}`) ? 'checked' : ''}><span>${esc(q.t)}${q.valik ? ` <small>(${q.valik.join(' / ')})</small>` : ''}${kes === 'laps' && q.tyyp ? ` <small>${{ pildid: 'pildid', naod: 'näod', joonista: 'joonistab', raagi: kool(s) && klass(s) > 3 ? 'kirjutab' : 'räägib', kirjuta: 'kirjutab', skaala: q.read ? q.read.length + ' väidet' : '' }[q.tyyp]}</small>` : ''}</span></label>`;
       return `<div class="plokk${on ? ' on' : ''}">
         <div class="prida"><label><input type="checkbox" data-plokk="${p.id}" ${on ? 'checked' : ''}><i style="background:${p.varv}"></i><span>${p.nimi}<small>${on ? `${nv} küsimust vanemale · ${nl} ${kool(s) ? 'õpilasele' : 'lapsele'}` : `${kv.length + kl.length} küsimust`}</small></span></label>
-        <button type="button" class="pava" data-ava="${p.id}" aria-expanded="${lahti}">${lahti ? 'Sulge' : 'Küsimused'} <span class="nool${lahti ? ' lahti' : ''}">▸</span></button></div>
+        <button type="button" class="pava" data-ava="${p.id}" aria-expanded="${lahti}">${lahti ? 'Sulge' : '✏️ Küsimused'} <span class="nool${lahti ? ' lahti' : ''}">▸</span></button></div>
         ${lahti ? `<div class="kys"><div class="kpeal">Vanemale</div>${kv.map(q => kb(q, 'vanem')).join('')}${kl.length ? `<div class="kpeal">${kool(s) ? 'Õpilasele' : 'Lapsele'}</div>${kl.map(q => kb(q, 'laps')).join('')}` : ''}</div>` : ''}
       </div>`;
     }).join('');

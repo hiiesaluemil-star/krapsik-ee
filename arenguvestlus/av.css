@@ -20,7 +20,10 @@ label.lv small { display: block; font-size: 12.5px; color: var(--grey); line-hei
 .prida label > span { display: flex; flex-direction: column; line-height: 1.2; }
 .prida label small { font-weight: 400; font-size: 12.5px; color: var(--grey); margin-top: 2px; }
 .lkarv { color: var(--green-d); font-weight: 700; }
-.pava { font: inherit; font-size: 12.5px; color: var(--green-d); background: none; border: 0; cursor: pointer; white-space: nowrap; padding: 4px; }
+.pava { font: inherit; font-size: 12.5px; font-weight: 700; color: var(--green-d); background: var(--soft); border: 2px solid var(--green); border-radius: 999px; cursor: pointer; white-space: nowrap; padding: 3px 9px; flex: none; }
+.pava:hover { background: var(--green); color: #fff; }
+.pava[aria-expanded="true"] { background: #fff; }
+.ise { background: var(--cream); border-radius: 12px; padding: 10px 12px; font-size: 14px; line-height: 1.4; margin: 0 0 8px; }
 .pava .nool { display: inline-block; transition: transform .15s; }
 .pava .nool.lahti { transform: rotate(90deg); }
 .kys { border-top: 1px solid var(--line); padding: 4px 10px 10px; }
