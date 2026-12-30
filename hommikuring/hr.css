@@ -105,19 +105,6 @@ textarea.nimekiri { width: 100%; min-height: 160px; font: inherit; font-size: 17
 .ratas .ala .osuti { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 34px solid var(--ink); filter: drop-shadow(0 2px 0 #fff); }
 .ratas .valitud { font-size: clamp(40px, 6vw, 90px); font-weight: 700; color: var(--green-d); min-height: 1.2em; }
 
-/* Mürafoor */
-.foor { display: grid; grid-template-columns: auto 1fr; gap: clamp(16px, 3vw, 40px); align-items: center; flex: 1; }
-@media (max-width: 760px) { .foor { grid-template-columns: 1fr; justify-items: center; } }
-.foor .post { background: #263633; border-radius: 40px; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
-.foor .post i { width: min(17vh, 130px); height: min(17vh, 130px); border-radius: 50%; background: #3B4A47; display: block; transition: background .25s, box-shadow .25s; }
-.foor .post i.r.on { background: #E53935; box-shadow: 0 0 40px #E53935; }
-.foor .post i.k.on { background: #FDD835; box-shadow: 0 0 40px #FDD835; }
-.foor .post i.g.on { background: #43A047; box-shadow: 0 0 40px #43A047; }
-.foor .tase { height: 22px; background: #EEF1F0; border-radius: 11px; overflow: hidden; max-width: 520px; }
-.foor .tase b { display: block; height: 100%; width: 0; background: var(--green); transition: width .1s; }
-.foor .teade { font-size: clamp(26px, 3vw, 44px); font-weight: 700; }
-.foor input[type=range] { width: min(100%, 360px); }
-
 /* Salm ja küsimus */
 .salmid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; }
 @media (max-width: 860px) { .salmid { grid-template-columns: 1fr; } }
@@ -131,50 +118,3 @@ textarea.nimekiri { width: 100%; min-height: 160px; font: inherit; font-size: 17
 .privaatne { font-size: 14px; color: var(--grey); }
 .peida[hidden] { display: none !important; }
 /* Mürafoori märguanne */
-.mrg-seaded { border-top: 2px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
-.mrg-lyliti { display: flex; align-items: center; gap: 10px; font-size: 18px; cursor: pointer; }
-.mrg-lyliti input { width: 22px; height: 22px; accent-color: var(--green); }
-.mrg-osa { display: flex; flex-direction: column; gap: 10px; }
-.mrg-osa[hidden] { display: none; }
-.nupp.vaikenupp { font-size: 15px; padding: 6px 12px; border-radius: 11px; }
-.mrg-tekst { display: flex; flex-direction: column; gap: 4px; }
-.mrg-tekst input { font: inherit; font-size: 18px; color: var(--ink); padding: 9px 12px; border: 2px solid var(--line); border-radius: 12px; max-width: 520px; }
-.mrg-tekst input:focus { outline: none; border-color: var(--green); }
-.mrg { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(247, 245, 239, .82); backdrop-filter: blur(3px); cursor: pointer; animation: mrgSisse .35s ease-out; }
-.mrg[hidden] { display: none; }
-.mrg.ara { opacity: 0; transition: opacity .35s; }
-.mrg-k { background: #fff; border: 5px solid #E08A4F; border-radius: 36px; padding: clamp(20px, 3vw, 40px) clamp(24px, 4vw, 60px); display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: min(90vw, 900px); box-shadow: 0 12px 40px rgba(38, 54, 51, .18); animation: mrgPop .5s cubic-bezier(.3, 1.5, .5, 1); }
-.mrg-k svg { width: min(34vh, 280px); height: auto; }
-.mrg-k p { margin: 0; font-size: clamp(30px, 4.6vw, 68px); font-weight: 700; color: var(--ink); text-align: center; line-height: 1.15; }
-@keyframes mrgSisse { from { opacity: 0; } to { opacity: 1; } }
-@keyframes mrgPop { from { transform: scale(.85); } to { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .mrg, .mrg-k { animation: none; } }
-/* Vaikne puu ja suur vaade */
-.foor { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
-.puuala { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.puu-kast svg { display: block; width: 100%; height: auto; max-height: 40vh; }
-.puu .paike, .puu .pilv { opacity: 0; transition: opacity .8s; }
-.puu.g .paike, .puu.r .pilv { opacity: 1; }
-.puu.k .paike { opacity: .45; }
-.puu #puuVoov { transform-box: fill-box; transform-origin: 50% 100%; }
-.puu.g #puuVoov { animation: puuKiik 3.2s ease-in-out infinite alternate; }
-@keyframes puuKiik { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
-.puu-edu { display: flex; align-items: center; gap: 12px; }
-.puu-edu .riba { flex: 1; height: 18px; background: #EEF1F0; border-radius: 9px; overflow: hidden; max-width: 520px; }
-.puu-edu .riba b { display: block; height: 100%; background: linear-gradient(90deg, #9ccc65, #43a047); border-radius: 9px; transition: width .3s; }
-.puu-edu > b { font-size: 20px; white-space: nowrap; }
-.foor-all { display: flex; flex-direction: column; gap: 12px; }
-#fSuurValja { display: none; }
-.pidu .mrg-k { border-color: #43A047; }
-body.foor-suur .top, body.foor-suur nav.tabs, body.foor-suur .foor-all, body.foor-suur #fSuur, body.foor-suur .tase { display: none; }
-body.foor-suur main { padding: 0; }
-body.foor-suur .vaade { border-radius: 0; box-shadow: none; padding: 2vh 3vw; }
-body.foor-suur #fSuurValja { display: inline-block; position: fixed; top: 12px; right: 12px; opacity: .55; }
-body.foor-suur #fSuurValja:hover { opacity: 1; }
-body.foor-suur .foor { flex: 1; }
-body.foor-suur .foor .post i { width: min(22vh, 170px); height: min(22vh, 170px); }
-body.foor-suur .puu-kast svg { max-height: 60vh; }
-body.foor-suur .teade { font-size: clamp(28px, 3.6vw, 54px); text-align: center; }
-body.foor-suur .puu-edu { justify-content: center; }
-body.foor-suur .puuala .rida { justify-content: center; }
-@media (prefers-reduced-motion: reduce) { .puu.g #puuVoov { animation: none; } }
