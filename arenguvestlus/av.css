@@ -35,3 +35,9 @@ label.kq small { color: var(--grey); font-size: 12px; }
 .lisa { font: inherit; font-weight: 700; background: var(--green); color: #fff; border: 0; border-radius: 10px; padding: 0 14px; cursor: pointer; }
 #omaList:empty { display: none; }
 #omaList { margin-top: 6px; }
+.vgrupp { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green-d); margin: 4px 0 5px; }
+#vanus .seg + .vgrupp { margin-top: 12px; }
+.klassid { align-items: center; }
+.klassid { gap: 4px; flex-wrap: nowrap; }
+.klassid button { min-width: 0; flex: 1; padding: 7px 0; font-size: 14px; }
+

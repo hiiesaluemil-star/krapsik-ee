@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arenguvestluse koostaja – tasuta lasteaiale | Krapsik</title>
-<meta name="description" content="Tasuta arenguvestluse lehed lasteaiale: vali vanus, teemad ja küsimused. Kutse, vanema eelküsimused, lapse leht piltidega, vestluse kava ja kokkulepete leht. Prindi või salvesta PDF.">
+<title>Arenguvestluse koostaja – tasuta lasteaiale ja koolile | Krapsik</title>
+<meta name="description" content="Tasuta arenguvestluse lehed lasteaiale ja koolile (1.–9. klass): vali vanus või klass, teemad ja küsimused. Kutse, vanema eelküsimused, lapse leht piltidega, vestluse kava ja kokkulepete leht. Prindi või salvesta PDF.">
 <meta property="og:title" content="Arenguvestluse koostaja – tasuta">
 <meta property="og:description" content="Vali teemad ja küsimused linnukestega ja prindi: kutse, vanema eelküsimused, lapse leht, vestluse kava ja kokkulepped.">
 <meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
 <link rel="icon" href="/toolehed/tegija/ikoon.png">
 <link rel="stylesheet" href="/toolehed/tegija/stiil.css?v=1798636793">
-<link rel="stylesheet" href="av.css?v=1798636793">
+<link rel="stylesheet" href="av.css?v=1798637334">
 </head>
 <body>
 <header class="top"><div class="in">
   <img src="/toolehed/tegija/ikoon.png" alt="">
   <div>
     <h1>Arenguvestluse koostaja</h1>
-    <p>Tasuta lehed lasteaia arenguvestluseks. Vali linnukestega, prindi.</p>
+    <p>Tasuta lehed arenguvestluseks: lasteaed ja kool 1.–9. klass. Vali linnukestega, prindi.</p>
   </div>
   <span class="loendur" hidden title="Kõik korrad, kui lehti on prinditud või PDF-ina salvestatud">🖨️ Prinditud ja alla laetud <b data-loendur="arenguvestlus">0</b> korda</span>
   <a class="back" href="/#lasteaiad">← krapsik.ee</a>
@@ -26,8 +26,8 @@
 <div class="wrap">
   <aside class="panel" aria-label="Valikud">
     <div class="step">
-      <h2><span class="n">1</span>Lapse vanus<button type="button" id="lahtesta" class="lahtesta" title="Kustuta valikud ja alusta otsast">↺ Alusta otsast</button></h2>
-      <div class="seg" id="vanus"></div>
+      <h2><span class="n">1</span>Kellele?<button type="button" id="lahtesta" class="lahtesta" title="Kustuta valikud ja alusta otsast">↺ Alusta otsast</button></h2>
+      <div id="vanus"></div>
     </div>
 
     <div class="step">
@@ -64,7 +64,7 @@
         <input type="text" id="kontakt" maxlength="60" placeholder="Kontakt, nt telefon või ELIIS" style="margin-top:8px">
         <p class="hint">Vestluse aja kirjutad kutsele käsitsi.</p>
       </div>
-      <div class="kpeal">Lapsed</div>
+      <div class="kpeal" id="lasteKpeal">Lapsed</div>
       <textarea id="nimed" placeholder="Laste nimed, üks nimi reale&#10;Mia&#10;Karl&#10;Sofia"></textarea>
       <div class="inline" id="koopiadRida">Nimedeta: <input type="number" id="koopiad" min="1" max="40" value="1"> komplekti</div>
       <p class="hint">🔒 Laste nimed jäävad sinu arvutisse. Neid ei saadeta kuhugi ega salvestata.</p>
@@ -73,6 +73,8 @@
     <div class="step">
       <h2><span class="n">6</span>Väljanägemine</h2>
       <div class="seg" id="varv"><button type="button" data-v="0" class="on">🎨 Värviline</button><button type="button" data-v="1">⚪ Mustvalge</button></div>
+      <div class="seg" id="logo" style="margin-top:8px"><button type="button" data-v="1" class="on">Krapsiku logoga</button><button type="button" data-v="0">Ilma logota</button></div>
+      <p class="hint">Ilma logota: päises pole logo, taga on aimatav vesipilt ja all hall kiri „Krapsik – mängi ja õpi“ ning krapsik.ee.</p>
       <div class="seg" id="ruum" style="margin-top:8px"><button type="button" data-v="tava" class="on">Tavaline ruum</button><button type="button" data-v="suur">Rohkem ruumi vastamiseks</button></div>
       <p class="hint">Lehed tulevad liigi kaupa: kõik kutsed koos, kõik eelküsimused koos jne. Nii on neid lihtne jagada.</p>
     </div>
@@ -81,7 +83,7 @@
   <section class="preview">
     <div class="bar">
       <span class="count" id="count">0 lehte</span>
-      <span class="note">Printimise aknas vali printer. PDF-faili jaoks vali „Salvesta PDF-ina“. Paber: A4.<br>Hindamisvorme siin pole: arengu kokkuvõte jääb ELIIS-i.</span>
+      <span class="note">Printimise aknas vali printer. PDF-faili jaoks vali „Salvesta PDF-ina“. Paber: A4.<br>Hindamisvorme siin pole: kokkuvõte jääb ELIIS-i, eKooli või Stuudiumisse.</span>
       <button class="print" id="prindi">🖨️ Prindi või salvesta PDF</button>
     </div>
     <div id="lehed"></div>
@@ -103,8 +105,8 @@
 <script src="/toolehed/tegija/lehed.js?v=1798636793"></script>
 <script src="/loendur.js?v=1798636793"></script>
 <script>krapsikLoendur('arenguvestlus', () => !!document.querySelector('#lehed svg'));</script>
-<script src="sisu.js?v=1798636793"></script>
-<script src="av.js?v=1798636793"></script>
+<script src="sisu.js?v=1798637334"></script>
+<script src="av.js?v=1798637334"></script>
 <!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

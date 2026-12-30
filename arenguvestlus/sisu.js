@@ -176,7 +176,7 @@ const AV_LEHED = [
 const AV_EEL = [
   { id: 'aasta', nimi: 'Aastavestlus', kirjeldus: 'Tavaline vestlus kord aastas', lehed: ['kutse', 'vanem', 'laps', 'kava', 'kokkulepe'], plokid: ['heaolu', 'mang', 'oppimine', 'liikumine', 'soovid'] },
   { id: 'uus', nimi: 'Uus laps', kirjeldus: 'Esimene vestlus pärast sisseelamist', lehed: ['kutse', 'vanem', 'kava', 'kokkulepe'], plokid: ['heaolu', 'iseseisvus', 'pere', 'soovid'] },
-  { id: 'kool', nimi: 'Enne kooli', kirjeldus: 'Viimane aasta lasteaias', lehed: ['kutse', 'vanem', 'laps', 'kava', 'kokkulepe'], plokid: ['heaolu', 'oppimine', 'kool', 'soovid'], vanus: 6 },
+  { id: 'kool', nimi: 'Enne kooli', kirjeldus: 'Viimane aasta lasteaias', lehed: ['kutse', 'vanem', 'laps', 'kava', 'kokkulepe'], plokid: ['heaolu', 'oppimine', 'kool', 'soovid'], min: 5, vanus: 6 },
   { id: 'lyhike', nimi: 'Lühike', kirjeldus: 'Üks leht vanemale ja kokkulepped', lehed: ['vanem', 'kokkulepe'], plokid: ['heaolu', 'mang', 'soovid'], lyhike: true },
 ];
 
@@ -186,5 +186,133 @@ const AV_NIPID = [
   'Kirjelda tegevust, mitte iseloomu.',
   'Ära võrdle teiste lastega.',
   'Lepi kokku 1–2 asja, mitte rohkem.',
+  'Vestlus on konfidentsiaalne.',
+];
+
+// --- Kool, 1.–9. klass ----------------------------------------------------------
+// vanus = klass + 6: 7–9 = 1.–3. klass, 10–12 = 4.–6. klass, 13–15 = 7.–9. klass.
+// Õpilase küsimuse tyyp 'skaala': read = väited, õpilane märgib, kui palju see kehtib.
+const AV_KOOL_PLOKID = [
+  {
+    id: 'kheaolu', nimi: 'Heaolu ja enesetunne', varv: '#E0795A',
+    vanem: [
+      { id: 'v1', t: 'Kuidas laps koolist räägib? Mida ta kodus koolipäeva kohta jutustab?', v: 1 },
+      { id: 'v2', t: 'Kuidas laps hommikul kooli läheb?', valik: ['meelsasti', 'erinevalt', 'vastumeelselt'], v: 1 },
+      { id: 'v3', t: 'Mis teeb lapse praegu rõõmsaks ja mis teeb talle muret?' },
+      { id: 'v4', t: 'Kas lapsel jääb piisavalt aega magada ja puhata?', valik: ['jah', 'enamasti', 'ei'] },
+      { id: 'v5', t: 'Kas on midagi lapse tervise või pere olukorra kohta, mida kool peaks teadma?' },
+    ],
+    laps: [
+      { id: 'l1', t: 'Kuidas sa end koolis tunned?', tyyp: 'naod', sildid: ['hästi', 'nii ja naa', 'halvasti'], vanus: [7, 9], v: 1 },
+      { id: 'l2', t: 'Kui palju see sinu kohta käib?', tyyp: 'skaala', v: 1, read: ['Mulle meeldib koolis käia.', 'Ma tunnen end klassis turvaliselt.', 'Ma tean, mida teha, kui olen pahane või kurb.'] },
+      { id: 'l3', t: 'Mis teeb mind koolis rõõmsaks?', tyyp: 'raagi', v: 1 },
+      { id: 'l4', t: 'Mis teeb mulle koolis muret?', tyyp: 'raagi', vanus: [10, 15] },
+      { id: 'l5', t: 'Kuidas ma magan ja puhkan?', tyyp: 'skaala', vanus: [13, 15], read: ['Ma magan öösel piisavalt.', 'Mul jääb päeva jooksul aega puhata.'] },
+    ],
+    kava: ['Kuidas õpilane end koolis ja klassis tunneb? Too näide.', 'Mis aitab tal toime tulla, kui on raske?'],
+    kodus: ['Räägime iga päev: mis oli täna hea, mis oli raske?', 'Hoiame kindlat une- ja ekraaniaja rütmi', 'Märkame ja kiidame pingutust'],
+    krapsik: [],
+  },
+  {
+    id: 'koppimine', nimi: 'Õppimine', varv: '#E0A63A',
+    vanem: [
+      { id: 'v1', t: 'Mis lapsel koolis hästi läheb ja mille üle ta on uhke?', v: 1 },
+      { id: 'v2', t: 'Millega laps vajab praegu rohkem tuge?', v: 1 },
+      { id: 'v3', t: 'Kuidas lähevad kodused ülesanded? Kes aitab ja kui kaua need aega võtavad?', v: 1 },
+      { id: 'v4', t: 'Kuidas laps toime tuleb, kui midagi kohe välja ei tule?' },
+      { id: 'v5', t: 'Kas laps loeb kodus ka oma lõbuks?', valik: ['palju', 'vahel', 'harva'] },
+    ],
+    laps: [
+      { id: 'l1', t: 'Mida sulle koolis teha meeldib?', tyyp: 'pildid', vanus: [7, 9], v: 1, pildid: [['raamat', 'lugeda'], ['pliiats', 'kirjutada'], ['numbrid', 'arvutada'], ['noot', 'laulda'], ['pall', 'võimelda'], ['puu', 'õues õppida']] },
+      { id: 'l2', t: 'Kui palju see sinu kohta käib?', tyyp: 'skaala', v: 1, read: ['Ma saan tunnis aru, mida õpime.', 'Ma julgen küsida, kui ma ei saa aru.', 'Ma teen kodused ülesanded ise ära.'] },
+      { id: 'l3', t: 'Kuidas ma oma õppimist juhin?', tyyp: 'skaala', vanus: [13, 15], read: ['Ma planeerin oma aega ise.', 'Ma tean, kuidas ma kõige paremini õpin.', 'Ma ei jäta asju viimasele hetkele.'] },
+      { id: 'l4', t: 'Mis aine mulle kõige rohkem meeldib ja miks?', tyyp: 'raagi', vanus: [10, 15], v: 1 },
+      { id: 'l5', t: 'Milles ma tahan sel aastal paremaks saada?', tyyp: 'raagi', v: 1 },
+    ],
+    kava: ['Millised on õpilase tugevused õppimises? Too konkreetne näide.', 'Kus vajab ta tuge ja kes seda annab?'],
+    kodus: ['Kodused ülesanded kindlal ajal ja rahulikus kohas', 'Küsime „Mida sa täna õppisid?“, mitte ainult „Mis hinde said?“', 'Loeme koos või kõrvuti 15 minutit päevas'],
+    krapsik: [],
+  },
+  {
+    id: 'ksuhted', nimi: 'Suhted ja koostöö', varv: '#5B9BD5',
+    vanem: [
+      { id: 'v1', t: 'Kellega laps sõbrustab, koolis ja väljaspool?', v: 1 },
+      { id: 'v2', t: 'Kuidas laps saab läbi klassikaaslaste ja õpetajatega?', v: 1 },
+      { id: 'v3', t: 'Kas laps on rääkinud tülidest, narrimisest või kiusamisest?' },
+      { id: 'v4', t: 'Kuidas laps töötab koos teistega, näiteks rühmatöös?' },
+    ],
+    laps: [
+      { id: 'l1', t: 'Kui palju see sinu kohta käib?', tyyp: 'skaala', v: 1, read: ['Mul on klassis sõber.', 'Mind võetakse mängu või rühmatöösse.', 'Kui keegi mind kiusab, tean, kellele öelda.'] },
+      { id: 'l2', t: 'Kes on minu sõbrad?', tyyp: 'raagi', vanus: [7, 12] },
+      { id: 'l3', t: 'Mida võiks meie klassis paremini teha?', tyyp: 'raagi', vanus: [10, 15] },
+    ],
+    kava: ['Kuidas õpilane klassis teistega läbi saab? Kas tal on sõber?', 'Kas on olnud tülisid või kiusamist? Mida on ette võetud?'],
+    kodus: ['Kutsume sõbra külla või teeme midagi koos', 'Räägime, mida teha, kui keegi kiusab', 'Harjutame mänguga oma järjekorra ootamist ja kaotamist'],
+    krapsik: [],
+  },
+  {
+    id: 'kvaba', nimi: 'Vaba aeg ja huvid', varv: '#5FA36A',
+    vanem: [
+      { id: 'v1', t: 'Mida laps vabal ajal kõige meelsamini teeb?', v: 1 },
+      { id: 'v2', t: 'Kas laps käib huviringis või trennis? Kas koormus on paras?', valik: ['liiga vähe', 'paras', 'liiga palju'], v: 1 },
+      { id: 'v3', t: 'Kui palju aega on laps päevas ekraani ees?', valik: ['alla 1 tunni', '1–2 tundi', '2–4 tundi', 'üle 4 tunni'] },
+    ],
+    laps: [
+      { id: 'l1', t: 'Joonista, mida sa vabal ajal teed.', tyyp: 'joonista', vanus: [7, 9] },
+      { id: 'l2', t: 'Mida ma vabal ajal kõige meelsamini teen?', tyyp: 'raagi', vanus: [10, 15], v: 1 },
+      { id: 'l3', t: 'Mis ringis või trennis ma käin? Mida tahaksin proovida?', tyyp: 'raagi', vanus: [7, 9], v: 1 },
+      { id: 'l4', t: 'Kui palju see sinu kohta käib?', tyyp: 'skaala', vanus: [10, 15], read: ['Mul jääb aega sõpradele ja puhkamiseks.', 'Ma oskan ekraani ise kinni panna.'] },
+    ],
+    kava: ['Millised huvid õpilasel on? Kas koormus on paras?'],
+    kodus: ['Leiame igal nädalal aega ühiseks tegevuseks', 'Lepime koos kokku ekraaniaja reeglid', 'Laseme lapsel proovida uut ringi või trenni'],
+    krapsik: [],
+  },
+  {
+    id: 'ktulevik', nimi: 'Tugevused ja tulevik', varv: '#8E6CC0', vanus: [10, 15],
+    vanem: [
+      { id: 'v1', t: 'Millised on lapse tugevused, millele ta saab toetuda?', v: 1 },
+      { id: 'v2', t: 'Kuidas laps oma tulevikust räägib?' },
+      { id: 'v3', t: 'Kas olete rääkinud edasiõppimisest pärast põhikooli?', vanus: [13, 15], v: 1 },
+    ],
+    laps: [
+      { id: 'l1', t: 'Milles ma olen hea?', tyyp: 'raagi', v: 1 },
+      { id: 'l2', t: 'Mida ma tahan sel aastal saavutada?', tyyp: 'raagi', v: 1 },
+      { id: 'l3', t: 'Kus ma tahaksin pärast põhikooli õppida? Mis mind huvitab?', tyyp: 'raagi', vanus: [13, 15], v: 1 },
+      { id: 'l4', t: 'Kelleks ma tahaksin saada?', tyyp: 'raagi', vanus: [10, 12] },
+    ],
+    kava: ['Millised tugevused õpilasel on ja kuidas neid kasutada?', 'Millised on tema plaanid edasiõppimiseks? Mida on vaja teha?'],
+    kodus: ['Räägime ametitest ja sellest, mida pereliikmed tööl teevad', 'Käime koos lahtiste uste päeval või messil', 'Kiidame konkreetselt: „Sa oled hea selles, et …“'],
+    krapsik: [],
+  },
+  {
+    id: 'ksoovid', nimi: 'Soovid ja ootused', varv: '#47766F',
+    vanem: [
+      { id: 'v1', t: 'Mis on teie jaoks sel aastal lapse arengus kõige tähtsam?', v: 1 },
+      { id: 'v2', t: 'Millest soovite vestlusel kindlasti rääkida?', v: 1 },
+      { id: 'v3', t: 'Kuidas saaks kool teie last paremini toetada?' },
+    ],
+    laps: [
+      { id: 'l1', t: 'Millest ma tahan vestlusel rääkida?', tyyp: 'raagi', vanus: [10, 15] },
+      { id: 'l2', t: 'Mida ma soovin õpetajalt või koolilt?', tyyp: 'raagi' },
+    ],
+    kava: ['Mis on õpilase ja pere suurim soov sel aastal?'],
+    kodus: [],
+    krapsik: [],
+  },
+];
+
+const AV_KOOL_EEL = [
+  { id: 'kaasta', nimi: 'Aastavestlus', kirjeldus: 'Tavaline vestlus kord aastas', lehed: ['kutse', 'vanem', 'laps', 'kava', 'kokkulepe'], plokid: ['kheaolu', 'koppimine', 'ksuhted', 'kvaba', 'ksoovid'] },
+  { id: 'kalgus', nimi: 'Kooli algus', kirjeldus: 'Esimene vestlus uues klassis', lehed: ['kutse', 'vanem', 'laps', 'kava', 'kokkulepe'], plokid: ['kheaolu', 'ksuhted', 'koppimine', 'ksoovid'] },
+  { id: 'kedasi', nimi: 'Edasiõppimine', kirjeldus: '8.–9. klass: tugevused ja plaanid', lehed: ['kutse', 'vanem', 'laps', 'kava', 'kokkulepe'], plokid: ['kheaolu', 'koppimine', 'ktulevik', 'ksoovid'], min: 14, vanus: 15 },
+  { id: 'klyhike', nimi: 'Lühike', kirjeldus: 'Õpilase leht ja eesmärgid', lehed: ['laps', 'kokkulepe'], plokid: ['kheaolu', 'koppimine', 'ksoovid'], lyhike: true },
+];
+
+const AV_KOOL_NIPID = [
+  'Lase õpilasel rääkida esimesena.',
+  'Alusta sellest, mis hästi läheb.',
+  'Kirjelda tegevust, mitte iseloomu.',
+  'Ära võrdle teiste õpilastega.',
+  'Sõnasta eesmärgid koos ja konkreetselt.',
   'Vestlus on konfidentsiaalne.',
 ];
