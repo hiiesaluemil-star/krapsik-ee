@@ -95,10 +95,15 @@ Object.assign(PILDID, {
     <ellipse class="k" fill="#5d4037" cx="45" cy="50" rx="2.6" ry="4.4"/><ellipse class="k" fill="#5d4037" cx="55" cy="50" rx="2.6" ry="4.4"/>
     <path fill="none" d="M50 10L53 2"/>` },
   banaanikoor: { sona: 'BANAANIKOOR', svg: `
-    <path class="p" fill="#ffd43b" d="M48 30C36 40 24 58 16 82C22 88 30 86 32 80C36 62 42 46 50 36Z"/>
-    <path class="p" fill="#ffd43b" d="M52 30C64 40 76 58 84 82C78 88 70 86 68 80C64 62 58 46 50 36Z"/>
-    <path class="p" fill="#fff3b0" d="M50 28C44 42 42 64 45 88C49 92 53 92 56 88C59 64 56 42 50 28Z"/>
-    <path class="p" fill="#795548" d="M46 10H54V30H46Z"/>` },
+    <path class="p" fill="#f2bf1f" d="M44 40C42 58 44 76 47 88C49 91 53 91 54 88C58 76 59 58 56 40Z"/>
+    <path class="p" fill="#ffd93b" d="M44 36C34 46 24 60 16 78C14 85 22 89 26 84C32 70 42 56 52 46Z"/>
+    <path class="p" fill="#fff3b0" stroke="none" d="M48 42C38 54 31 66 25 80C24 83 21 84 19 82C26 66 36 52 46 40Z"/>
+    <path class="p" fill="#ffd93b" d="M56 36C66 46 76 60 84 78C86 85 78 89 74 84C68 70 58 56 48 46Z"/>
+    <path class="p" fill="#fff3b0" stroke="none" d="M52 42C62 54 69 66 75 80C76 83 79 84 81 82C74 66 64 52 54 40Z"/>
+    <path fill="none" d="M44 36C34 46 24 60 16 78C14 85 22 89 26 84C32 70 42 56 52 46Z"/>
+    <path fill="none" d="M56 36C66 46 76 60 84 78C86 85 78 89 74 84C68 70 58 56 48 46Z"/>
+    <path class="p" fill="#ffd93b" d="M38 42C38 30 62 30 62 42C56 46 44 46 38 42Z"/>
+    <path class="p" fill="#8d6e3f" d="M46 33L45 14C45 11 55 11 55 14L54 33C52 34 48 34 46 33Z"/>` },
   munakoor: { sona: 'MUNAKOOR', svg: `
     <path class="p" fill="#fff3e0" d="M18 58C18 82 34 92 50 92C66 92 82 82 82 58L72 64L64 54L56 64L48 54L40 64L32 54L26 62Z"/>
     <path class="p" fill="#fff3e0" d="M26 42C24 22 38 8 52 8C66 8 76 22 72 40L64 34L56 42L48 34L40 42L32 36Z" transform="rotate(-18 50 28)"/>` },
@@ -305,3 +310,47 @@ Object.assign(PILDI_INFO, {
 });
 // Loendamise ja teemade jaoks (peale mõne erandi, mis ei sobi loendamiseks).
 for (const k of Object.keys(PILDI_INFO)) if (PILDID[k] && !LOENDA.includes(k) && !['tuul', 'loik', 'kudu', 'taldrik', 'seeme', 'idu', 'nukk', 'mahe'].includes(k)) LOENDA.push(k);
+
+/** Neli aastaaega väikese stseenina (100 × 100): igal oma tunnused, et kevad ja suvi ei oleks sarnased. */
+function aastaajaStseen(i) {
+  const t = 'translate(2 12) scale(0.74)';
+  const tyvi = '<path class="p" fill="#8d6e63" d="M44 96L47 66L35 54L38 51L48 60L49 48L52 48L52 60L62 49L65 52L54 66L56 96Z"/>';
+  const vov = 'M20 56C10 46 18 28 32 30C34 16 54 12 62 22C74 14 90 26 84 40C96 48 88 66 74 62C68 72 50 72 44 64C32 70 18 66 20 56Z';
+  const maa = (c) => `<path class="p" fill="${c}" d="M2 86Q50 79 98 86V98H2Z"/>`;
+  const puu = (sisu) => `<g transform="${t}" stroke-width="4">${sisu}</g>`;
+  const lill = (x, y, c, k = '#fdd835') => `<path fill="none" stroke-width="2.4" d="M${x} ${y}L${x} ${y + 9}"/>` +
+    [0, 72, 144, 216, 288].map(a => `<circle class="p" fill="${c}" stroke-width="1.6" cx="${(x + 3.4 * Math.sin(a * Math.PI / 180)).toFixed(1)}" cy="${(y - 3.4 * Math.cos(a * Math.PI / 180)).toFixed(1)}" r="2.6"/>`).join('') +
+    `<circle class="p" fill="${k}" stroke-width="1.4" cx="${x}" cy="${y}" r="1.8"/>`;
+  let g = '';
+  if (i === 0) { // KEVAD: noored lehed ja õied, sinililled, tagasi tulnud linnud
+    g = maa('#c5e1a5') + `` +
+      puu(tyvi + `<path class="p" fill="#dcedc8" d="${vov}"/>` + [[34, 36], [52, 26], [68, 34], [40, 52], [60, 48], [76, 50], [28, 50], [50, 40]].map(([a, b]) => `<circle class="p" fill="#f48fb1" stroke-width="2.6" cx="${a}" cy="${b}" r="4.2"/>`).join('')) +
+      lill(80, 76, '#5c6bc0') + lill(91, 79, '#7986cb') + lill(10, 80, '#5c6bc0') +
+      `<path fill="none" stroke-width="2.6" d="M70 14Q74.5 9 79 14Q83.5 9 88 14"/><path fill="none" stroke-width="2.2" d="M80 26Q83 22.5 86 26Q89 22.5 92 26"/>`;
+  }
+  if (i === 1) { // SUVI: suur päike, tihe tumeroheline puu, lilled rohus, liblikas
+    g = maa('#7cb342') + kiired(83, 17, 11, 16, 8) + `<circle class="p" fill="#ffd54f" cx="83" cy="17" r="8.5"/>` +
+      puu(tyvi + `<path class="p" fill="#388e3c" d="${vov}"/>` + `<path class="cs" fill="none" stroke="#2e7d32" stroke-width="3" d="M34 44Q40 40 46 44M56 32Q62 28 68 32M60 56Q66 52 72 56"/>`) +
+      lill(78, 77, '#e53935') + lill(90, 80, '#ffffff', '#fdd835') + lill(12, 81, '#ffb300', '#e65100') +
+      `<path class="p" fill="#ba68c8" stroke-width="1.8" d="M84 44Q78 36 76 44Q78 50 84 46Q90 50 92 44Q90 36 84 44Z"/><path fill="none" stroke-width="1.8" d="M84 41L84 49"/>`;
+  }
+  if (i === 2) { // SÜGIS: kollased-punased lehed, langevad lehed, vihmapilv, seen
+    const leht = (x, y, r, c) => `<path class="p" fill="${c}" stroke-width="2" transform="rotate(${r} ${x} ${y})" d="M${x - 5} ${y}Q${x} ${y - 5} ${x + 5} ${y}Q${x} ${y + 5} ${x - 5} ${y}Z"/>`;
+    g = maa('#bcaaa4') + `<path class="p" fill="#cfd8dc" d="M70 20C70 13 79 11 82 16C85 10 95 12 94 20C98 21 98 28 93 28H72C67 28 66 21 70 20Z"/>` +
+      `<path class="cs" fill="none" stroke="#1e88e5" stroke-width="2.4" d="M74 33L72 37M82 33L80 37M90 33L88 37"/>` +
+      puu(tyvi + `<path class="p" fill="#ffa726" d="${vov}"/>` + [[36, 40], [60, 28], [70, 50], [44, 58], [52, 42]].map(([a, b], k) => `<circle class="p" fill="${k % 2 ? '#e53935' : '#fdd835'}" cx="${a}" cy="${b}" r="4.4"/>`).join('')) +
+      leht(70, 58, 30, '#e65100') + leht(84, 66, -20, '#fdd835') + leht(10, 84, 60, '#e53935') + leht(28, 90, -10, '#e65100') +
+      `<path class="p" fill="#fff8e1" stroke-width="2.4" d="M83 82L82 91H90L89 82Z"/><path class="p" fill="#c62828" stroke-width="2.4" d="M76 83C76 74 96 74 96 83Z"/><circle class="w" fill="#fff" stroke="none" cx="82" cy="79" r="1.4"/><circle class="w" fill="#fff" stroke="none" cx="89" cy="78" r="1.4"/>`;
+  }
+  if (i === 3) { // TALV: paljas puu lumega, lumehelbed, lumi maas, lumememm
+    const helves = (x, y, r) => `<path class="cs" fill="none" stroke="#64b5f6" stroke-width="1.8" d="M${x - r} ${y}H${x + r}M${x - r / 2} ${y - r * 0.87}L${x + r / 2} ${y + r * 0.87}M${x - r / 2} ${y + r * 0.87}L${x + r / 2} ${y - r * 0.87}"/>`;
+    g = maa('#e3f2fd') +
+      puu(`<path fill="none" stroke-width="5" d="M48 62L30 40M30 40L22 32M30 40L28 26M52 60L70 36M70 36L80 30M70 36L68 22M50 60L50 20M50 34L40 22M50 30L60 18"/>` + tyvi +
+        `<path class="w" fill="#fff" d="M18 30Q26 25 33 32M63 20Q70 15 77 23M41 18Q48 13 57 18" stroke-width="4"/>`) +
+      helves(80, 12, 4) + helves(92, 26, 3.4) + helves(70, 30, 3) + helves(12, 14, 3.4) +
+      `<circle class="p" fill="#ffffff" stroke-width="2.4" cx="85" cy="81" r="8"/><circle class="p" fill="#ffffff" stroke-width="2.4" cx="85" cy="66" r="6"/>` +
+      `<path class="p" fill="#ff7043" stroke-width="1.6" d="M86 66L92 67.5L86 69Z"/><circle class="k" fill="#263633" stroke="none" cx="83" cy="64.5" r="1"/><circle class="k" fill="#263633" stroke="none" cx="87.5" cy="64.5" r="1"/>` +
+      `<path class="p" fill="#e53935" stroke-width="2" d="M79 59H91L89 55H81Z"/>`;
+  }
+  return g;
+}

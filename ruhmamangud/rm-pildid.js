@@ -128,20 +128,12 @@ Object.assign(PILDID, {
     ${kiired(76, 26, 12, 19, 8)}<circle class="p" fill="#ffd54f" cx="76" cy="26" r="9"/>` },
 });
 
-// --- Aastaajad (puu neljal aastaajal) ---------------------------------------------------
+// --- Aastaajad (stseen: aastaajaStseen failis pildid3.js) ---------------------------------------------------
 const AASTAAJAD_RM = [
   { id: 'kevad', nimi: 'KEVAD' }, { id: 'suvi', nimi: 'SUVI' }, { id: 'sygis', nimi: 'SÜGIS' }, { id: 'talv', nimi: 'TALV' },
 ];
 function aastaajaPilt(i, x, y, s) {
-  const tyvi = '<path class="p" fill="#8d6e63" d="M44 96L47 66L35 54L38 51L48 60L49 48L52 48L52 60L62 49L65 52L54 66L56 96Z"/>';
-  const vov = 'M20 56C10 46 18 28 32 30C34 16 54 12 62 22C74 14 90 26 84 40C96 48 88 66 74 62C68 72 50 72 44 64C32 70 18 66 20 56Z';
-  let g = '';
-  if (i === 0) g = tyvi + `<path class="p" fill="#c5e1a5" d="${vov}"/>` + [[34, 36], [52, 28], [68, 36], [40, 52], [60, 50], [76, 50], [28, 50]].map(([a, b]) => `<circle class="p" fill="#f8bbd0" cx="${a}" cy="${b}" r="4"/>`).join('');
-  if (i === 1) g = tyvi + `<path class="p" fill="#43a047" d="${vov}"/>` + [[36, 44], [56, 34], [66, 52], [46, 56]].map(([a, b]) => `<circle class="p" fill="#e53935" cx="${a}" cy="${b}" r="4"/>`).join('');
-  if (i === 2) g = tyvi + `<path class="p" fill="#ffa726" d="${vov}"/>` + [[16, 80, 20], [80, 84, -30], [70, 92, 40], [26, 92, 70]].map(([a, b, rot]) => `<ellipse class="p" fill="#e65100" cx="${a}" cy="${b}" rx="5" ry="2.6" transform="rotate(${rot} ${a} ${b})"/>`).join('') + [[38, 40], [62, 30], [70, 50], [44, 58]].map(([a, b]) => `<circle class="p" fill="#fdd835" cx="${a}" cy="${b}" r="4"/>`).join('');
-  if (i === 3) g = `<path fill="none" stroke-width="5" d="M48 62L30 40M30 40L22 32M30 40L28 26M52 60L70 36M70 36L80 30M70 36L68 22M50 60L50 20M50 34L40 22M50 30L60 18"/>` + tyvi +
-    `<path class="w" fill="#fff" d="M20 30Q26 26 32 32M64 20Q70 16 76 24M42 18Q48 14 56 18" stroke-width="4"/>` + `<path class="p" fill="#e3f2fd" d="M4 90Q50 80 96 90V96H4Z"/>`;
-  return `<g transform="translate(${f2(x)} ${f2(y)}) scale(${(s / 100).toFixed(4)})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${g}</g>`;
+  return `<g transform="translate(${f2(x)} ${f2(y)}) scale(${(s / 100).toFixed(4)})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${aastaajaStseen(i)}</g>`;
 }
 /** Aastaaeg kuu järgi (0 = jaanuar): talv dets–veebr, kevad märts–mai, suvi juuni–aug, sügis sept–nov. */
 const aastaaegKuust = (k) => k === 11 || k <= 1 ? 3 : k <= 4 ? 0 : k <= 7 ? 1 : 2;

@@ -134,8 +134,13 @@ const PILDID = {
     <circle class="p" fill="#c62828" cx="33" cy="69" r="15"/><circle class="p" fill="#c62828" cx="67" cy="73" r="15"/>
     <path class="w" fill="none" stroke="#fff" d="M26 64Q28 60 32 59"/>` },
   banaan: { sona: 'BANAAN', svg: `
-    <path class="p" fill="#ffe14d" d="M22 26C22 62 48 86 84 76C86 72 84 68 80 68C54 72 34 54 32 26Z"/>
-    <path fill="none" d="M27 26L27 18"/>` },
+    <path class="p" fill="#ffd93b" stroke="none" d="M66 24C70 21 78 21 80 24C92 58 74 92 30 88C22 88 16 84 20 78C54 70 72 44 66 24Z"/>
+    <path class="p" fill="#f2bf1f" stroke="none" d="M80 24C92 58 74 92 30 88L31 82C64 80 82 58 75 28Z"/>
+    <path fill="none" d="M66 24C70 21 78 21 80 24C92 58 74 92 30 88C22 88 16 84 20 78C54 70 72 44 66 24Z"/>
+    <path fill="none" stroke-width="2.2" d="M75 30C81 56 68 78 33 83"/>
+    <path class="w" fill="none" stroke="#fff" stroke-width="3.2" d="M68 36C68 50 62 62 50 70"/>
+    <path class="p" fill="#8d6e3f" d="M68 23L68 12C68 9 77 9 77 12L79 23C76 25 71 25 68 23Z"/>
+    <path class="p" fill="#5d4a2a" d="M21 78C17 80 17 86 22 88C25 86 26 81 24 78Z"/>` },
   sokk: { sona: 'SOKK', svg: `
     <path class="p" fill="#4db6ac" d="M34 10L62 10L62 58L82 70C92 78 86 94 72 92L42 82C32 78 34 66 34 58Z"/>
     <path class="p" fill="#ffffff" d="M34 10L62 10L62 24L34 24Z"/>
