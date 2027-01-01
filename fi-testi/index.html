@@ -126,6 +126,13 @@ function naita(andmed) {
   const andmed = kood && await ava(kood);
   if (andmed) naita(andmed);
 })();
+// Counts download taps (only "+1", no personal data). Shown to nobody on the page.
+let loetud = false;
+document.getElementById('alla').addEventListener('click', () => {
+  if (loetud) return;
+  loetud = true;
+  fetch('https://abacus.jasoncameron.dev/hit/krapsik.ee/fitesti', { keepalive: true }).catch(() => {});
+});
 document.getElementById('vorm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const kood = document.getElementById('sisend').value;
