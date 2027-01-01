@@ -64,7 +64,8 @@
       const lisa = l.sonad ? sonad.map(x => x.w + '=' + x.vihje).join(',') + (s.suur ? 'S' : '') : '';
       opilased.forEach((nimi, i) => {
         const voti = s.sama ? 'sama' : (nimi || 'k' + i);
-        const seed = hash([l.id, JSON.stringify(sd), s.klass, voti, s.seeme, lisa].join('|'));
+        const sdS = Object.fromEntries(Object.entries(sd).filter(([q]) => !(l.seemneta || []).includes(q)));
+        const seed = hash([l.id, JSON.stringify(sdS), s.klass, voti, s.seeme, lisa].join('|'));
         const variant = s.sama || opilased.length === 1 ? '' : 'Variant ' + (seed % 900 + 100);
         const o = { klass: s.klass, nimi, mv: s.mv, sonad, suur: s.suur };
         const t = l.tee(o, rng(seed), false, sd);

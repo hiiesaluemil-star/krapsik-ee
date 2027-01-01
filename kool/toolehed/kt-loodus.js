@@ -48,8 +48,8 @@ const juhe = (pts, { varv = JUHE, w = 0.75, cls = '', kriips = false } = {}) =>
 
 // --- Osad (skeemi tähisena) ---------------------------------------------------
 function sPatarei(cx, cy, w = 20) {
-  const o = joon(cx - 1.2, cy - 4.5, cx - 1.2, cy + 4.5, INK, 0.6) + joon(cx + 1.2, cy - 2.4, cx + 1.2, cy + 2.4, INK, 1.2)
-    + tekst('+', cx - 3.4, cy - 3.4, 3, { anchor: 'middle' }) + tekst('−', cx + 3.6, cy - 3.4, 3, { anchor: 'middle' });
+  const o = joon(cx - 1.2, cy - 2.4, cx - 1.2, cy + 2.4, INK, 1.2) + joon(cx + 1.2, cy - 4.5, cx + 1.2, cy + 4.5, INK, 0.6)
+    + tekst('−', cx - 3.6, cy - 3.4, 3, { anchor: 'middle' }) + tekst('+', cx + 3.6, cy - 3.4, 3, { anchor: 'middle' });
   return { svg: o, m: [cx - w / 2, cy], p: [cx + w / 2, cy], sees: [[cx - w / 2, cy, cx - 1.2, cy], [cx + 1.2, cy, cx + w / 2, cy]] };
 }
 function sLamp(cx, cy, r = 3.6, poleb = false) {
@@ -61,8 +61,8 @@ function sLamp(cx, cy, r = 3.6, poleb = false) {
 }
 function sLyliti(x1, x2, y, kinni) {
   const L = x2 - x1;
-  const o = `<circle cx="${f2(x1)}" cy="${f2(y)}" r="0.7" fill="${INK}"/><circle cx="${f2(x2)}" cy="${f2(y)}" r="0.7" fill="#fff" stroke="${INK}" stroke-width="0.4"/>`
-    + (kinni ? joon(x1, y, x2, y, INK, 0.6) : joon(x1, y, x1 + L * Math.cos(0.5), y - L * Math.sin(0.5), INK, 0.6));
+  const o = (kinni ? joon(x1, y, x2 + 0.6, y - 1.1, INK, 0.7, ' stroke-linecap="round"') : joon(x1, y, x1 + L * Math.cos(0.5), y - L * Math.sin(0.5), INK, 0.7, ' stroke-linecap="round"'))
+    + `<circle cx="${f2(x1)}" cy="${f2(y)}" r="0.95" fill="#fff" stroke="${INK}" stroke-width="0.45"/><circle cx="${f2(x2)}" cy="${f2(y)}" r="0.95" fill="#fff" stroke="${INK}" stroke-width="0.45"/>`;
   return { svg: o, a: [x1, y], b: [x2, y] };
 }
 
@@ -111,7 +111,7 @@ function ring(x, y, w, h, j, skeem, v) {
 }
 
 lisaLeht({
-  id: 'vooluring', aine: 'loodus', ik: '💡', nimi: 'Vooluring', kirj: 'Patarei, lamp, lüliti ja juhe. Kas lamp põleb?', klassid: [2, 3, 4],
+  id: 'vooluring', aine: 'loodus', ik: '💡', nimi: 'Vooluring', kirj: 'Patarei, lamp, lüliti ja juhe. Kas lamp põleb?', klassid: [2, 3, 4], seemneta: ['kuju'],
   valikud: [{ k: 'kuju', silt: 'Osad joonisel', v: [['pilt', 'Pildina'], ['skeem', 'Skeemi tähistena']] }],
   vaikimisi: (k) => ({ kuju: k >= 4 ? 'skeem' : 'pilt' }),
   tee(o, r, v, sd) {
