@@ -86,7 +86,7 @@ function avaldis(osad, x, y, size, v, { kastW = 0, joonena = false } = {}) {
 const AINED = { mata: 'Matemaatika', eesti: 'Eesti keel' };
 
 /** Ühe A4 lehe raam: aine ja klass, pealkiri, nimi ja kuupäev, ülesanne, hall jalus. */
-function kLeht(o, { aine, pealkiri, juhend, vast = false, variant = '' }, keha) {
+function kLeht(o, { aine, pealkiri, juhend, vast = false, variant = '', ok = '' }, keha) {
   const yla = [vast ? 'VASTUSED' : '', AINED[aine] || aine, `${o.klass}. klass`].filter(Boolean).join(' · ').toLocaleUpperCase('et');
   const p = pealkiri.toLocaleUpperCase('et');
   const pS = Math.min(7.2, 108 / Math.max(1, laius(p, 1, true)));
@@ -104,11 +104,30 @@ function kLeht(o, { aine, pealkiri, juhend, vast = false, variant = '' }, keha) 
   <rect class="hdr" x="12" y="37" width="186" height="10" rx="2.5" fill="${SOFT}"/>
   ${tekst(juhend, 16, 43.6, jS, { bold: true })}
   ${keha}
-  ${joon(12, 281, 198, 281, LINE, 0.3)}
-  ${tekst('Krapsik – mängi ja õpi', 12, 287.5, 2.6, { color: HALL2 })}
-  ${variant ? tekst(variant, 105, 287.5, 2.6, { color: HALL2, anchor: 'middle' }) : ''}
-  ${tekst('krapsik.ee', 198, 287.5, 2.6, { color: HALL2, anchor: 'end' })}
+  ${jalus(o, ok, vast, variant)}
 </svg>`;
+}
+
+/** Lehe jalus: õpieesmärk õppekavast, enesehinnang ja viide. */
+function jalus(o, ok, vast, variant) {
+  const v = typeof okViited === 'function' ? okViited(ok, o.klass) : null;
+  if (!v) return joon(12, 281, 198, 281, LINE, 0.3) + tekst('Krapsik – mängi ja õpi', 12, 287.5, 2.6, { color: HALL2 })
+    + (variant ? tekst(variant, 105, 287.5, 2.6, { color: HALL2, anchor: 'middle' }) : '') + tekst('krapsik.ee', 198, 287.5, 2.6, { color: HALL2, anchor: 'end' });
+  let k = joon(12, 276.5, 198, 276.5, LINE, 0.3);
+  k += tekst('ÕPIEESMÄRK', 12, 280.8, 2.4, { bold: true, color: vast ? VAST : B, cls: vast ? 'v' : 'c', spacing: 0.3 });
+  const eesm = v.list.map(x => x.t.charAt(0).toLocaleUpperCase('et') + x.t.slice(1)).join('. ') + '.';
+  const w = vast ? 160 : 114;
+  murra(eesm, w, 2.6, false).slice(0, 2).forEach((r, i) => { k += tekst(r, 33, 280.8 + i * 3.4, 2.6, { color: INK }); });
+  if (!vast) {
+    k += tekst('OSKAN', 152, 280.8, 2.4, { bold: true, color: B, cls: 'c', spacing: 0.3 });
+    k += ruut(163, 278.4, 3.2, 3.2, { r: 0.6, stroke: '#8FA19C', sw: 0.3 }) + tekst('hästi', 167.4, 280.8, 2.6);
+    k += ruut(176, 278.4, 3.2, 3.2, { r: 0.6, stroke: '#8FA19C', sw: 0.3 }) + tekst('harjutan veel', 180.4, 280.8, 2.6);
+  }
+  const viide = 'Riiklik õppekava: ' + v.list.map(x => x.v).join('; ') + (vast && v.markus ? ' · ' + v.markus : '');
+  const vr = murra(viide, variant ? 150 : 165, 2.2, false);
+  vr.slice(0, 2).forEach((r, i) => { k += tekst(r, 12, 288.2 + i * 2.9, 2.2, { color: GREY }); });
+  k += tekst((variant ? variant + ' · ' : '') + 'krapsik.ee', 198, 288.2, 2.2, { color: HALL2, anchor: 'end' });
+  return k;
 }
 
 /** Lehtede register: id → { aine, nimi, kirj, klassid, valikud, vaikimisi(klass), tee(o, r, v, sd) }. */

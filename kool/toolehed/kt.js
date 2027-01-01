@@ -40,7 +40,9 @@
         const valitud = v.multi ? (sd[v.k] || []).includes(x) : sd[v.k] === x;
         return `<button type="button" data-sk="${l.id}|${v.k}|${x}" class="${valitud ? 'on' : ''}">${t}</button>`;
       }).join('')}</div></div>`).join('') : '';
-      return `<div class="kl${on ? ' on' : ''}"><button type="button" class="kp" data-leht="${l.id}"><i>${l.ik}</i><span><b>${l.nimi}</b><small>${l.kirj}</small></span></button>${val ? `<div class="sead">${val}</div>` : ''}</div>`;
+      const okv = on ? okViited(l.id, s.klass) : null;
+      const okRida = okv ? `<div class="okv"><b>📘 Õppekava:</b> ${okv.list.map(x => `${esc(x.v)} – „${esc(x.t)}“`).join('<br>')}${okv.markus ? `<br><i>${esc(okv.markus)}</i>` : ''}</div>` : '';
+      return `<div class="kl${on ? ' on' : ''}"><button type="button" class="kp" data-leht="${l.id}"><i>${l.ik}</i><span><b>${l.nimi}</b><small>${l.kirj}</small></span></button>${val || okRida ? `<div class="sead">${val}${okRida}</div>` : ''}</div>`;
     }).join('');
     $('koikAine').textContent = list.every(l => s.lehed.includes(l.id)) ? 'Eemalda kõik' : 'Vali kõik';
     $('sama').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === !!s.sama));
@@ -66,10 +68,10 @@
         const variant = s.sama || opilased.length === 1 ? '' : 'Variant ' + (seed % 900 + 100);
         const o = { klass: s.klass, nimi, mv: s.mv, sonad, suur: s.suur };
         const t = l.tee(o, rng(seed), false, sd);
-        lehed.push({ svg: kLeht(o, { aine: l.aine, ...t, variant }, t.keha), silt: l.nimi + (nimi ? ' · ' + nimi : '') });
+        lehed.push({ svg: kLeht(o, { aine: l.aine, ...t, variant, ok: l.id }, t.keha), silt: l.nimi + (nimi ? ' · ' + nimi : '') });
         if (s.vastused && (!s.sama || i === 0)) {
           const tv = l.tee(o, rng(seed), true, sd);
-          vastused.push({ svg: kLeht({ ...o, nimi: s.sama ? '' : nimi, kuupaev: false }, { aine: l.aine, ...tv, vast: true, variant }, tv.keha), silt: 'Vastused · ' + l.nimi + (nimi && !s.sama ? ' · ' + nimi : '') });
+          vastused.push({ svg: kLeht({ ...o, nimi: s.sama ? '' : nimi, kuupaev: false }, { aine: l.aine, ...tv, vast: true, variant, ok: l.id }, tv.keha), silt: 'Vastused · ' + l.nimi + (nimi && !s.sama ? ' · ' + nimi : '') });
         }
       });
     }

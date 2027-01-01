@@ -191,3 +191,104 @@ lisaLeht({
     return { pealkiri: 'Vooluring', juhend: 'Vaata jooniseid. Vasta küsimustele A, B, C ja D.', keha: k };
   },
 });
+
+// --- Loomarühmad ------------------------------------------------------------------
+const LOOMARYHM = [
+  ['kala', ['kala', 'haug', 'ahven', 'lest', 'raim']],
+  ['kahepaikne', ['konn']],
+  ['roomaja', ['uss']],
+  ['lind', ['lind', 'kana', 'tibu']],
+  ['imetaja', ['koer', 'kass', 'lehm', 'siga', 'lammas', 'karu', 'rebane', 'siil', 'janes', 'hiir', 'orav', 'poder', 'hunt', 'ilves']],
+  ['putukas', ['mesilane', 'lepatriinu', 'liblikas', 'sipelgas', 'rohutirts']],
+  ['ämblik', ['amblik']],
+];
+lisaLeht({
+  id: 'loomad', aine: 'loodus', ik: '🐸', nimi: 'Loomarühmad', kirj: 'Kala, kahepaikne, roomaja, lind, imetaja, putukas, ämblik', klassid: [1, 2, 3, 4],
+  valikud: [],
+  vaikimisi: () => ({}),
+  tee(o, r, v) {
+    let k = '';
+    // legend
+    k += ruut(12, 52, 186, 17, { r: 2, fill: SOFT, stroke: SOFT, cls: 'hdr' });
+    k += tekst('SELGROOGSED', 16, 58, 3, { bold: true, color: BD, cls: 'c' }) + tekst('SELGROOTUD', 150, 58, 3, { bold: true, color: BD, cls: 'c' });
+    let lx = 16;
+    LOOMARYHM.forEach(([n], i) => {
+      if (i === 5) lx = 150;
+      const x = lx; lx += 9.5 + laius(n, 3.8, false);
+      k += `<circle cx="${f2(x + 2.4)}" cy="64.2" r="2.6" fill="${B}" class="c"/>` + tekst(String(i + 1), x + 2.4, 65.4, 3.4, { bold: true, color: '#fff', anchor: 'middle' }) + tekst(n, x + 6.2, 65.6, 3.8);
+    });
+    // kaardid
+    const valik = LOOMARYHM.map(([, l], g) => [pick(r, l), g]);
+    const muud = shuffle(r, LOOMARYHM.flatMap(([, l], g) => l.map(p => [p, g])).filter(([p]) => !valik.some(([q]) => q === p))).slice(0, 5);
+    const kaardid = shuffle(r, [...valik, ...muud]);
+    k += osa('A. Mis rühma loom kuulub? Kirjuta kasti rühma number.', 12, 77);
+    kaardid.forEach(([p, g], i) => {
+      const x = 12 + (i % 4) * 47, y = 81 + Math.floor(i / 4) * 44;
+      k += ruut(x, y, 44, 41, { r: 2, stroke: LINE, sw: 0.35 });
+      k += pilt(p, x + 4, y + 4, 24);
+      k += tekst(PILDID[p].sona.toLocaleLowerCase('et'), x + 4, y + 36, 3.8, { bold: true });
+      k += ruut(x + 32, y + 28, 9, 9, { r: 1.2, stroke: '#8FA19C', sw: 0.4 });
+      if (v) k += vt(String(g + 1), x + 36.5, y + 35.2, 5.6, { anchor: 'middle' });
+    });
+    // B
+    k += osa('B. Täida lüngad. Sõnad: suled, karvad, soomused, kahepaikne, 6, 8', 12, 219);
+    const laused = [['Linnu keha katavad', 'suled'], ['Imetaja keha katavad', 'karvad'], ['Kala keha katavad', 'soomused'], ['Putukal on', '6', 'jalga'], ['Ämblikul on', '8', 'jalga'], ['Konn elab vees ja maal. Ta on', 'kahepaikne']];
+    laused.forEach(([a, b, c], i) => {
+      const x = 14 + (i % 2) * 96, y = 229 + Math.floor(i / 2) * 11;
+      k += tekst(a, x, y, 3.8);
+      const lx = x + laius(a, 3.8, false) + 1.5, lw = b.length > 2 ? 24 : 9;
+      k += joon(lx, y + 0.8, lx + lw, y + 0.8, '#8FA19C', 0.35);
+      if (v) k += vt(b, lx + lw / 2, y - 0.2, 3.8, { anchor: 'middle' });
+      if (c) k += tekst(c + '.', lx + lw + 1.2, y, 3.8); else k += tekst('.', lx + lw + 0.6, y, 3.8);
+    });
+    return { pealkiri: 'Loomarühmad', juhend: 'Vaata, mis on loomal keha peal ja kus ta elab. Mõni loom võib olla sulle uus.', keha: k };
+  },
+});
+
+// --- Toiduahel -----------------------------------------------------------------------
+const AHELAD = [
+  ['hein', 'janes', 'rebane'], ['hein', 'poder', 'hunt'], ['seeme', 'hiir', 'rebane'],
+  ['leht', 'rovik', 'lind'], ['hein', 'rohutirts', 'konn', 'uss'], ['hein', 'janes', 'ilves'], ['mustikas', 'hiir', 'rebane'],
+];
+const TOIT = [['janes', 0], ['poder', 0], ['lehm', 0], ['lammas', 0], ['hunt', 1], ['ilves', 1], ['rebane', 1], ['konn', 1], ['haug', 1], ['orav', 0]];
+lisaLeht({
+  id: 'toiduahel', aine: 'loodus', ik: '🦊', nimi: 'Toiduahel', kirj: 'Kes keda sööb? Pane toiduahel järjekorda', klassid: [2, 3, 4],
+  valikud: [],
+  vaikimisi: () => ({}),
+  tee(o, r, v) {
+    let k = osa('A. Kes keda sööb? Kirjuta kastidesse 1, 2, 3 … toiduahela järjekorras.', 12, 59);
+    const valik = [];
+    for (const a of shuffle(r, AHELAD)) if (valik.length < 4 && !valik.some(b => b[1] === a[1])) valik.push(a);
+    valik.forEach((ah, i) => {
+      const y = 63 + i * 33;
+      k += ruut(12, y, 186, 30, { r: 2, stroke: LINE, sw: 0.35 });
+      const segi = shuffle(r, ah.map((p, j) => [p, j]));
+      segi.forEach(([p, j], q) => {
+        const x = 18 + q * 45;
+        k += pilt(p, x, y + 2, 20) + tekst(PILDID[p].sona.toLocaleLowerCase('et'), x + 10, y + 26, 3.3, { anchor: 'middle' });
+        k += ruut(x + 23, y + 10, 8, 8, { r: 1.2, stroke: '#8FA19C', sw: 0.4 });
+        if (v) k += vt(String(j + 1), x + 27, y + 16.3, 5, { anchor: 'middle' });
+      });
+      if (v) k += vt(ah.map(p => PILDID[p].sona.toLocaleLowerCase('et')).join(' → '), 194, y + 5.5, 3, { anchor: 'end', bold: false });
+    });
+    // B
+    k += osa('B. Joonista või kirjuta oma toiduahel.', 12, 203);
+    for (let i = 0; i < 3; i++) {
+      const x = 14 + i * 64;
+      k += ruut(x, 207, 50, 26, { r: 2, stroke: '#8FA19C', sw: 0.35 });
+      if (i < 2) k += tekst('→', x + 57, 223, 8, { bold: true, color: B, anchor: 'middle', cls: 'c' });
+    }
+    // C
+    k += osa('C. Kes sööb ainult taimi? Kes sööb teisi loomi? Tee rist.', 12, 241);
+    const loomad = shuffle(r, TOIT).slice(0, 6);
+    loomad.forEach(([p, lt], i) => {
+      const x = 12 + (i % 3) * 64, y = 246 + Math.floor(i / 3) * 13;
+      k += pilt(p, x, y, 10) + tekst(PILDID[p].sona.toLocaleLowerCase('et'), x + 12, y + 6.4, 3.6);
+      [['taimi', 32], ['loomi', 48]].forEach(([t, dx], q) => {
+        k += ruut(x + dx, y + 2.4, 4.6, 4.6, { r: 0.8, stroke: '#8FA19C', sw: 0.35 }) + tekst(t, x + dx + 5.6, y + 6.2, 3, { color: GREY });
+        if (v && q === lt) k += vt('×', x + dx + 2.3, y + 6.6, 5, { anchor: 'middle' });
+      });
+    });
+    return { pealkiri: 'Toiduahel', juhend: 'Toiduahel algab taimest. Nool → näitab, kellele toit läheb: hein → jänes (jänes sööb heina).', keha: k };
+  },
+});

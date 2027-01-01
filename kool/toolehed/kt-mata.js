@@ -470,7 +470,7 @@ lisaLeht({
       const vv = shuffle(r, gens).slice(0, 8);
       vv.forEach((g, i) => { k += avaldis(g(), 18 + (i % 2) * 94, y + Math.floor(i / 2) * 13, 4.8, v, { kastW: 13 }).svg; });
     }
-    k += tekst('Prindi tegelikus suuruses (100 %), siis on lõigud täpselt õige pikkusega.', 198, YMAX + 3, 2.6, { color: GREY, anchor: 'end' });
+    k += tekst('Prindi tegelikus suuruses (100 %), siis on lõigud täpselt õige pikkusega.', 198, YMAX, 2.6, { color: GREY, anchor: 'end' });
     return { pealkiri: 'Mõõtmine', juhend: 'Kasuta joonlauda. Lahenda ülesanded.', keha: k };
   },
 });
