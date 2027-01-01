@@ -25,3 +25,4 @@
 #lehed figure.vfig svg { outline: 2px solid #F4B9B3; }
 @media print { .vaheriba { display: none !important; } #lehed figure.vfig svg { outline: 0; } }
 .seg.ained button { white-space: nowrap; }
+.seg.ained button .uus { font-style: normal; font-size: 10.5px; font-weight: 800; color: #fff; background: #E08A4F; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; letter-spacing: .04em; }
