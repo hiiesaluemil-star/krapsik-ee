@@ -64,6 +64,7 @@
     <p class="lead">Aitäh, et aitad testida! Selles Krapsikus saab laps õppida eesti või soome keeles. Abitekstide keele saab valida eraldi: eesti, soome, ukraina, vene või inglise.</p>
     <a class="btn btn-alla" id="alla" href="#"><span><small>Laadi alla · Lataa</small><b>Krapsik StuudioFIN</b></span></a>
     <p class="marge" id="suurus">Ainult Android-telefonile või -tahvlile. Fail on suur, kasuta WiFi-t.</p>
+    <p class="marge" id="loetud" hidden>Alla laaditud: <b id="arv">0</b> korda · Ladattu <b id="arv2">0</b> kertaa</p>
 
     <div class="kaart">
       <h2>Kuidas paigaldada</h2>
@@ -127,11 +128,19 @@ function naita(andmed) {
   if (andmed) naita(andmed);
 })();
 // Counts download taps (only "+1", no personal data). Shown to nobody on the page.
+const LOENDUR = 'https://abacus.jasoncameron.dev';
+function naitaArvu(v) {
+  if (typeof v !== 'number') return;
+  document.getElementById('arv').textContent = v;
+  document.getElementById('arv2').textContent = v;
+  document.getElementById('loetud').hidden = false;
+}
+fetch(`${LOENDUR}/get/krapsik.ee/fitesti`).then(r => r.json()).then(j => naitaArvu(j.value)).catch(() => {});
 let loetud = false;
 document.getElementById('alla').addEventListener('click', () => {
   if (loetud) return;
   loetud = true;
-  fetch('https://abacus.jasoncameron.dev/hit/krapsik.ee/fitesti', { keepalive: true }).catch(() => {});
+  fetch(`${LOENDUR}/hit/krapsik.ee/fitesti`, { keepalive: true }).then(r => r.json()).then(j => naitaArvu(j.value)).catch(() => {});
 });
 document.getElementById('vorm').addEventListener('submit', async (e) => {
   e.preventDefault();
