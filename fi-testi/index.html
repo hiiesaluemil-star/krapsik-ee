@@ -18,6 +18,7 @@
   h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:36px 0 12px;font-weight:900}
   h1 em{font-style:normal;color:var(--oranz-tume)}
   .fi{color:var(--hall);font-size:15px;margin-top:-4px}
+  h2.keel{margin:44px 0 8px;padding-top:24px;border-top:2px dashed #f1e4d2;font-size:26px}
   .lead{font-size:19px;color:var(--hall);margin:0 0 22px}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:18px;border:0;cursor:pointer;font-family:inherit}
   .btn small{display:block;font-size:12px;font-weight:600;opacity:.85;line-height:1}
@@ -58,24 +59,55 @@
   </section>
 
   <!-- With the code: the test version of Krapsik StuudioFIN. -->
-  <section id="test" hidden>
-    <h1>Krapsik <em>eesti ja soome</em> keeles</h1>
-    <p class="fi">Krapsik suomeksi ja viroksi – testiversio</p>
+  <section id="test" hidden lang="fi">
+    <h1>Krapsik <em>suomeksi ja viroksi</em></h1>
+    <p class="fi">Krapsik soome ja eesti keeles – testversioon</p>
+    <p class="lead">Kiitos, että autat testaamaan! Tässä Krapsikissa lapsi voi oppia suomeksi tai viroksi. Ohjetekstien kielen voi valita erikseen: suomi, viro, ukraina, venäjä tai englanti.</p>
+    <a class="btn btn-alla" id="alla" href="#"><span><small>Lataa · Laadi alla</small><b>Krapsik StuudioFIN</b></span></a>
+    <p class="marge" id="suurus">Vain Android-puhelimelle tai -tabletille. Tiedosto on suuri, käytä WiFi-yhteyttä.</p>
+    <p class="marge" id="loetud" hidden>Ladattu <b id="arv2">0</b> kertaa · Alla laaditud: <b id="arv">0</b> korda</p>
+
+    <div class="kaart">
+      <h2>Näin asennat</h2>
+      <ol>
+        <li>Paina <b>Lataa</b> ja odota, kunnes tiedosto on ladattu.</li>
+        <li>Avaa tiedosto ilmoituksesta tai kohdasta <b>Tiedostot → Lataukset</b>.</li>
+        <li>Jos puhelin kysyy, salli selaimelle (esim. Chrome) <b>tuntemattomien sovellusten asentaminen</b> ja palaa takaisin.</li>
+        <li>Jos Play Protect varoittaa, paina <b>Lisätietoja → Asenna silti</b>. Sovellus ei ole Play Kaupasta, siksi se varoittaa.</li>
+        <li>Valitse avattaessa, millä kielellä lapsi oppii: <b>Suomi</b> tai <b>Eesti</b>.</li>
+      </ol>
+    </div>
+
+    <div class="kaart">
+      <h2>Hyvä tietää</h2>
+      <ol>
+        <li>Tämä on erillinen sovellus <b>Krapsik StuudioFIN</b>. Play Kaupan Krapsik säilyy ennallaan, eikä tämä muuta sitä.</li>
+        <li>Testiversiossa kaikki osat ovat auki.</li>
+        <li>Osiossa <b>Vanhemmalle ja opettajalle</b> on studio, jossa voi äänittää ääniä. Sitä ei tarvitse käyttää.</li>
+        <li>Oppimiskielen voi vaihtaa myöhemmin kielipainikkeesta (lippu) tai osiossa <b>Vanhemmalle ja opettajalle</b>.</li>
+      </ol>
+    </div>
+
+    <div class="kaart">
+      <h2>Kirjoita minulle</h2>
+      <p>Eniten auttaa, jos kerrot, mikä kuulostaa suomeksi väärältä tai oudolta: ääntäminen, sanat, virheet. Myös kaikki muut ajatukset ovat tervetulleita.</p>
+      <p><a href="mailto:krapsik.eesti@gmail.com?subject=Krapsik%20suomeksi">krapsik.eesti@gmail.com</a></p>
+    </div>
+
+    <h2 class="keel" lang="et">Eesti keeles</h2>
+    <div lang="et">
     <p class="lead">Aitäh, et aitad testida! Selles Krapsikus saab laps õppida eesti või soome keeles. Abitekstide keele saab valida eraldi: eesti, soome, ukraina, vene või inglise.</p>
-    <a class="btn btn-alla" id="alla" href="#"><span><small>Laadi alla · Lataa</small><b>Krapsik StuudioFIN</b></span></a>
-    <p class="marge" id="suurus">Ainult Android-telefonile või -tahvlile. Fail on suur, kasuta WiFi-t.</p>
-    <p class="marge" id="loetud" hidden>Alla laaditud: <b id="arv">0</b> korda · Ladattu <b id="arv2">0</b> kertaa</p>
+    <p class="marge" id="suurus2">Ainult Android-telefonile või -tahvlile. Fail on suur, kasuta WiFi-t.</p>
 
     <div class="kaart">
       <h2>Kuidas paigaldada</h2>
       <ol>
-        <li>Vajuta <b>Laadi alla</b> ja oota, kuni fail on alla laaditud.</li>
+        <li>Vajuta ülal <b>Laadi alla</b> ja oota, kuni fail on alla laaditud.</li>
         <li>Ava fail: teavitusest või <b>Failid → Allalaadimised</b>.</li>
         <li>Kui telefon küsib, luba brauseril (nt Chrome) <b>tundmatuid rakendusi paigaldada</b> ja mine tagasi.</li>
         <li>Kui Play Protect hoiatab, vajuta <b>Rohkem üksikasju → Installi siiski</b>. Äpp ei ole Play poest, sellepärast hoiatab.</li>
         <li>Avamisel vali, mis keeles laps õpib: <b>Eesti</b> või <b>Suomi</b>.</li>
       </ol>
-      <p class="marge">Lataa tiedosto, avaa se ja salli asennus. Valitse alussa oppimiskieli: Eesti tai Suomi.</p>
     </div>
 
     <div class="kaart">
@@ -91,8 +123,8 @@
     <div class="kaart">
       <h2>Kirjuta mulle</h2>
       <p>Kõige rohkem aitab, kui kirjutad, mis soome keeles kõlab valesti või imelikult: hääldus, sõnad, vead. Ka iga muu mõte on teretulnud.</p>
-      <p class="marge">Kerro, jos jokin kuulostaa väärältä suomeksi.</p>
       <p><a href="mailto:krapsik.eesti@gmail.com?subject=Krapsik%20soome%20keeles">krapsik.eesti@gmail.com</a></p>
+    </div>
     </div>
   </section>
 
@@ -120,6 +152,8 @@ function naita(andmed) {
   document.getElementById('test').hidden = false;
   document.getElementById('alla').href = andmed.u;
   document.getElementById('suurus').textContent =
+    `Vain Android-puhelimelle tai -tabletille. Tiedosto on noin ${andmed.s}, käytä WiFi-yhteyttä.`;
+  document.getElementById('suurus2').textContent =
     `Ainult Android-telefonile või -tahvlile. Fail on umbes ${andmed.s}, kasuta WiFi-t.`;
 }
 (async () => {
