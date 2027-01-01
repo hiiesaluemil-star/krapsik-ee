@@ -12,6 +12,7 @@
   const sead = (l) => ({ ...l.vaikimisi(s.klass), ...(s.seaded[l.id] || {}) });
 
   if (location.hash === '#eesti') s.aine = 'eesti';
+  if (location.hash === '#loodus') s.aine = 'loodus';
   if (/^#[1-4]$/.test(location.hash)) s.klass = +location.hash[1];
 
   // --- Menüü ------------------------------------------------------------------
@@ -19,7 +20,7 @@
     $('klass').innerHTML = [1, 2, 3, 4].map(k => `<button type="button" data-klass="${k}" class="${s.klass === k ? 'on' : ''}">${k}. klass</button>`).join('');
     $('aine').innerHTML = Object.entries(AINED).map(([id, n]) => {
       const mitu = s.lehed.filter(x => leht(x) && leht(x).aine === id && sobib(leht(x))).length;
-      return `<button type="button" data-aine="${id}" class="${s.aine === id ? 'on' : ''}">${id === 'mata' ? '🔢' : '🔤'} ${n}${mitu ? ` <em>${mitu}</em>` : ''}</button>`;
+      return `<button type="button" data-aine="${id}" class="${s.aine === id ? 'on' : ''}">${{ mata: '🔢', eesti: '🔤', loodus: '🔬' }[id] || ''} ${n}${mitu ? ` <em>${mitu}</em>` : ''}</button>`;
     }).join('');
     $('sonadSamm').hidden = s.aine !== 'eesti';
     $('naited').innerHTML = Object.keys(SONA_NAITED).map(n => `<button type="button" data-naide="${n}" class="${s.naide === n ? 'on' : ''}">${n}</button>`).join('');
