@@ -171,3 +171,4 @@ button.group .arv b { color: var(--green-d); }
 .top .loendur b { font-size: 16px; }
 @media (max-width: 700px) { .top .in { flex-wrap: wrap; } .top .loendur { order: 3; margin-left: 0; font-size: 13px; } .top .loendur + .back { margin-left: auto; } }
 .top .back + .back { margin-left: 8px; }
+.top .back.soovi { background: var(--orange); }
