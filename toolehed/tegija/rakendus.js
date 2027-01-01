@@ -215,7 +215,8 @@
     if (b.dataset.eemaldaLeht) lisaEemalda(b.dataset.eemaldaLeht);
   });
   $('leheOtsi').addEventListener('input', () => lehtedeMenuu());
-  if ($('arkValik') && typeof arkValikud === 'function') { arkValikud($('arkValik')); $('arkValik').addEventListener('change', () => lehtedeMenuu()); }
+  if ($('arkValik') && typeof arkValikud === 'function') { arkValikud($('arkValik')); $('arkValik').addEventListener('change', () => { lehtedeMenuu(); const v = $('arkValik').value, h = $('arkHint'); if (h) { h.hidden = !v; h.innerHTML = v ? '👇 Sobivad töölehed on all punktis 3. <a href="#" id="arkTyhi">Näita kõiki</a>' : ''; } if (v) $('leheOtsi').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); }
+  document.addEventListener('click', (e) => { if (e.target.id === 'arkTyhi') { e.preventDefault(); $('arkValik').value = ''; $('arkValik').dispatchEvent(new Event('change')); } });
 
   function leheNupp(t) {
     const b = document.createElement('button');
@@ -233,6 +234,7 @@
     const ak = typeof arkLehed === 'function' && $('arkValik') ? $('arkValik').value : '';
     if (ak && !q) {
       const ids = arkLehed(ak), leitud = TOOLEHED.filter(t => ids.includes(t.id)).sort((a, b) => sobib(b) - sobib(a));
+      el.insertAdjacentHTML('beforeend', '<p class="ark-silt">🎯 ' + esc(ARK_T[ak][2].charAt(0).toUpperCase() + ARK_T[ak][2].slice(1)) + ' <i>(' + esc(ARK_T[ak][0]) + ', ' + esc(ARK_T[ak][1]) + ')</i> <a href="#" id="arkTyhi">Näita kõiki lehti</a></p>');
       const box = document.createElement('div');
       box.className = 'sheets';
       leitud.forEach(t => box.appendChild(leheNupp(t)));

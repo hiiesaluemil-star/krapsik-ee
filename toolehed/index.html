@@ -9,7 +9,7 @@
 <meta property="og:description" content="Vali vanus, lisa laste nimed ja prindi igale lapsele oma töölehed. Värviline või mustvalge. Tasuta.">
 <meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
 <link rel="icon" href="tegija/ikoon.png">
-<link rel="stylesheet" href="tegija/stiil.css?v=1798850000">
+<link rel="stylesheet" href="tegija/stiil.css?v=1798870000">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -31,6 +31,8 @@
       <h2><span class="n">1</span>Vanuserühm<button type="button" id="lahtesta" class="lahtesta" title="Kustuta kõik valikud ja alusta otsast">↺ Alusta otsast</button></h2>
       <div class="seg" id="vanus"></div>
       <p class="hint">Iga vanuse jaoks on oma töölehed ja raskus.</p>
+      <select id="arkValik" class="otsi ark-valik" aria-label="Vali töölehed õppekava eesmärgi järgi"></select>
+      <p class="hint" id="arkHint" hidden></p>
     </div>
 
     <div class="step">
@@ -48,7 +50,6 @@
       <h2><span class="n">3</span>Töölehed</h2>
       <div id="valitudLehed"></div>
       <input type="search" id="leheOtsi" class="otsi" placeholder="🔍 Otsi lehte: labürint, sudoku, pusle …" autocomplete="off" aria-label="Otsi töölehte">
-      <select id="arkValik" class="otsi ark-valik" aria-label="Vali töölehed õppekava eesmärgi järgi"></select>
       <div id="lehtedeValik"></div>
       <button class="mini" id="koikVanused">Näita ka teiste vanuste töölehti</button>
     </div>
@@ -148,10 +149,10 @@
 <script src="tegija/lehed.js?v=1798850000"></script>
 <script src="tegija/lehed2.js?v=1798671350"></script>
 <script src="tegija/lehed3.js?v=1798671350"></script>
-<script src="tegija/oppekava.js?v=1798850000"></script>
+<script src="tegija/oppekava.js?v=1798870000"></script>
 <script src="../loendur.js?v=1798671350"></script>
 <script>krapsikLoendur('toolehed', () => !!document.querySelector('#lehed svg'));</script>
-<script src="tegija/rakendus.js?v=1798850000"></script>
+<script src="tegija/rakendus.js?v=1798870000"></script>
 <!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/teave.js?v=1798860000"></script>
 </body>

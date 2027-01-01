@@ -182,3 +182,7 @@ details.ark li b{display:block}
 details.ark .e{display:block;margin-left:22px}
 details.ark .e i{color:#6b7a8c;font-style:normal;font-size:12px;white-space:nowrap}
 details.ark p{margin:6px 0 0;color:#6b7a8c;font-size:12px}
+.ark-silt{margin:4px 0 8px;padding:8px 10px;background:#F2F7FD;border:1px solid #CFE0F4;border-radius:10px;font-size:13px;line-height:1.35}
+.ark-silt i{font-style:normal;color:#6b7a8c;font-size:12px}
+.ark-silt a{display:inline-block;margin-left:4px;font-weight:700}
+[hidden]{display:none!important}
