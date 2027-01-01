@@ -4,7 +4,7 @@
   const VOTI = 'krapsik-toolehed-v1';
   const vaikimisi = {
     vanus: 5, mv: 0, lehed: null, tahed: ['A'], numbrid: [1], koopiad: 1,
-    nimiLehel: true, erinevad: false, mallu: false, jarjekord: 'laps', paber: 'a4', teema: '', diplom: 'on tubli õppija!', kuupaev: '', kpLehel: false, kpTekst: '', nimed: '',
+    nimiLehel: true, okLehel: true, erinevad: false, mallu: false, jarjekord: 'laps', paber: 'a4', teema: '', diplom: 'on tubli õppija!', kuupaev: '', kpLehel: false, kpTekst: '', nimed: '',
   };
   let s;
   try { s = { ...vaikimisi, ...JSON.parse(localStorage.getItem(VOTI) || '{}') }; } catch (e) { s = { ...vaikimisi }; }
@@ -83,6 +83,7 @@
     $(id).checked = !!s[id];
     $(id).onchange = () => { s[id] = $(id).checked; kpNahtav(); uuenda(); };
   }
+  if ($('okLehel')) { $('okLehel').checked = s.okLehel !== false; $('okLehel').onchange = () => { s.okLehel = $('okLehel').checked; uuenda(); }; }
   // Kuupäev päises: vaikimisi tänane, tühjaks jättes tuleb joon käsitsi kirjutamiseks.
   const tanaTekst = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear(); };
   function kpNahtav() {
@@ -205,6 +206,7 @@
     el.innerHTML = v.length
       ? `<div class="vrida"><span class="vpealkiri">Valitud ${v.length}:</span>${v.map(t => `<button type="button" data-eemalda-leht="${t.id}" title="Eemalda">${t.ikoon} ${esc(t.nimi)} <i>✕</i></button>`).join('')}<button type="button" class="tyhjenda" data-tyhjenda>Tühjenda</button></div>`
       : '<p class="hint">Vali allpool lehti või võta teema juurest valmis komplekt.</p>';
+    if (typeof arkPaneel === 'function' && v.length) el.insertAdjacentHTML('beforeend', arkPaneel(v, s.vanus));
   }
   $('valitudLehed').addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -213,6 +215,7 @@
     if (b.dataset.eemaldaLeht) lisaEemalda(b.dataset.eemaldaLeht);
   });
   $('leheOtsi').addEventListener('input', () => lehtedeMenuu());
+  if ($('arkValik') && typeof arkValikud === 'function') { arkValikud($('arkValik')); $('arkValik').addEventListener('change', () => lehtedeMenuu()); }
 
   function leheNupp(t) {
     const b = document.createElement('button');
@@ -227,7 +230,14 @@
     const el = $('lehtedeValik');
     el.innerHTML = '';
     const q = norm($('leheOtsi').value.trim());
-    if (q) {
+    const ak = typeof arkLehed === 'function' && $('arkValik') ? $('arkValik').value : '';
+    if (ak && !q) {
+      const ids = arkLehed(ak), leitud = TOOLEHED.filter(t => ids.includes(t.id)).sort((a, b) => sobib(b) - sobib(a));
+      const box = document.createElement('div');
+      box.className = 'sheets';
+      leitud.forEach(t => box.appendChild(leheNupp(t)));
+      el.appendChild(box);
+    } else if (q) {
       // Otsing käib üle kõigi vanuste; teise vanuse lehed on tuhmimad.
       const leitud = TOOLEHED.filter(t => norm(t.nimi + ' ' + t.kirjeldus + ' ' + t.ryhm).includes(q)).sort((a, b) => sobib(b) - sobib(a));
       const box = document.createElement('div');

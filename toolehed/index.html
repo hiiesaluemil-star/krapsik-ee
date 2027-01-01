@@ -9,7 +9,7 @@
 <meta property="og:description" content="Vali vanus, lisa laste nimed ja prindi igale lapsele oma töölehed. Värviline või mustvalge. Tasuta.">
 <meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
 <link rel="icon" href="tegija/ikoon.png">
-<link rel="stylesheet" href="tegija/stiil.css?v=1798760000">
+<link rel="stylesheet" href="tegija/stiil.css?v=1798850000">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -23,7 +23,7 @@
   <a class="back" href="../">← krapsik.ee</a>
   <a class="back keel" href="fi/" title="Tehtäväpaperit suomeksi – töölehed soome keeles" lang="fi">FIN</a>
 </div></header>
-<div class="teave" role="note" style="max-width:1180px;margin:12px auto 0;padding:10px 14px;border-radius:12px;background:#FFF8E6;border:1px solid #F0DDB0;color:#5E5338;font-size:13.5px;line-height:1.45;box-sizing:border-box;width:calc(100% - 32px)"><style>@media print{.teave{display:none!important}}</style><b>Teave:</b> Krapsiku materjalid on tasuta abimaterjalid. Need ei ole riiklikult kinnitatud ega retsenseeritud õppematerjalid ega õppekirjandus. Materjali sobivuse üle otsustab kasutaja. Kui leiad vea, kirjuta <a href="mailto:krapsik.eesti@gmail.com">krapsik.eesti@gmail.com</a>.</div>
+<div class="teave" role="note" style="max-width:1180px;margin:12px auto 0;padding:10px 14px;border-radius:12px;background:#FFF8E6;border:1px solid #F0DDB0;color:#5E5338;font-size:13.5px;line-height:1.45;box-sizing:border-box;width:calc(100% - 32px)"><style>@media print{.teave{display:none!important}}</style><b>Teave:</b> Krapsiku materjalid on tasuta abimaterjalid. Need ei ole riiklikult kinnitatud ega retsenseeritud õppematerjalid ega õppekirjandus. Lehe all olev eesmärk viitab alushariduse riiklikule õppekavale. See näitab, millist eeldatavat tulemust leht toetab, ja on koostaja tõlgendus. Materjali sobivuse üle otsustab kasutaja. Kui leiad vea, kirjuta <a href="mailto:krapsik.eesti@gmail.com">krapsik.eesti@gmail.com</a>.</div>
 
 <div class="wrap">
   <aside class="panel" aria-label="Valikud">
@@ -48,6 +48,7 @@
       <h2><span class="n">3</span>Töölehed</h2>
       <div id="valitudLehed"></div>
       <input type="search" id="leheOtsi" class="otsi" placeholder="🔍 Otsi lehte: labürint, sudoku, pusle …" autocomplete="off" aria-label="Otsi töölehte">
+      <select id="arkValik" class="otsi ark-valik" aria-label="Vali töölehed õppekava eesmärgi järgi"></select>
       <div id="lehtedeValik"></div>
       <button class="mini" id="koikVanused">Näita ka teiste vanuste töölehti</button>
     </div>
@@ -77,6 +78,7 @@
       <label class="row"><input type="checkbox" id="nimiLehel" checked> Kirjuta lapse nimi iga lehe päisesse</label>
       <label class="row"><input type="checkbox" id="kpLehel"> Lisa kuupäev iga lehe päisesse</label>
       <div class="inline" id="kpRida" hidden>Kuupäev <input type="text" id="kpTekst" placeholder="tühi = käsitsi" style="width:170px"></div>
+      <label class="row"><input type="checkbox" id="okLehel" checked> Kirjuta lehe alla eesmärk õppekavast</label>
       <label class="row"><input type="checkbox" id="erinevad"> Igale lapsele veidi erinevad ülesanded</label>
       <label class="row"><input type="checkbox" id="mallu"> Jäta nimed meelde selles arvutis</label>
       <p class="hint">🔒 Nimed jäävad sinu arvutisse. Neid ei saadeta kuhugi.</p>
@@ -143,12 +145,13 @@
 <script src="tegija/pildid2.js?v=1798671350"></script>
 <script src="tegija/pildid3.js?v=1798671350"></script>
 <script src="tegija/teemad.js?v=1798671350"></script>
-<script src="tegija/lehed.js?v=1798671350"></script>
+<script src="tegija/lehed.js?v=1798850000"></script>
 <script src="tegija/lehed2.js?v=1798671350"></script>
 <script src="tegija/lehed3.js?v=1798671350"></script>
+<script src="tegija/oppekava.js?v=1798850000"></script>
 <script src="../loendur.js?v=1798671350"></script>
 <script>krapsikLoendur('toolehed', () => !!document.querySelector('#lehed svg'));</script>
-<script src="tegija/rakendus.js?v=1798671350"></script>
+<script src="tegija/rakendus.js?v=1798850000"></script>
 <!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

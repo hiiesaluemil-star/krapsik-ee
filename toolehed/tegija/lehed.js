@@ -162,7 +162,7 @@ function leht(o, pealkiri, ulesanne, keha) {
   <line x1="10" y1="276" x2="200" y2="276" stroke="${LIGHT}" stroke-width="0.3"/>
   <image href="tegija/ikoon.png" x="10" y="279" width="9" height="9"/>
   ${tekst('Krapsik', 21, 285.4, 4.2, { bold: true, color: GREEN, cls: 'c' })}
-  ${tekst('Mängi ja õpi edasi Krapsiku äpis · krapsik.ee', 39, 285.2, 3, { color: GREY })}
+  ${(typeof arkJalus === 'function' && arkJalus(o)) || tekst('Mängi ja õpi edasi Krapsiku äpis · krapsik.ee', 39, 285.2, 3, { color: GREY })}
   ${tekst('Krapsik Google Plays', 186, 285.2, 2.6, { color: GREY, anchor: 'end' })}
   <image href="tegija/qr.png" x="188" y="277.5" width="12" height="12" style="image-rendering:pixelated"/>
 </svg>`;
@@ -1358,7 +1358,7 @@ function koostaLehed(seaded) {
     const eri = seaded.erinevad || t.alatiErinev;
     const k = t.id + '|' + (eri ? li : 0), v = (seaded.vahetus || {})[k] || 0;
     const seed = hash(t.id + '|' + seaded.seeme + '|' + (eri ? li : 0) + (v ? '|v' + v : '') + (TEEMA ? '|' + TEEMA.id : ''));
-    const o = { ...seaded, tase, nimi: seaded.nimiLehel ? laps : '', lapseNimi: laps, lapseNr: seaded.erinevad ? li : 0, vahetus: v };
+    const o = { ...seaded, lehtId: t.id, tase, nimi: seaded.nimiLehel ? laps : '', lapseNimi: laps, lapseNr: seaded.erinevad ? li : 0, vahetus: v };
     if (t.id === 'nimi' || t.id === 'diplom') o.nimi = laps;
     return t.teha(o, rng(seed)).map(svg => ({ svg, laps, leht: t.nimi, k, v, segatav: t.segatav !== false }));
   };

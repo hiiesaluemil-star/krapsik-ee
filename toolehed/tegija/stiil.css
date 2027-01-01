@@ -172,3 +172,13 @@ button.group .arv b { color: var(--green-d); }
 @media (max-width: 700px) { .top .in { flex-wrap: wrap; } .top .loendur { order: 3; margin-left: 0; font-size: 13px; } .top .loendur + .back { margin-left: auto; } }
 .top .back + .back { margin-left: 8px; }
 .top .back.soovi { background: var(--orange); }
+.ark-valik{margin-top:6px;cursor:pointer;color:var(--ink,#263633)}
+details.ark{margin:8px 0 4px;background:#F2F7FD;border:1px solid #CFE0F4;border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.4}
+details.ark summary{cursor:pointer;font-weight:800;color:#2F5E9E}
+details.ark summary span{font-weight:600;color:#5b6b7e;font-size:12.5px}
+details.ark ul{margin:8px 0 4px;padding-left:0;list-style:none}
+details.ark li{margin:0 0 8px}
+details.ark li b{display:block}
+details.ark .e{display:block;margin-left:22px}
+details.ark .e i{color:#6b7a8c;font-style:normal;font-size:12px;white-space:nowrap}
+details.ark p{margin:6px 0 0;color:#6b7a8c;font-size:12px}
