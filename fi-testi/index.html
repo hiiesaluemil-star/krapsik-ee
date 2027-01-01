@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Krapsik – eesti ja soome keeles | Krapsik</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23FF7A45'/><text x='50' y='72' font-size='64' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'>K</text></svg>">
+<style>
+  :root{--oranz:#FF7A45;--oranz-tume:#E85F2A;--kollane:#FFC93C;--roheline:#3BB273;--sinine:#3D7BD9;--tekst:#2A2340;--hall:#6B6580;--taust:#FFF8EF}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tekst);background:var(--taust);line-height:1.6;font-size:17px}
+  a{color:var(--sinine)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid #f1e4d2;background:rgba(255,248,239,.92)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;text-decoration:none;color:var(--tekst);height:64px}
+  .logo span{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--oranz);color:#fff;transform:rotate(-6deg)}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:36px 0 12px;font-weight:900}
+  h1 em{font-style:normal;color:var(--oranz-tume)}
+  .fi{color:var(--hall);font-size:15px;margin-top:-4px}
+  .lead{font-size:19px;color:var(--hall);margin:0 0 22px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:18px;border:0;cursor:pointer;font-family:inherit}
+  .btn small{display:block;font-size:12px;font-weight:600;opacity:.85;line-height:1}
+  .btn b{display:block;line-height:1.15}
+  .btn-play{background:var(--tekst);color:#fff;box-shadow:0 6px 0 #120e20}
+  .btn-alla{background:var(--roheline);color:#fff;box-shadow:0 6px 0 #2a8a57}
+  .kaart{background:#fff;border:2px solid #f1e4d2;border-radius:20px;padding:20px 22px;margin:26px 0}
+  .kaart h2{margin:0 0 8px;font-size:21px}
+  ol{padding-left:22px;margin:8px 0}
+  ol li{margin:6px 0}
+  .marge{font-size:15px;color:var(--hall)}
+  .kood{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .kood input{font:inherit;padding:10px 14px;border:2px solid #eadcc8;border-radius:12px;min-width:0;flex:1 1 180px}
+  .kood button{font:inherit;font-weight:800;padding:10px 18px;border-radius:12px;border:0;background:var(--oranz);color:#fff;cursor:pointer}
+  .viga{color:#c0392b;font-weight:700;min-height:1.4em;margin:6px 0 0}
+  footer{margin:40px 0 30px;font-size:14px;color:var(--hall)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/"><span>K</span>Krapsik</a></div></header>
+<main class="wrap">
+
+  <!-- Without the code: Krapsik in Google Play. -->
+  <section id="avalik">
+    <h1>Krapsik – <em>eestikeelne</em> õpirakendus lastele</h1>
+    <p class="lead">Tähed, numbrid, kujundid, emotsioonid ja palju muud. Krapsik on Google Play poes.</p>
+    <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=ee.krapsik.app"><span><small>Laadi alla</small><b>Google Play</b></span></a>
+    <div class="kaart">
+      <h2>Kas sul on testikood?</h2>
+      <p class="marge">Onko sinulla testikoodi?</p>
+      <form class="kood" id="vorm" autocomplete="off">
+        <input id="sisend" aria-label="Testikood" placeholder="kood · koodi">
+        <button type="submit">Ava · Avaa</button>
+      </form>
+      <p class="viga" id="viga"></p>
+    </div>
+  </section>
+
+  <!-- With the code: the test version of Krapsik StuudioFIN. -->
+  <section id="test" hidden>
+    <h1>Krapsik <em>eesti ja soome</em> keeles</h1>
+    <p class="fi">Krapsik suomeksi ja viroksi – testiversio</p>
+    <p class="lead">Aitäh, et aitad testida! Selles Krapsikus saab laps õppida eesti või soome keeles. Abitekstide keele saab valida eraldi: eesti, soome, ukraina, vene või inglise.</p>
+    <a class="btn btn-alla" id="alla" href="#"><span><small>Laadi alla · Lataa</small><b>Krapsik StuudioFIN</b></span></a>
+    <p class="marge" id="suurus">Ainult Android-telefonile või -tahvlile. Fail on suur, kasuta WiFi-t.</p>
+
+    <div class="kaart">
+      <h2>Kuidas paigaldada</h2>
+      <ol>
+        <li>Vajuta <b>Laadi alla</b> ja oota, kuni fail on alla laaditud.</li>
+        <li>Ava fail: teavitusest või <b>Failid → Allalaadimised</b>.</li>
+        <li>Kui telefon küsib, luba brauseril (nt Chrome) <b>tundmatuid rakendusi paigaldada</b> ja mine tagasi.</li>
+        <li>Kui Play Protect hoiatab, vajuta <b>Rohkem üksikasju → Installi siiski</b>. Äpp ei ole Play poest, sellepärast hoiatab.</li>
+        <li>Avamisel vali, mis keeles laps õpib: <b>Eesti</b> või <b>Suomi</b>.</li>
+      </ol>
+      <p class="marge">Lataa tiedosto, avaa se ja salli asennus. Valitse alussa oppimiskieli: Eesti tai Suomi.</p>
+    </div>
+
+    <div class="kaart">
+      <h2>Hea teada</h2>
+      <ol>
+        <li>See on eraldi äpp <b>Krapsik StuudioFIN</b>. Play poe Krapsik jääb alles ja seda see ei muuda.</li>
+        <li>Testversioonis on kõik osad avatud.</li>
+        <li>Osas <b>Vanemale ja õpetajale</b> on stuudio, kus saab hääli salvestada. Seda pole vaja kasutada.</li>
+        <li>Õppekeelt saab hiljem vahetada keelenupust (lipp) või osas <b>Vanemale ja õpetajale</b>.</li>
+      </ol>
+    </div>
+
+    <div class="kaart">
+      <h2>Kirjuta mulle</h2>
+      <p>Kõige rohkem aitab, kui kirjutad, mis soome keeles kõlab valesti või imelikult: hääldus, sõnad, vead. Ka iga muu mõte on teretulnud.</p>
+      <p class="marge">Kerro, jos jokin kuulostaa väärältä suomeksi.</p>
+      <p><a href="mailto:krapsik.eesti@gmail.com?subject=Krapsik%20soome%20keeles">krapsik.eesti@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer>Krapsik · <a href="/privaatsus.html">Privaatsus</a></footer>
+</main>
+
+<script>
+// The download address is encrypted with the test code (in the link after #),
+// so without the code the page only shows Google Play.
+const LUKK = {"salt":"8iHMX9jmBs8Ip4eov6IBeA==","iv":"VVA8rcUEXYWEP5MX","ct":"xHJlGuv1ah286frgQaLa7Yf+uWjla1Sih+JpSEhtH11jitFWOJqz3/I/m4qkI8v3/9NGQsTwBJthuiOvM2FDJiJwlRVEGrc7NsqgtafC6y9nAwOX0gdDDRryCXs2KwYf1x2cUsSXl2NVGTuzT+a10gXqKq7VpKdI+wKKxgubdQ7GSaMvQySgrg0gAT1OHmXS9g=="};
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function ava(kood) {
+  kood = kood.trim().toLowerCase();
+  if (!kood) return null;
+  try {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(kood), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(LUKK.salt), iterations: 250000, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(LUKK.iv) }, key, b64(LUKK.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  } catch (e) { return null; }
+}
+function naita(andmed) {
+  document.getElementById('avalik').hidden = true;
+  document.getElementById('test').hidden = false;
+  document.getElementById('alla').href = andmed.u;
+  document.getElementById('suurus').textContent =
+    `Ainult Android-telefonile või -tahvlile. Fail on umbes ${andmed.s}, kasuta WiFi-t.`;
+}
+(async () => {
+  const kood = decodeURIComponent(location.hash.slice(1));
+  const andmed = kood && await ava(kood);
+  if (andmed) naita(andmed);
+})();
+document.getElementById('vorm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const kood = document.getElementById('sisend').value;
+  const andmed = await ava(kood);
+  if (andmed) { history.replaceState(null, '', '#' + encodeURIComponent(kood.trim().toLowerCase())); naita(andmed); }
+  else document.getElementById('viga').textContent = 'See kood ei sobi. · Koodi ei kelpaa.';
+});
+</script>
+<!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
