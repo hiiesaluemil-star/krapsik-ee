@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soovide tahvel – milliseid töölehti veel vaja? | Krapsik</title>
+<meta name="description" content="Õpetajad kirjutavad, milliseid töölehti veel tahaksid. Toeta teiste soove ja vasta neile. Krapsik teeb enim soovitud lehed.">
+<meta property="og:title" content="Krapsiku soovide tahvel – milliseid töölehti veel vaja?">
+<meta property="og:description" content="Kirjuta, millest lasteaias puudust tunned. Enim toetatud soovid teeme valmis.">
+<meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
+<link rel="icon" href="../tegija/ikoon.png">
+<link rel="stylesheet" href="../tegija/stiil.css?v=1798750000">
+<style>
+  .tahvel { max-width: 860px; margin: 24px auto 60px; padding: 0 16px; }
+  .kaart { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 16px; }
+  .kaart h2 { margin: 0 0 6px; font-size: 22px; color: var(--ink); }
+  .kaart p.selgitus { margin: 0 0 14px; color: var(--grey); line-height: 1.45; }
+  .vorm label { display: block; font-weight: 700; font-size: 14px; color: var(--ink); margin: 10px 0 4px; }
+  .vorm input, .vorm textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+  .vorm input:focus, .vorm textarea:focus { outline: none; border-color: var(--green); }
+  .vorm textarea { min-height: 90px; resize: vertical; }
+  .vorm .rida { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .vorm .veeb { position: absolute; left: -9999px; }
+  .vorm .all { display: flex; align-items: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+  .vorm .markus { font-size: 13px; color: var(--grey); flex: 1; min-width: 220px; }
+  .nupp { background: var(--orange); color: #fff; border: 0; border-radius: 14px; padding: 12px 20px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; }
+  .nupp:disabled { opacity: .6; cursor: default; }
+  .teade { margin-top: 10px; font-weight: 700; }
+  .teade.viga { color: #B4412B; } .teade.ok { color: var(--green-d); }
+  .jarjesta { display: flex; gap: 8px; align-items: center; margin: 22px 0 10px; flex-wrap: wrap; }
+  .jarjesta h2 { margin: 0 auto 0 0; font-size: 20px; color: var(--ink); }
+  .jarjesta button { border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; }
+  .jarjesta button.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .soov { display: grid; grid-template-columns: 70px 1fr; gap: 14px; }
+  .toeta { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; border: 2px solid var(--line); background: var(--bg); border-radius: 14px; padding: 8px 4px; cursor: pointer; font: inherit; color: var(--ink); height: fit-content; }
+  .toeta b { font-size: 22px; line-height: 1.1; }
+  .toeta span { font-size: 11px; font-weight: 700; color: var(--grey); }
+  .toeta.juba { border-color: var(--green); background: var(--soft); }
+  .soov .tekst { font-size: 17px; line-height: 1.45; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .kes { font-size: 13px; color: var(--grey); margin-top: 6px; }
+  .kes b { color: var(--ink); }
+  .silt { display: inline-block; background: var(--green); color: #fff; font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px; }
+  .vastused { margin-top: 10px; border-left: 3px solid var(--soft); padding-left: 12px; }
+  .vastus { margin: 8px 0; font-size: 15px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .vastus.krapsik { background: var(--cream); border-radius: 10px; padding: 8px 10px; }
+  .vastaNupp { background: none; border: 0; color: var(--green-d); font: inherit; font-weight: 700; cursor: pointer; padding: 6px 0; margin-top: 4px; }
+  .vastaVorm { margin-top: 8px; }
+  .vastaVorm textarea { min-height: 60px; }
+  .haldus { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .haldus button { border: 1px dashed #B4412B; background: #fff; color: #B4412B; border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .tuhi { text-align: center; color: var(--grey); padding: 30px 0; }
+  @media (max-width: 600px) { .vorm .rida { grid-template-columns: 1fr; } .soov { grid-template-columns: 56px 1fr; gap: 10px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="../tegija/ikoon.png" alt="">
+  <div>
+    <h1>Soovide tahvel</h1>
+    <p>Milliseid töölehti veel vaja? Kirjuta, toeta teiste soove, vasta.</p>
+  </div>
+  <a class="back" href="../">← Töölehed</a>
+</div></header>
+
+<main class="tahvel">
+  <div class="kaart">
+    <h2>Millest tunned puudust?</h2>
+    <p class="selgitus">Kirjuta, milliseid töölehti, teemasid või mänge tahaksid veel. Kõik kirjutatu on siin kõigile nähtav. Kui keegi on sama juba soovinud, vajuta selle juures <b>„Mina ka!“</b> – enim toetatud soovid teen esimesena valmis.</p>
+    <form class="vorm" id="vorm" autocomplete="on">
+      <label for="tekst">Sinu soov</label>
+      <textarea id="tekst" maxlength="800" required placeholder="Näiteks: lumehelbe lõikamise leht, rohkem 2–3-aastastele sobivaid lehti, emadepäeva kaart …"></textarea>
+      <div class="rida">
+        <div><label for="nimi">Sinu nimi</label><input id="nimi" maxlength="60" required placeholder="Näiteks: õpetaja Mari" autocomplete="given-name"></div>
+        <div><label for="lasteaed">Mis lasteaiast?</label><input id="lasteaed" maxlength="100" required placeholder="Näiteks: Tartu Pääsupesa lasteaed" autocomplete="organization"></div>
+      </div>
+      <input class="veeb" id="veeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="all">
+        <button class="nupp" id="saada" type="submit">Lisa soov</button>
+        <span class="markus">Palun ära kirjuta laste nimesid ega muid isikuandmeid. Linke lisada ei saa.</span>
+      </div>
+      <div class="teade" id="teade" role="status"></div>
+    </form>
+  </div>
+
+  <div class="jarjesta">
+    <h2 id="arv">Soovid</h2>
+    <button type="button" data-j="toetus" class="on">Enim toetatud</button>
+    <button type="button" data-j="uued">Uuemad</button>
+  </div>
+  <div id="loend"><p class="tuhi">Laen soove …</p></div>
+</main>
+
+<script>
+(() => {
+  const API = 'https://krapsik-soovid.krapsik-soovid.workers.dev';
+  const $ = (s, el = document) => el.querySelector(s);
+  const mall = (s) => { const t = document.createElement('template'); t.innerHTML = s.trim(); return t.content.firstChild; };
+  const tekstina = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const kuup = (t) => new Date(t).toLocaleDateString('et-EE', { day: 'numeric', month: 'long', year: 'numeric' });
+  const MALU = 'krapsik-soovid-v1';
+  const malu = (() => { try { return JSON.parse(localStorage.getItem(MALU)) || {}; } catch { return {}; } })();
+  malu.toetatud ||= [];
+  const salvesta = () => { try { localStorage.setItem(MALU, JSON.stringify(malu)); } catch {} };
+  if (malu.nimi) $('#nimi').value = malu.nimi;
+  if (malu.lasteaed) $('#lasteaed').value = malu.lasteaed;
+
+  const hm = location.hash.match(/haldus=([\w-]+)/);
+  if (hm) { malu.voti = hm[1]; salvesta(); history.replaceState(null, '', location.pathname); }
+  if (location.hash === '#valju') { delete malu.voti; salvesta(); history.replaceState(null, '', location.pathname); }
+  const VOTI = malu.voti || '';
+  let soovid = [], jarjestus = 'toetus';
+
+  const saada = async (tee, andmed) => {
+    const r = await fetch(API + tee, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(VOTI ? { 'X-Voti': VOTI } : {}) }, body: JSON.stringify(andmed) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.viga || 'Saatmine ei õnnestunud. Proovi uuesti.');
+    return j;
+  };
+
+  const joonista = () => {
+    const loend = $('#loend');
+    $('#arv').textContent = soovid.length ? `Soovid (${soovid.length})` : 'Soovid';
+    if (!soovid.length) { loend.innerHTML = '<p class="tuhi">Siin pole veel ühtegi soovi. Ole esimene!</p>'; return; }
+    const jarjest = [...soovid].sort(jarjestus === 'uued'
+      ? (a, b) => b.aeg - a.aeg
+      : (a, b) => a.tehtud - b.tehtud || b.toetus - a.toetus || b.aeg - a.aeg);
+    loend.replaceChildren(...jarjest.map(s => {
+      const juba = malu.toetatud.includes(s.id);
+      const el = mall(`<article class="kaart soov">
+        <button class="toeta${juba ? ' juba' : ''}" type="button" title="Mina tahaksin ka seda"><b>${s.toetus}</b><span>${juba ? 'Toetatud' : 'Mina ka!'}</span></button>
+        <div>
+          ${s.tehtud ? '<span class="silt">✓ Tehtud</span>' : ''}
+          <div class="tekst">${tekstina(s.tekst)}</div>
+          <div class="kes"><b>${tekstina(s.nimi)}</b>, ${tekstina(s.lasteaed)} · ${kuup(s.aeg)}</div>
+          <div class="vastused">${s.kommentaarid.map(k => `<div class="vastus${k.krapsik ? ' krapsik' : ''}">${tekstina(k.tekst)}<div class="kes"><b>${k.krapsik ? '🐿️ Krapsik' : tekstina(k.nimi)}</b>${k.lasteaed ? ', ' + tekstina(k.lasteaed) : ''} · ${kuup(k.aeg)}</div></div>`).join('')}</div>
+          <button class="vastaNupp" type="button">💬 Vasta${s.kommentaarid.length ? ` (${s.kommentaarid.length})` : ''}</button>
+          ${VOTI ? `<div class="haldus"><button type="button" data-h="tehtud">${s.tehtud ? '↺ Pole tehtud' : '✓ Märgi tehtuks'}</button><button type="button" data-h="peida">🗑 Peida soov</button>${s.kommentaarid.map(k => `<button type="button" data-k="${k.id}">🗑 Peida vastus: ${tekstina(k.tekst.slice(0, 25))}…</button>`).join('')}</div>` : ''}
+        </div>
+      </article>`);
+      $('.toeta', el).addEventListener('click', async (e) => {
+        const nupp = e.currentTarget;
+        if (malu.toetatud.includes(s.id)) return;
+        nupp.disabled = true;
+        try {
+          const j = await saada(`/soovid/${s.id}/toeta`, {});
+          s.toetus = j.toetus; malu.toetatud.push(s.id); salvesta(); joonista();
+        } catch (err) { nupp.disabled = false; alert(err.message); }
+      });
+      el.querySelectorAll('.haldus button').forEach(b => b.addEventListener('click', async () => {
+        const kus = b.dataset.k ? `/haldus/peidakomm/${b.dataset.k}` : `/haldus/${b.dataset.h}/${s.id}`;
+        if (b.dataset.h === 'peida' && !confirm('Peida see soov tahvlilt?')) return;
+        if (b.dataset.k && !confirm('Peida see vastus?')) return;
+        try { await saada(kus, { tehtud: !s.tehtud }); await lae(); } catch (err) { alert(err.message); }
+      }));
+      $('.vastaNupp', el).addEventListener('click', (e) => {
+        const koht = e.currentTarget;
+        if (koht.nextElementSibling?.classList.contains('vastaVorm')) return;
+        const v = mall(`<form class="vorm vastaVorm">
+          <textarea maxlength="600" required placeholder="Sinu vastus"></textarea>
+          ${VOTI ? '<p class="kes">Vastad Krapsikuna.</p>' : '<div class="rida"><input name="nimi" maxlength="60" required placeholder="Sinu nimi"><input name="lasteaed" maxlength="100" required placeholder="Mis lasteaiast?"></div>'}
+          <div class="all"><button class="nupp" type="submit">Saada vastus</button></div>
+          <div class="teade" role="status"></div>
+        </form>`);
+        if (!VOTI) { $('[name=nimi]', v).value = malu.nimi || ''; $('[name=lasteaed]', v).value = malu.lasteaed || ''; }
+        v.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const nupp = $('button', v), teade = $('.teade', v);
+          const andmed = { tekst: $('textarea', v).value, nimi: $('[name=nimi]', v)?.value || '', lasteaed: $('[name=lasteaed]', v)?.value || '' };
+          nupp.disabled = true; teade.textContent = ''; teade.className = 'teade';
+          try {
+            await saada(`/soovid/${s.id}/vasta`, andmed);
+            if (!VOTI) { malu.nimi = andmed.nimi.trim(); malu.lasteaed = andmed.lasteaed.trim(); salvesta(); }
+            await lae();
+          } catch (err) { teade.textContent = err.message; teade.className = 'teade viga'; nupp.disabled = false; }
+        });
+        koht.after(v);
+        $('textarea', v).focus();
+      });
+      return el;
+    }));
+  };
+
+  const lae = async () => {
+    try {
+      const r = await fetch(API + '/soovid');
+      const j = await r.json();
+      soovid = j.soovid || [];
+      joonista();
+    } catch { $('#loend').innerHTML = '<p class="tuhi">Soove ei õnnestunud laadida. Proovi hiljem uuesti.</p>'; }
+  };
+
+  document.querySelectorAll('.jarjesta button').forEach(b => b.addEventListener('click', () => {
+    jarjestus = b.dataset.j;
+    document.querySelectorAll('.jarjesta button').forEach(x => x.classList.toggle('on', x === b));
+    joonista();
+  }));
+
+  $('#vorm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nupp = $('#saada'), teade = $('#teade');
+    const andmed = { tekst: $('#tekst').value, nimi: $('#nimi').value, lasteaed: $('#lasteaed').value, veeb: $('#veeb').value };
+    nupp.disabled = true; teade.textContent = ''; teade.className = 'teade';
+    try {
+      const j = await saada('/soovid', andmed);
+      malu.nimi = andmed.nimi.trim(); malu.lasteaed = andmed.lasteaed.trim();
+      salvesta();
+      $('#tekst').value = '';
+      teade.textContent = 'Aitäh! Sinu soov on tahvlil.'; teade.className = 'teade ok';
+      await lae();
+    } catch (err) { teade.textContent = err.message; teade.className = 'teade viga'; }
+    nupp.disabled = false;
+  });
+
+  lae();
+})();
+</script>
+<!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
