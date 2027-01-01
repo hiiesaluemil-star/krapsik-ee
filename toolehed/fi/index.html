@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/toolehed/">
+<title>Krapsikin tehtäväpaperit – ilmaiset tehtävät varhaiskasvatukseen ja kotiin</title>
+<meta name="description" content="Ilmaiset tulostettavat tehtäväpaperit 2–7-vuotiaille: kirjaimet, äänteet, numerot, laskeminen, sarjat, labyrintit, värittäminen ja diplomit. Lisää lasten nimet, valitse ikä ja tulosta. Värillinen tai mustavalkoinen.">
+<meta property="og:title" content="Krapsikin tehtäväpaperit – ilmaiset">
+<meta property="og:description" content="Valitse ikä, lisää lasten nimet ja tulosta jokaiselle lapselle omat tehtävät. Värillinen tai mustavalkoinen. Ilmainen.">
+<meta property="og:image" content="https://krapsik.ee/toolehed/tegija/eelvaade.jpg">
+<link rel="icon" href="tegija/ikoon.png">
+<link rel="stylesheet" href="tegija/stiil.css?v=1798750000">
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="tegija/ikoon.png" alt="">
+  <div>
+    <h1>Krapsikin tehtäväpaperit</h1>
+    <p>Ilmaiset tehtävät 2–7-vuotiaille. Kokoa itse: valitse teema ja tehtävät, lisää nimet, tulosta.</p>
+  </div>
+  <span class="loendur" data-alates="5" hidden title="Kaikki kerrat, kun tehtäviä on tulostettu tai tallennettu PDF:nä">🖨️ Tulostettu <b data-loendur="toolehedfi">0</b> kertaa</span>
+  <a class="back" href="../">← krapsik.ee</a>
+  <a class="back keel" href="./" title="Vaihda viroksi – Vaheta eesti keelde" lang="et">EST</a>
+</div></header>
+
+<div class="wrap">
+  <aside class="panel" aria-label="Valinnat">
+    <div class="step">
+      <h2><span class="n">1</span>Ikäryhmä<button type="button" id="lahtesta" class="lahtesta" title="Poista kaikki valinnat ja aloita alusta">↺ Aloita alusta</button></h2>
+      <div class="seg" id="vanus"></div>
+      <p class="hint">Jokaiselle ikäryhmälle on omat tehtävät ja vaikeustaso.</p>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">2</span>Teema tai juhlapäivä</h2>
+      <div class="teema">
+        <input type="search" id="teemaOtsi" placeholder="🔍 Hae: joulu, isänpäivä, avaruus …" autocomplete="off" aria-label="Hae teemaa tai juhlapäivää" aria-controls="teemaList">
+        <button class="teemaAva" id="teemaAva" type="button" aria-label="Näytä kaikki teemat">▾</button>
+      </div>
+      <div class="tlist" id="teemaList" hidden></div>
+      <div id="teemaValitud"></div>
+      <p class="hint">Teema tuo tehtäviin omat kuvat ja otsikkoon teeman nimen. Onnittelukorttiin tulee juhlapäivän tervehdys.</p>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">3</span>Tehtävät</h2>
+      <div id="valitudLehed"></div>
+      <input type="search" id="leheOtsi" class="otsi" placeholder="🔍 Hae tehtävää: labyrintti, sudoku, palapeli …" autocomplete="off" aria-label="Hae tehtävää">
+      <div id="lehtedeValik"></div>
+      <button class="mini" id="koikVanused">Näytä myös muiden ikäryhmien tehtävät</button>
+    </div>
+
+    <div class="step" id="tahedSamm" hidden>
+      <h2><span class="n">★</span>Kirjaimet</h2>
+      <div class="chips" id="tahed"></div>
+      <button class="mini" data-t="AEIOUYÄÖ">Vokaalit</button><button class="mini" data-t="AISTENLKOU">Ensimmäiset 10</button><button class="mini" data-t="">Tyhjennä</button>
+      <p class="hint">Kuvat, jotka alkavat valituilla kirjaimilla, tulevat myös äänne-, sana- ja väritystehtäviin.</p>
+    </div>
+
+    <div class="step" id="numbridSamm" hidden>
+      <h2><span class="n">★</span>Numerot</h2>
+      <div class="chips" id="numbrid"></div>
+    </div>
+
+    <div class="step" id="diplomSamm" hidden>
+      <h2><span class="n">★</span>Diplomi</h2>
+      <input type="text" id="diplom" value="on taitava oppija!" maxlength="40">
+      <div class="inline">Päiväys <input type="text" id="kuupaev" placeholder="esim. 20.5.2027" style="width:150px"></div>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">4</span>Lapset</h2>
+      <textarea id="nimed" placeholder="Lasten nimet, yksi nimi riville&#10;Aino&#10;Eino&#10;Sofia"></textarea>
+      <div class="inline" id="koopiadRida">Ilman nimiä: <input type="number" id="koopiad" min="1" max="40" value="1"> kopiota jokaisesta tehtävästä</div>
+      <label class="row"><input type="checkbox" id="nimiLehel" checked> Kirjoita lapsen nimi jokaisen tehtävän otsikkoon</label>
+      <label class="row"><input type="checkbox" id="kpLehel"> Lisää päiväys jokaisen tehtävän otsikkoon</label>
+      <div class="inline" id="kpRida" hidden>Päiväys <input type="text" id="kpTekst" placeholder="tyhjä = käsin" style="width:170px"></div>
+      <label class="row"><input type="checkbox" id="erinevad"> Jokaiselle lapselle hieman erilaiset tehtävät</label>
+      <label class="row"><input type="checkbox" id="mallu"> Muista nimet tällä tietokoneella</label>
+      <p class="hint">🔒 Nimet pysyvät sinun tietokoneellasi. Niitä ei lähetetä minnekään.</p>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">5</span>Väri ja tulostus</h2>
+      <div class="seg" id="varv">
+        <button data-v="0" class="on">🎨 Värillinen</button>
+        <button data-v="1">⚪ Mustavalkoinen</button>
+      </div>
+      <p class="hint">Mustavalkoisessa tehtävässä väritettävät kuvat ovat valkoisia ja mustetta kuluu vähemmän.</p>
+      <div class="seg" id="paber">
+        <button data-v="a4" class="on">A4</button>
+        <button data-v="pool">Puolikas A4</button>
+      </div>
+      <p class="hint" id="paberHint">Yksi tehtävä yhdelle A4-paperille.</p>
+      <div class="seg" id="jarjekord">
+        <button data-v="laps" class="on">Lapsittain</button>
+        <button data-v="leht">Tehtävittäin</button>
+      </div>
+      <p class="hint">Lapsittain: jokaisen lapsen tehtävät ovat yhdessä. Tehtävittäin: kaikkien lasten sama tehtävä on yhdessä.</p>
+      <button class="mini" id="uued">🔀 Tee uudet tehtävät</button>
+    </div>
+  </aside>
+
+  <section class="preview">
+    <div class="bar">
+      <span class="count" id="count">0 sivua</span>
+      <span class="note">Valitse tulostusikkunassa tulostin. PDF-tiedostoa varten valitse ”Tallenna PDF-muodossa”. <span id="paberNote">Paperi: A4.</span><br>Etkö pidä jostain tehtävästä? Paina tehtävän oikeassa yläkulmassa ◀ ▶ – tulee uusi samanlainen tehtävä.</span>
+      <button class="print" id="prindi">🖨️ Tulosta tai tallenna PDF</button>
+    </div>
+    <div id="lehed"></div>
+    <div class="promo">
+      <img src="tegija/krapsik.png" alt="">
+      <p><b>Krapsik-sovellus suomeksi on testissä.</b> Haluatko kokeilla sitä lapsesi kanssa ja kertoa mielipiteesi? Kirjoita meille.</p>
+      <a class="btn" href="mailto:krapsik.eesti@gmail.com?subject=Krapsik%20suomeksi">krapsik.eesti@gmail.com</a>
+    </div>
+  </section>
+</div>
+<a class="mobiil" id="mobiil" href="#lehed">Valitse vähintään yksi tehtävä</a>
+
+<script src="tegija/jooned.js?v=1798750000"></script>
+<script src="tegija/pildid.js?v=1798750000"></script>
+<script src="tegija/pildid2.js?v=1798750000"></script>
+<script src="tegija/pildid3.js?v=1798750000"></script>
+<script src="fi/sanat.js?v=1798750000"></script>
+<script src="fi/teemad.js?v=1798750000"></script>
+<script src="fi/lehed.js?v=1798750000"></script>
+<script src="fi/lehed2.js?v=1798750000"></script>
+<script src="fi/lehed3.js?v=1798750000"></script>
+<script src="../loendur.js?v=1798750000"></script>
+<script>krapsikLoendur('toolehedfi', () => !!document.querySelector('#lehed svg'));</script>
+<script src="fi/rakendus.js?v=1798750000"></script>
+<!-- Cloudflare Web Analytics: loeb anonüümselt lehe vaatamisi, küpsisteta --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4700ee6eee6459bae6855d89a6bc7f9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
