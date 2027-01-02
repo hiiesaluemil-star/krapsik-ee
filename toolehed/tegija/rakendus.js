@@ -57,6 +57,7 @@
   seg('varv', 'mv', Number);
   seg('jarjekord', 'jarjekord');
   seg('paber', 'paber');
+  if ($('fotoPilt')) seg('fotoPilt', 'foto', Number);
   const lehestiil = document.createElement('style');
   document.head.appendChild(lehestiil);
 
@@ -286,6 +287,7 @@
     $('tahedSamm').hidden = !has('tahed', 'jaht', 'haalik', 'sonad', 'varvisona');
     $('numbridSamm').hidden = !has('numbrid');
     $('diplomSamm').hidden = !has('diplom');
+    if ($('fotoSamm')) { $('fotoSamm').hidden = !has('jaljed'); $('fotoPilt').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === (s.foto || 0))); }
     lehtedeMenuu();
     valitudRida();
     if (s.teema && !teemaById(s.teema)) s.teema = '';
